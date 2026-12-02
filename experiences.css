@@ -33,7 +33,7 @@ h3 { font-size: 21px; margin: 17px 0 20px; }
 .category-intro { color: var(--muted); max-width: 820px; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .card { min-width: 0; padding: 24px; background: white; border: 1px solid var(--line); border-radius: 12px; overflow-wrap: anywhere; }
-.card.current { border-top: 3px solid var(--dark); padding-top: 22px; }
+.card.preferred { border-top: 3px solid var(--dark); padding-top: 22px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { display: inline-block; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 7px; background: #edf0e9; color: #304d38; }
 .chip.traveler { background: #f4e7d6; color: #6c4525; }
@@ -58,7 +58,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; }
   .lead { font-size: 16px; }
   .cards { grid-template-columns: 1fr; }
   .card { padding: 21px; }
-  .card.current { padding-top: 19px; }
+  .card.preferred { padding-top: 19px; }
   .notice { padding: 15px 17px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
