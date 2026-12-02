@@ -118,6 +118,7 @@ function render() {
   const t = copy[language], n = language === 'zh' ? 1 : 0;
   document.documentElement.lang = n ? 'zh-CN' : 'en';
   document.title = t.title + ' · Japan 2027';
+  document.querySelectorAll('a[href^="index.html"]').forEach(link => { link.setAttribute('href', 'index.html?lang=' + language); });
   document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = t[node.dataset.copy]; });
   document.getElementById('language-control').setAttribute('aria-label', t.languageLabel);
   for (const code of ['en', 'zh']) document.getElementById('lang-' + code).setAttribute('aria-pressed', String(language === code));

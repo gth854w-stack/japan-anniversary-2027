@@ -25,7 +25,7 @@ let comparisons = 0, regressions = 0;
 const vm = require('node:vm');
 function reportData(html) {
   const script=html.match(/<script>([\s\S]*?)<\/script>/)[1].split("document.getElementById('lang-en').addEventListener")[0];
-  return JSON.parse(vm.runInNewContext(script+';JSON.stringify({S,COSTS,FX,dest,exps,photos,sourceURLs})'));
+  return JSON.parse(vm.runInNewContext(script+';JSON.stringify({S,COSTS,FX,dest,exps,photos,sourceURLs})',{URLSearchParams,window:{location:{search:''}}}));
 }
 const before=reportData(baseline), after=reportData(fs.readFileSync(path.join(root,'index.html'),'utf8'));
 assert.deepEqual(after.COSTS,before.COSTS,'Keep every original budget total and category allowance');
@@ -127,7 +127,7 @@ assert.deepEqual(after.exps,expectedExps);
       const tea=page.locator('.experience-card').filter({hasText:lang==='en'?'Tōka-an tea ceremony':'桃花庵茶道'});
       assert.equal(await tea.locator('a').getAttribute('href'),'https://tokaan.net/');
       const sushi=page.locator('.experience-card').filter({hasText:lang==='en'?'Sushi class — operator to be decided':'寿司课——主办方待定'});
-      assert.equal(await sushi.locator('a').getAttribute('href'),'sushi-classes.html');assert.ok((await sushi.textContent()).includes(lang==='en'?'raw rice grains':'生米'));
+      assert.equal(await sushi.locator('a').getAttribute('href'),'sushi-classes.html?lang='+lang);assert.ok((await sushi.textContent()).includes(lang==='en'?'raw rice grains':'生米'));
       assert.equal(await page.locator('.experience-card h3').filter({hasText:/matcha|抹茶/i}).count(),0);
       assert.ok((await page.locator('.day').nth(2).textContent()).includes(lang==='en'?'Uji':'宇治'));
       assert.ok((await page.locator('.day').nth(2).textContent()).includes(lang==='en'?'Tōka-an':'桃花庵'));
@@ -135,7 +135,7 @@ assert.deepEqual(after.exps,expectedExps);
       assert.ok((await page.locator('.day.anniv').textContent()).includes(lang==='en'?'Not reserved':'未预订'));
       assert.ok((await page.locator('[data-t="budgetCaution"]').textContent()).includes(lang==='en'?'legacy planning allowances':'旧版规划额度'));
       const sourceLinks=await page.locator('#sourceList a').evaluateAll(nodes=>nodes.map(n=>({label:n.textContent,url:n.getAttribute('href')})));
-      assert.deepEqual(sourceLinks.map(item=>item.url),after.sourceURLs);
+      assert.deepEqual(sourceLinks.map(item=>item.url),after.sourceURLs.map(url=>url==='sushi-classes.html'?url+'?lang='+lang:url));
       assert.deepEqual(sourceLinks.map(item=>item.label),after.S[lang].sourceNames.map(name=>name+' ↗'));
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
       assert.equal(await page.locator('[data-t]').evaluateAll(nodes=>nodes.some(node=>!node.textContent.trim())),false);
@@ -143,10 +143,44 @@ assert.deepEqual(after.exps,expectedExps);
     }
     console.error(`Itinerary regression configurations passed: ${width}px`);
   }
-  await page.goto(origin+'/japan-anniversary-2027/index.html');await page.locator('a[data-t="navSushiCompare"]').click();await page.waitForURL('**/japan-anniversary-2027/sushi-classes.html');
-  await page.locator('#broad-link').click();await page.waitForURL('**/japan-anniversary-2027/experiences.html?lang=en');
-  await page.locator('#lang-zh').click();await page.locator('#sushi a[href^="sushi-classes.html"]').click();await page.waitForURL('**/sushi-classes.html?lang=zh');assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
-  await page.locator('.back').first().click();await page.waitForURL('**/japan-anniversary-2027/index.html');
+  // Verify round trips from the selected itinerary language, including every entry
+  // point, brand/footer links, switching languages and the repository URL prefix.
+  let navigationChecks=0;
+  for(const width of [390,1440]) {
+    await page.setViewportSize({width,height:900});
+    for(const lang of ['en','zh']) {
+      const htmlLang=lang==='zh'?'zh-CN':'en';
+      const base=origin+'/japan-anniversary-2027/';
+      for(const selector of ['a[data-t="navSushiCompare"]','.experience-card a[href^="sushi-classes.html"]','#sourceList a[href^="sushi-classes.html"]','a[data-t="navExperiencesCompare"]']) {
+        await page.goto(base+'index.html');await page.locator('#lang-'+lang).click();
+        const destination=selector.includes('navExperiencesCompare')?'experiences.html':'sushi-classes.html';
+        const entry=page.locator(selector);let destinationPage=page;
+        if(await entry.getAttribute('target')==='_blank') {
+          const popup=page.waitForEvent('popup');await entry.click();destinationPage=await popup;
+        }else await entry.click();
+        await destinationPage.waitForURL(base+destination+'?lang='+lang);
+        assert.equal(await destinationPage.locator('html').getAttribute('lang'),htmlLang);
+        for(const link of await destinationPage.locator('a[href^="index.html"]').all())assert.equal(await link.getAttribute('href'),'index.html?lang='+lang);
+        await destinationPage.locator('.back').first().click();await destinationPage.waitForURL(base+'index.html?lang='+lang);
+        assert.equal(await destinationPage.locator('html').getAttribute('lang'),htmlLang);
+        if(destinationPage!==page)await destinationPage.close();
+        navigationChecks++;
+      }
+      await page.goto(base+'experiences.html?lang='+lang);
+      await page.locator('#sushi a[href^="sushi-classes.html"]').click();await page.waitForURL(base+'sushi-classes.html?lang='+lang);
+      assert.equal(await page.locator('html').getAttribute('lang'),htmlLang);
+      await page.locator('#broad-link').click();await page.waitForURL(base+'experiences.html?lang='+lang);
+      assert.equal(await page.locator('html').getAttribute('lang'),htmlLang);
+      // Changing language on a comparison updates the return path too.
+      const other=lang==='zh'?'en':'zh';await page.locator('#lang-'+other).click();
+      await page.locator('.brand').click();await page.waitForURL(base+'index.html?lang='+other);
+      assert.equal(await page.locator('html').getAttribute('lang'),other==='zh'?'zh-CN':'en');
+      navigationChecks++;
+    }
+  }
+  for(const suffix of ['', '?lang=invalid']) {
+    await page.goto(origin+'/index.html'+suffix);assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  }
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({comparisonConfigurations:comparisons,itineraryConfigurations:regressions,budgetTotalsAndAllowances:'unchanged',unrelatedContent:'unchanged',jsErrors:errors,externalLoads:'blocked in browser suite; provider research checked separately'},null,2));
+  console.log(JSON.stringify({comparisonConfigurations:comparisons,itineraryConfigurations:regressions,navigationRoundTrips:navigationChecks,budgetTotalsAndAllowances:'unchanged',unrelatedContent:'unchanged',jsErrors:errors,externalLoads:'blocked in browser suite; provider research checked separately'},null,2));
 })().catch(error=>{console.error(error);process.exitCode=1;}).finally(async()=>{await browser?.close();server.close();});
