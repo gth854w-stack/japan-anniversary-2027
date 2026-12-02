@@ -1,17 +1,26 @@
 # japan-anniversary-2027
 
-Standalone static travel report. `index.html` is the original itinerary;
-`experiences.html` is a separate bilingual comparison. Alternatives do not change
-the itinerary. No build step is needed.
+Standalone static travel report with no build step:
+
+- `index.html`: bilingual itinerary with both trip options and USD/JPY/CNY controls.
+  Tōka-an in Uji and Mouriya Gion are preferred, not reserved. The separate matcha
+  workshop is removed; the sushi operator is undecided.
+- `experiences.html`: the earlier four-category comparison, with approved decisions
+  separated from proposal origins and historical alternatives. The old Q3 codes
+  are historical only.
+- `sushi-classes.html`: a separate bilingual six-candidate comparison, with stable
+  **Sushi-only A–F** codes, raw-rice cooking evidence, uncertainties, source links
+  and a blank reply template. `?` means undecided. These codes are separate from
+  trip Option A/B and the earlier Q3 codes. Satoru & Akiko / Kyoto Green Cuisine
+  are one operator, not two sushi candidates.
 
 For a local preview, run `python -m http.server 8767` in this directory and open
-`http://localhost:8767/experiences.html`.
+`http://localhost:8767/`. No form, backend, account setup or saved answers are used.
 
-Each category has a question number (Q1–Q4) and stable option letters (A–C,
-with D for the fourth wagyu choice). Travelers can send a message such as
-`Q1 = B` or `Sushi class = B`. The bilingual page includes a blank reply template;
-`?` means undecided. These experience letters are separate from trip Option A/B.
-No form, account setup, submission or answer storage is involved.
+Original budget totals and category allowances are preserved, explicitly marked
+for re-estimation after current supplier quotes and a sushi decision. Removed
+workshop fees and previous vendors' specific prices are not carried into new
+recommendations. All bookings and April 2027 availability remain unconfirmed.
 
 ## Browser checks
 
@@ -27,11 +36,17 @@ The test starts its own local server, uses system Chromium when available (or
 Playwright's Chromium), and accepts `BROWSER_PATH` to select another Chromium
 executable. `SCREENSHOT_DIR=/tmp/japan-comparison-shots` optionally saves captures.
 
-Checks cover both languages, 320/390/768/1440px widths, candidate origins,
-stable question/option mappings across languages, reply instructions and template,
-absence of forms or answer collection, and all 36 original itinerary configurations.
-Original guide content is compared with the pre-feature commit `6573174` (the
-repository history must include that commit).
+Checks cover both languages on the broad and sushi-only comparisons at
+320/390/768/1440px, source links and status labels, stable A–F mappings, reply
+instructions, keyboard navigation, absence of forms/answer collection, and all
+48 itinerary configurations (four widths × A/B × two languages × three currencies).
+Budget totals/category amounts, dates, maps and unrelated report data are
+compared against pre-decision commit `08cdd84` (history must include that commit).
 
-External requests are blocked for repeatability. These checks do not verify
-external provider, map or photo loading. Nothing here deploys or publishes the site.
+Provider sources were reviewed December 1, 2026. Published descriptions are not
+independent verification of guests' actual rice-cooking participation, and no
+April 2027 booking was made. Roujiya's older airKitchen listing returned 404;
+the comparison notes this and links its available official and Klook sources.
+
+External requests are blocked in the repeatable browser suite. It does not verify
+live provider, map or photo loading. Nothing here deploys or publishes the site.

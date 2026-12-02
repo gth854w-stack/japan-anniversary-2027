@@ -1,0 +1,156 @@
+'use strict';
+
+const copy = {
+  en: {
+    skip: 'Skip to comparison', back: '← Back to the itinerary', kicker: 'SUSHI ONLY · OPERATOR UNDECIDED',
+    title: 'Which sushi class?',
+    intro: 'Compare six candidates before choosing. A–F below are sushi-only codes, separate from trip Option A/B and historical Q3 codes. No provider is selected or reserved.',
+    evidenceNote: 'Published descriptions are evidence of what is advertised, not independent verification of what guests actually do. Confirm the full rice process and April 2027 operation directly.',
+    criteriaTitle: 'The key requirement: start with raw rice grains',
+    criteriaIntro: 'Seasoning pre-cooked rice is not the same as cooking rice. Ideally guests perform all five steps, rather than only watching a demonstration:',
+    steps: ['Wash raw rice', 'Soak the grains', 'Cook the rice', 'Season with sushi vinegar', 'Cool and handle the rice'],
+    priceNote: 'Durations and prices are indicative source listings checked December 1, 2026, not April 2027 quotes. JPY prices do not revise the itinerary budget.',
+    candidateTitle: 'Six candidates · none selected', rice: 'Rice-cooking evidence', participation: 'Guest participation / gaps',
+    instructor: 'Instruction experience', location: 'Location', practical: 'Duration / price', pros: 'Pros', cons: 'Cons / uncertainty',
+    ask: 'Ask before choosing', pending: 'Unselected · April 2027 unconfirmed',
+    answerTitle: 'Reply by message',
+    answerIntro: 'Send Sushi-only = A, B, C, D, E, F or ?. Use ? if undecided. Copy this blank template into your own message; the page does not submit or save answers.',
+    template: 'Sushi-only = ___ (A–F or ?)\nRaw-rice cooking required = yes\nSecond choice / questions = ___',
+    checked: 'Source check: December 1, 2026. No April 2027 booking, class availability or hands-on curriculum is confirmed.',
+    broad: 'See the approved tea and dinner decisions ↗', languageLabel: 'Comparison language', navLabel: 'Sushi candidates',
+    official: 'Official provider ↗', faq: 'Official FAQ ↗', partner: 'Partner listing ↗', host: 'Host listing ↗', about: 'Official operator profile ↗',
+    date: 'Sources checked: 2026-12-01', answerNav: 'Reply template'
+  },
+  zh: {
+    skip: '跳至课程比较', back: '← 返回原行程', kicker: '寿司专项 · 主办方待定',
+    title: '选择哪一个寿司课？',
+    intro: '先比较六个候选再决定。下方 A–F 为寿司专项代码，与旅行方案 A／B 及历史 Q3 代码分开。尚未选定或预订任何主办方。',
+    evidenceNote: '公开介绍只能证明宣传内容，不能独立证实客人实际操作的步骤。须直接核实完整煮饭流程与2027年4月是否运营。',
+    criteriaTitle: '核心要求：从生米开始煮饭',
+    criteriaIntro: '给已煮熟的米饭调味，不等于亲自煮饭。理想情况下，客人亲自完成五个步骤，而不只是观看演示：',
+    steps: ['淘洗生米', '浸泡米粒', '煮饭', '用寿司醋调味', '冷却并处理米饭'],
+    priceNote: '时长及价格为2026年12月1日核查的公开参考信息，并非2027年4月报价。日元价格不会改动原行程预算。',
+    candidateTitle: '六个候选 · 均未选定', rice: '煮饭证据', participation: '客人操作／证据缺口',
+    instructor: '教学经验', location: '地点', practical: '时长／价格', pros: '优点', cons: '缺点／不确定事项',
+    ask: '决定前须询问', pending: '尚未选定 · 2027年4月未确认',
+    answerTitle: '通过消息回复',
+    answerIntro: '发送 寿司专项 = A、B、C、D、E、F 或 ?。尚未决定填 ?。可将下方空白模板复制到自己的消息中；本页不会提交或保存答案。',
+    template: '寿司专项 = ___（A–F 或 ?）\n必须从生米煮饭 = 是\n第二选择／问题 = ___',
+    checked: '资料核查：2026年12月1日。2027年4月的预订、课程名额及亲自操作内容均未确认。',
+    broad: '查看已批准的茶道与晚餐决定 ↗', languageLabel: '比较页面语言', navLabel: '寿司课候选',
+    official: '官方主办方 ↗', faq: '官方常见问题 ↗', partner: '合作平台页面 ↗', host: '主办者活动页面 ↗', about: '官方主办者介绍 ↗',
+    date: '资料核查：2026-12-01', answerNav: '回复模板'
+  }
+};
+
+// Stable codes are independent of itinerary A/B and historical broad-page Q3.
+const sushiCandidates = [
+  { code: 'A', id: 'atelier', name: ['Atelier SUSHI', 'Atelier SUSHI 寿司工坊'],
+    rice: ['Official FAQ: rice is already cooked and fish pre-sliced. Raw-grain cooking is not part of the advertised preparation.', '官方常见问题：米饭已煮好、鱼片已切好。宣传中的备料不包含从生米煮饭。'],
+    participation: ['Shaping and rolling are taught; do not assume washing, soaking or cooking. Ask whether a different session can meet the requirement.', '教授握制与卷制；不可假定有淘米、浸泡或煮饭。可询问其他场次能否满足要求。'],
+    instructor: ['Officially described as English-guided Japanese-instructor workshops; professional sushi-chef credentials are not established here.', '官方介绍为日本教师英语指导工作坊；本页未核实专业寿司厨师资历。'],
+    location: ['Kyoto, near Kiyomizu-dera according to the FAQ; confirm meeting point.', '官方常见问题介绍位于京都清水寺附近；集合点待确认。'],
+    practical: ['About 90 minutes per official FAQ. Request the current class price.', '官方常见问题列约90分钟；请索取现行课程价格。'],
+    pros: ['English small-group setting; nigiri and maki practice.', '英语小团环境，可练习握寿司与寿司卷。'],
+    cons: ['The published format does not meet the raw-rice preparation goal.', '公开形式不符合从生米备饭的目标。'],
+    ask: ['Would guests personally cook raw rice in the exact session offered?', '所提供的具体场次，客人能否亲自用生米煮饭？'],
+    sources: [['official', 'https://www.atelierthe99sushi.com/'], ['faq', 'https://www.atelierthe99sushi.com/faqs']] },
+  { code: 'B', id: 'musubu', name: ['musubu · professional chef lesson', '结 musubu · 专业厨师课程'],
+    rice: ['Rice-from-raw is unconfirmed in the Klook description. Silence does not establish that rice cooking is absent.', 'Klook 介绍中，从生米煮饭尚未确认。未提及不等于没有煮饭。'],
+    participation: ['The listing focuses on nigiri instruction; washing, soaking, cooking and cooling responsibilities need clarification.', '页面重点为握寿司指导；淘米、浸泡、煮饭与冷却由谁操作，需澄清。'],
+    instructor: ['Klook advertises guidance by a professional sushi chef; verify the exact operator and instructor.', 'Klook 宣传由专业寿司厨师指导；核实具体运营方与教师。'],
+    location: ['Central Kyoto, Bukkoji/Fuyacho area per listing; confirm venue.', '页面列京都市中心佛光寺／麸屋町一带；场地待确认。'],
+    practical: ['Listing: about 90 minutes, English/Japanese. Request a current quote and April schedule.', '页面列约90分钟，英语／日语；索取现行报价与4月课表。'],
+    pros: ['Professional-chef guidance is advertised.', '宣传提供专业厨师指导。'],
+    cons: ['The rice curriculum, fish handling and exact language arrangement are not established.', '煮饭课程、鱼类处理及具体语言安排尚未核实。'],
+    ask: ['Can the operator confirm guest-led raw-rice cooking and all five steps in writing?', '主办方能否书面确认由客人亲自从生米煮饭并完成五步？'],
+    sources: [['partner', 'https://www.klook.com/activity/150639-sushi-making-experience-with-a-professional-chef/']] },
+  { code: 'C', id: 'moon-back', name: ['MOON and BACK', 'MOON and BACK 寿司体验'],
+    rice: ['Official wording starts with freshly cooked rice to make shari. This does not say guests cook uncooked grains.', '官方描述从刚煮好的米饭制作寿司饭，并未说明客人从生米煮起。'],
+    participation: ['Fish slicing, rice seasoning and nigiri are advertised. Washing, soaking and cooking grains are unconfirmed.', '宣传有切鱼片、米饭调味与握寿司；淘米、浸泡及从生米煮饭未确认。'],
+    instructor: ['Provider-led introductory sushi skills; verify the instructor and English support.', '主办方提供寿司技能入门；核实教师与英语支持。'],
+    location: ['Central Kyoto; confirm which store hosts the session.', '京都市中心；核实具体上课门店。'],
+    practical: ['Official description: about 60 minutes. Ask for the current price.', '官方介绍约60分钟；询问现行价格。'],
+    pros: ['Fish slicing and sushi-rice skills are specifically advertised.', '明确宣传鱼片切制与寿司饭技巧。'],
+    cons: ['Short format; freshly cooked rice is not proof of raw-rice cooking by guests.', '课程简短；刚煮好的米饭不等于客人亲自从生米煮饭。'],
+    ask: ['Does this session actually include cooking uncooked rice, or only seasoning cooked rice?', '本场次实际包含从生米煮饭，还是仅给熟饭调味？'],
+    sources: [['official', 'https://www.moonandbackkyoto.com/sushi-experience']] },
+  { code: 'D', id: 'suiren', name: ['Kyoto Japanese Food Studio · Miyagawacho Suiren', '京都日本料理工作室 · 宫川町水簾'],
+    rice: ['Official curriculum includes making rice and sushi vinegar, giving stronger production evidence than assembly-only classes.', '官方课程包含制作米饭与寿司醋，比只组装寿司的课程有更明确的制作证据。'],
+    participation: ['Still verify whether students themselves wash, soak and cook raw grains, then season and cool them.', '仍需核实学员是否亲自淘米、浸泡、用生米煮饭，再调味与冷却。'],
+    instructor: ['Official biography identifies executive chef Munehiro Shimatani; teaching is chef-led.', '官方简介列行政总厨 Munehiro Shimatani，由厨师授课。'],
+    location: ['Kyoto Station area; public cooking studio.', '京都站一带的公开料理工作室。'],
+    practical: ['Published Tue/Thu/Sat 11:00–13:30; ¥16,500/person plus ¥7,700/person for an English interpreter. Indicative only; reconfirm dates and fees. April 12, 2027 is Monday.', '公开为周二／四／六11:00–13:30；每人¥16,500，英语口译另加每人¥7,700。仅供参考，重新确认日期与费用。2027年4月12日为周一。'],
+    pros: ['Broader Japanese-cooking curriculum alongside sushi.', '除寿司外，还涵盖更广泛的日本料理内容。'],
+    cons: ['Interpreter surcharge and limited published weekdays; guest rice-cooking participation unverified.', '有口译附加费与公开上课日限制；客人亲自煮饭尚未核实。'],
+    ask: ['Which rice steps are hands-on, and can a compatible Kyoto date be arranged?', '哪些煮饭步骤由学员动手？能否安排符合京都行程的日期？'],
+    sources: [['official', 'https://suiren-group.com/school/index_class_en.html']] },
+  { code: 'E', id: 'satoru-akiko', name: ['Satoru & Akiko · Arashiyama home class', 'Satoru 与 Akiko · 岚山家庭料理课'],
+    rice: ['The host listing explicitly describes cooking sushi rice in a pot, then seasoning it. This is the clearest explicit pot-cooking claim among these descriptions, not an independently verified lesson.', '主办者页面明确描述锅中煮寿司饭后调味，是这些介绍中最明确的锅煮饭表述，但并非独立验证过的教学。'],
+    participation: ['Confirm who washes, soaks and cooks the grains, and whether guests also cool the rice themselves.', '核实由谁淘米、浸泡与煮饭，以及客人是否也亲自冷却米饭。'],
+    instructor: ['Host profiles describe long professional-kitchen experience and English support; verify the actual teaching arrangement.', '主办者简介介绍长期专业厨房经验及英语支持；核实实际教学安排。'],
+    location: ['Arashiyama home class; meeting near Hankyu Arashiyama Station. No private home address is published here.', '岚山家庭课，在阪急岚山站附近集合。本页不发布私人住宅地址。'],
+    practical: ['Host listing: about 2 hours. Request the current menu, quote and April 2027 operating schedule.', '主办者页面列约2小时；索取现行菜单、报价与2027年4月运营课表。'],
+    pros: ['Nigiri, maki and temaki with an explicit pot-rice step in the listing.', '有握寿司、寿司卷与手卷，页面明确列出锅煮饭步骤。'],
+    cons: ['Current listing/menu details need reconfirmation. The official profile identifies Satoru & Akiko as Kyoto Green Cuisine: one operator, not another separate sushi candidate.', '现行页面／菜单细节需再确认。官方简介将 Satoru 与 Akiko 列为 Kyoto Green Cuisine：同一主办方，不能再算另一个寿司候选。'],
+    ask: ['Is this exact nigiri/maki/temaki class running in April, with each guest cooking raw rice?', '4月是否运营这一个握寿司／寿司卷／手卷课程，且每位客人都亲自从生米煮饭？'],
+    sources: [['host', 'https://airkitchen.me/kitchen/11753.php'], ['about', 'https://www.kyotogreencuisine.jp/about-us/']] },
+  { code: 'F', id: 'roujiya', name: ['Roujiya · Kaori', 'Roujiya ろうじ屋 · Kaori'],
+    rice: ['Klook explicitly describes washing and cooking rice; the official Sushi and Dashi program does not state those steps as clearly.', 'Klook 明确描述淘米与煮饭；官方寿司与高汤课程并未同样明确列出这些步骤。'],
+    participation: ['Promising partner claim; confirm washing, soaking, cooking, seasoning and cooling with Kaori for the exact class.', '合作平台描述值得进一步询问；须向 Kaori 核实具体课程的淘米、浸泡、煮饭、调味与冷却。'],
+    instructor: ['Official profile describes Kaori as an English-speaking instructor with over ten years of class experience.', '官方简介介绍 Kaori 以英语授课，有十年以上开课经验。'],
+    location: ['Nijo area, Kyoto, in a traditional home setting.', '京都二条一带的传统住宅环境。'],
+    practical: ['Official listing: about 2 hours, ¥9,500/person. Klook describes a 2.5-hour package; verify which curriculum, duration and fee applies.', '官方列约2小时、每人¥9,500；Klook 介绍2.5小时套餐。须核实具体课程、时长与费用。'],
+    pros: ['Sushi plus dashi and a promising rice-preparation description.', '兼有寿司与高汤，以及值得核实的备饭描述。'],
+    cons: ['Partner and official descriptions differ; published rice steps do not guarantee personal participation. The earlier airKitchen listing returned 404 at this check; use the official and Klook sources.', '合作平台与官方介绍不同；列出煮饭步骤不保证客人亲自操作。先前 airKitchen 页面本次核查返回404；请参考官方与 Klook 资料。'],
+    ask: ['Does the booked program include guest-led cooking from raw grains, and how does it differ across listings?', '具体预约项目是否由客人从生米开始煮饭？不同平台的项目有何差别？'],
+    sources: [['official', 'https://kyotobase.com/cooking-class/'], ['partner', 'https://www.klook.com/activity/103266-2-half-hr-join-kyoto-class-kyoto-style-sushi-making/']] }
+];
+
+let language = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function render() {
+  const t = copy[language], n = language === 'zh' ? 1 : 0;
+  document.documentElement.lang = n ? 'zh-CN' : 'en';
+  document.title = t.title + ' · Japan 2027';
+  document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = t[node.dataset.copy]; });
+  document.getElementById('language-control').setAttribute('aria-label', t.languageLabel);
+  for (const code of ['en', 'zh']) document.getElementById('lang-' + code).setAttribute('aria-pressed', String(language === code));
+  document.getElementById('rice-criteria').replaceChildren(...t.steps.map(step => element('li', step)));
+  const nav = document.getElementById('candidate-nav'), cards = document.getElementById('sushi-cards');
+  nav.setAttribute('aria-label', t.navLabel);
+  nav.replaceChildren(); cards.replaceChildren();
+  for (const candidate of sushiCandidates) {
+    const jump = element('a', candidate.code);
+    jump.href = '#' + candidate.id;
+    jump.setAttribute('aria-label', candidate.code + ' · ' + candidate.name[n]);
+    nav.append(jump);
+    const card = element('article', undefined, 'card');
+    card.id = candidate.id; card.dataset.option = candidate.code;
+    card.setAttribute('aria-labelledby', candidate.id + '-title');
+    const heading = element('h3', candidate.code + ' · ' + candidate.name[n]);
+    heading.id = candidate.id + '-title';
+    card.append(element('p', 'Sushi-only ' + candidate.code + ' / 寿司专项 ' + candidate.code, 'option-code'), element('p', t.pending, 'status'), heading);
+    const details = element('dl');
+    for (const key of ['rice', 'participation', 'instructor', 'location', 'practical', 'pros', 'cons', 'ask']) details.append(element('dt', t[key]), element('dd', candidate[key][n]));
+    const sources = element('div', undefined, 'source');
+    for (const [type, url] of candidate.sources) {
+      const line = element('div'), link = element('a', t[type], 'resource');
+      link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', candidate.name[n] + ': ' + t[type]);
+      line.append(link); sources.append(line);
+    }
+    sources.append(element('p', t.date, 'checked'));
+    card.append(details, sources); cards.append(card);
+  }
+  const reply = element('a', t.answerNav); reply.href = '#answers'; nav.append(reply);
+  document.getElementById('answer-template').textContent = t.template;
+  document.getElementById('broad-link').href = 'experiences.html?lang=' + language;
+}
+for (const code of ['en', 'zh']) document.getElementById('lang-' + code).addEventListener('click', () => { language = code; render(); });
+render();

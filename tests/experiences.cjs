@@ -7,8 +7,8 @@ const http = require('node:http');
 const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
-// Pin the pre-feature guide so the preservation check still runs after merging.
-const baseline = execFileSync('git', ['show', '6573174:index.html'], { cwd: root, encoding: 'utf8' });
+// Pin the guide before the approved issue #5 decisions.
+const baseline = execFileSync('git', ['show', '08cdd84:index.html'], { cwd: root, encoding: 'utf8' });
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 const server = http.createServer((req, res) => {
   const name = new URL(req.url, 'http://localhost').pathname.replace(/^\/japan-anniversary-2027(?=\/)/, '');
@@ -22,139 +22,131 @@ const server = http.createServer((req, res) => {
 });
 let browser;
 let comparisons = 0, regressions = 0;
+const vm = require('node:vm');
+function reportData(html) {
+  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1].split("document.getElementById('lang-en').addEventListener")[0];
+  return JSON.parse(vm.runInNewContext(script+';JSON.stringify({S,COSTS,FX,dest,exps,photos,sourceURLs})'));
+}
+const before=reportData(baseline), after=reportData(fs.readFileSync(path.join(root,'index.html'),'utf8'));
+assert.deepEqual(after.COSTS,before.COSTS,'Keep every original budget total and category allowance');
+assert.deepEqual(after.FX,before.FX);assert.deepEqual(after.dest,before.dest);assert.deepEqual(after.photos,before.photos);
+const changedKeys = new Set(['navSushiCompare','exp4Photo','exp6Photo','exp3T','exp3D','exp3M','exp4T','exp4D','exp4M','exp5T','exp5D','exp5M','exp6T','exp6D','exp6M','kyotoDesc','recTextB','expIntro','totalLabel','budgetCaution','sourcesIntro','dayA','dayB','notes','sourceNames','budgetA','budgetB']);
+for(const lang of ['en','zh']) {
+  for(const [key,value] of Object.entries(before.S[lang])) if(!changedKeys.has(key)) assert.deepEqual(after.S[lang][key],value,`Unrelated translation changed: ${lang}/${key}`);
+  for(const plan of ['A','B']) {
+    const a=after.S[lang]['day'+plan], b=before.S[lang]['day'+plan];
+    assert.deepEqual(a.map(day=>day.slice(0,2)),b.map(day=>day.slice(0,2)),'Dates and weekdays must stay fixed');
+    for(let i=plan==='A'?6:5;i<b.length;i++)assert.deepEqual(a[i],b[i],'Hakone/Tokyo days must stay unchanged');
+    assert.deepEqual(after.S[lang]['budget'+plan].map(row=>row[1]),before.S[lang]['budget'+plan].map(row=>row[1]));
+  }
+  for(const i of [0,2,3,4])assert.deepEqual(after.S[lang].notes[i],before.S[lang].notes[i]);
+  assert.equal(after.S[lang].sourceNames.length,after.sourceURLs.length);
+  assert.equal(after.S[lang].exp3T,undefined,'Remove dormant workshop data');
+}
+const expectedExps=structuredClone(before.exps.filter(item=>item.id!==3));
+Object.assign(expectedExps.find(item=>item.id===4),{photo:'byodoin',link:'https://tokaan.net/'});
+expectedExps.find(item=>item.id===5).link='sushi-classes.html';
+expectedExps.find(item=>item.id===6).link='https://www.mouriya.co.jp/en/gion';
+assert.deepEqual(after.exps,expectedExps);
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  const origin = `http://127.0.0.1:${server.address().port}`;
-  browser = await chromium.launch({
-    executablePath: process.env.BROWSER_PATH || (fs.existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined),
-    headless: true, args: ['--no-sandbox']
-  });
-  const context = await browser.newContext();
-  context.setDefaultTimeout(10000);
-  context.setDefaultNavigationTimeout(10000);
-  // Avoid spending the matrix run on long smooth-scroll animations between controls.
-  await context.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
-    const style = document.createElement('style');
-    style.textContent = 'html{scroll-behavior:auto!important}';
-    document.head.append(style);
-  }));
-  const errors = [];
-  const external = [];
-  context.on('page', page => page.on('pageerror', error => errors.push(error.message)));
-  await context.route('**/*', route => {
-    const url = route.request().url();
-    if (url.startsWith(origin)) return route.continue();
-    external.push(url);
-    return route.abort();
-  });
-  const page = await context.newPage();
-  const expected = {
-    tea: ['Q1', ['camellia', 'tokaan', 'taihoan']],
-    matcha: ['Q2', ['komurasaki', 'fukujuen-uji', 'fukujuen-cha']],
-    sushi: ['Q3', ['atelier', 'musubu', 'moon-back']],
-    wagyu: ['Q4', ['kosa', 'mouriya', 'misono', 'green-cuisine']]
-  };
-  for (const width of [320, 390, 768, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto(origin + '/experiences.html');
-    for (const lang of ['zh', 'en']) {
-      await page.locator('#lang-' + lang).click();
-      assert.equal(await page.locator('html').getAttribute('lang'), lang === 'zh' ? 'zh-CN' : 'en');
-      assert.equal(await page.locator('#lang-' + lang).getAttribute('aria-pressed'), 'true');
-      assert.equal(await page.locator('.category').count(), 4);
-      assert.equal(await page.locator('.card').count(), 13);
-      assert.equal(await page.locator('.card.current').count(), 4);
-      assert.equal(await page.locator('.card.traveler').count(), 3);
-      assert.equal(await page.locator('.card.researched').count(), 6);
-      for (const [category, [question, ids]] of Object.entries(expected)) {
-        assert.ok((await page.locator('#' + category + ' h2').textContent()).startsWith(question + ' · '));
-        for (const [index, id] of ids.entries()) {
-          const letter = String.fromCharCode(65 + index);
-          const card = page.locator(`[data-candidate="${id}"]`);
-          assert.equal(await card.getAttribute('data-option'), letter);
-          assert.equal(await card.locator('.option-code').textContent(), question + ' = ' + letter);
-          assert.ok((await card.locator('h3').textContent()).startsWith(letter + ' · '));
+  const origin=`http://127.0.0.1:${server.address().port}`;
+  browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined),headless:true,args:['--no-sandbox']});
+  const context=await browser.newContext();context.setDefaultTimeout(10000);context.setDefaultNavigationTimeout(10000);
+  await context.addInitScript(()=>document.addEventListener('DOMContentLoaded',()=>{const style=document.createElement('style');style.textContent='html{scroll-behavior:auto!important}';document.head.append(style);}));
+  const errors=[], external=[];
+  context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
+  await context.route('**/*',route=>{if(route.request().url().startsWith(origin))return route.continue();external.push(route.request().url());return route.abort();});
+  const page=await context.newPage();
+  const stableIds=['atelier','musubu','moon-back','suiren','satoru-akiko','roujiya'];
+  const expectedRice={en:['already cooked','unconfirmed','freshly cooked','making rice','in a pot','Klook explicitly'],zh:['米饭已煮好','尚未确认','刚煮好的米饭','制作米饭','锅中煮','Klook 明确']};
+  for(const route of ['experiences.html','sushi-classes.html'])for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});await page.goto(origin+'/'+route);
+    for(const lang of ['en','zh']){
+      await page.locator('#lang-'+lang).click();assert.equal(await page.locator('html').getAttribute('lang'),lang==='zh'?'zh-CN':'en');
+      assert.equal(await page.locator('#lang-'+lang).getAttribute('aria-pressed'),'true');
+      assert.equal(await page.locator('form,iframe,input,textarea,select,button[type="submit"]').count(),0);
+      if(route==='experiences.html'){
+        assert.equal(await page.locator('.card').count(),13);assert.equal(await page.locator('.card.preferred').count(),2);
+        for(const id of ['tokaan','mouriya'])assert.ok((await page.locator(`[data-candidate="${id}"]`).getAttribute('class')).includes('preferred'));
+        for(const [id,state] of [['camellia','former'],['komurasaki','removed'],['atelier','pending'],['kosa','former']]){
+          const card=page.locator(`[data-candidate="${id}"]`);assert.ok((await card.getAttribute('class')).includes(state));assert.equal(await card.locator('.status').textContent(),lang==='en'?({former:'Previous choice · no longer recommended',removed:'Separate workshop removed · not planned',pending:'Sushi operator undecided · not selected'})[state]:({former:'原选择 · 不再推荐',removed:'已取消单独工作坊 · 不在计划中',pending:'寿司主办方待定 · 未选定'})[state]);
         }
-        const hint = await page.locator('#' + category + ' .reply-hint').textContent();
-        assert.ok(hint.includes(question + ' = A / B / C'));
-        assert.ok(hint.includes('?'));
+        for(const id of ['tokaan','taihoan','fukujuen-uji'])assert.equal(await page.locator(`[data-candidate="${id}"] .chip`).textContent(),lang==='en'?'Suggested by travelers (wife/user)':'旅行者提出（妻子／用户）');
+        assert.ok((await page.locator('#sushi .option-code').first().textContent()).includes(lang==='en'?'Historical':'历史'));
+        assert.ok((await page.locator('#matcha .category-intro').textContent()).includes(lang==='en'?'no separate matcha workshop':'不安排单独抹茶课'));
+        assert.ok((await page.locator('#answer-template').textContent()).includes(lang==='en'?'Sushi-only = ___':'寿司专项 = ___'));
+        assert.equal(await page.locator('#sushi a[href^="sushi-classes.html"]').getAttribute('href'),'sushi-classes.html?lang='+lang);
+        assert.equal(await page.locator('dd').count(),39);
+      }else{
+        assert.equal(await page.locator('#sushi-cards .card').count(),6);assert.equal(await page.locator('#rice-criteria li').count(),5);
+        assert.equal(await page.locator('.card.preferred,.card.selected,input:checked').count(),0);
+        assert.equal(await page.locator('.source a').count(),9);
+        for(const [i,id]of stableIds.entries()){
+          const card=page.locator('#'+id);assert.equal(await card.getAttribute('data-option'),String.fromCharCode(65+i));
+          assert.ok((await card.locator('h3').textContent()).startsWith(String.fromCharCode(65+i)+' · '));
+          assert.ok((await card.locator('dd').first().textContent()).includes(expectedRice[lang][i]));
+          assert.equal(await card.locator('dd').count(),8);assert.ok((await card.locator('.status').textContent()).includes(lang==='en'?'Unselected':'尚未选定'));
+        }
+        assert.ok((await page.locator('#satoru-akiko').textContent()).includes('Kyoto Green Cuisine'));
+        assert.ok((await page.locator('#roujiya').textContent()).includes('404'));
+        assert.ok((await page.locator('#suiren').textContent()).includes('7,700'));
+        assert.ok((await page.locator('#suiren').textContent()).includes(lang==='en'?'Monday':'周一'));
+        assert.ok((await page.locator('#answer-template').textContent()).includes('___'));
+        assert.ok((await page.locator('#answer-template').textContent()).includes('?'));
+        assert.ok((await page.locator('[data-copy="evidenceNote"]').textContent()).includes(lang==='en'?'not independent verification':'不能独立证实'));
       }
-      for (const id of ['tokaan', 'taihoan', 'fukujuen-uji']) {
-        assert.equal(await page.locator(`[data-candidate="${id}"] .chip`).textContent(), lang === 'en' ? 'Suggested by travelers (wife/user)' : '旅行者提出（妻子／用户）');
+      for(const link of await page.locator('.source a').all()){
+        assert.ok((await link.getAttribute('href')).startsWith('https://'));assert.equal(await link.getAttribute('target'),'_blank');assert.equal(await link.getAttribute('rel'),'noopener noreferrer');assert.ok(await link.getAttribute('aria-label'));
       }
-      assert.equal(await page.locator('[data-candidate="green-cuisine"] .chip.type').textContent(), lang === 'en' ? 'Different type of experience' : '不同类型的体验');
-      assert.equal(await page.locator('dd').count(), 39);
-      assert.equal(await page.locator('.source .checked').count(), 13);
-      for (const link of await page.locator('.source a').all()) {
-        assert.ok((await link.getAttribute('href')).startsWith('https://'));
-        assert.equal(await link.getAttribute('target'), '_blank');
-        assert.equal(await link.getAttribute('rel'), 'noopener noreferrer');
-        assert.ok(await link.getAttribute('aria-label'));
-      }
-      assert.equal(await page.locator('form,iframe,input,select,textarea,button[type="submit"]').count(), 0);
-      const instructions = await page.locator('[data-copy="answerIntro"]').textContent();
-      assert.ok(instructions.includes('Q1 = B'));
-      assert.ok(instructions.includes(lang === 'en' ? 'Sushi class = B' : '寿司课 = B'));
-      assert.ok(instructions.includes(lang === 'en' ? 'trip Option A/B' : '旅行方案 A／B'));
-      const template = await page.locator('#answer-template').textContent();
-      assert.equal(template.split('\n').length, 4);
-      for (const question of ['Q1', 'Q2', 'Q3', 'Q4']) assert.ok(template.includes(question + ' ('));
-      assert.equal(template.match(/= ___/g).length, 4);
-      const layout = await page.evaluate(() => ({
-        overflow: document.documentElement.scrollWidth > innerWidth,
-        blank: [...document.querySelectorAll('h1,h2,h3,dd,.chip,[data-copy]')].some(e => !e.textContent.trim()),
-        invisible: [...document.querySelectorAll('.card,.category')].some(e => !e.getBoundingClientRect().width || !e.getBoundingClientRect().height)
-      }));
-      assert.deepEqual(layout, { overflow: false, blank: false, invisible: false });
-      const output = process.env.SCREENSHOT_DIR;
-      if (output && [390, 1440].includes(width)) {
-        fs.mkdirSync(output, { recursive: true });
-        await page.screenshot({ path: path.join(output, `comparison-${width}-${lang}.png`), fullPage: true });
+      const layout=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,blank:[...document.querySelectorAll('[data-copy],h1,h2,h3,dd,.chip,.status')].some(e=>!e.textContent.trim()),invisible:[...document.querySelectorAll('.card')].some(e=>!e.getBoundingClientRect().width)}));
+      assert.deepEqual(layout,{overflow:false,blank:false,invisible:false});
+      assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
+      if(process.env.SCREENSHOT_DIR&&[390,1440].includes(width)){
+        fs.mkdirSync(process.env.SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,route.replace('.html','')+'-'+width+'-'+lang+'.png'),fullPage:true});
       }
       comparisons++;
     }
   }
-  assert.deepEqual(external, [], 'Comparison should not contact external services');
-  await page.goto(origin + '/experiences.html?lang=zh');
-  assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
-  await page.locator('#lang-en').focus();
-  await page.keyboard.press('Enter');
-  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-  // The original guide must differ only by its new translated navigation link.
-  const oldPage = await context.newPage();
-  await oldPage.goto(origin + '/baseline.html'); await page.goto(origin + '/index.html');
-  await page.bringToFront();
-  for (const width of [1440, 390, 320]) {
-    await page.setViewportSize({ width, height: 900 });
-    for (const plan of ['A', 'B']) for (const lang of ['en', 'zh']) for (const currency of ['usd', 'jpy', 'cny']) {
-      // Render expected baseline data directly; exercise the changed page's real controls.
-      // This avoids background-tab animation throttling during baseline clicks.
-      await oldPage.evaluate(state => {
-        opt = state.plan; lang = state.lang; currency = state.currency; update();
-      }, { plan, lang, currency: currency.toUpperCase() });
-      await page.locator(`.pick[onclick="choosePlan('${plan}')"]`).click();
-      await page.locator('#lang-' + lang).click(); await page.locator('#cur-' + currency).click();
-      const snapshot = target => target.evaluate(() => {
-        const main = document.querySelector('main').cloneNode(true);
-        main.querySelector('[data-t="navExperiencesCompare"]')?.parentElement.remove();
-        // Image error fallbacks run at different times as lazy images enter view.
-        main.querySelectorAll('.photo,.photo img').forEach(node => node.removeAttribute('style'));
-        return main.innerHTML;
-      });
-      assert.equal(await snapshot(page), await snapshot(oldPage), `${width}/${plan}/${lang}/${currency}: guide changed`);
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-      assert.equal(await page.locator('[data-t="navExperiencesCompare"]').isVisible(), true);
+  assert.deepEqual(external,[],'Comparison pages must not contact external services');
+  await page.goto(origin+'/sushi-classes.html?lang=zh');assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
+  await page.locator('#lang-en').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  const oldPage=await context.newPage();await oldPage.goto(origin+'/baseline.html');await page.goto(origin+'/index.html');await page.bringToFront();
+  assert.equal(await page.locator('#cur-usd').getAttribute('aria-pressed'),'true');
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    for(const plan of ['A','B'])for(const lang of ['en','zh'])for(const currency of ['usd','jpy','cny']){
+      await oldPage.evaluate(state=>{opt=state.plan;lang=state.lang;currency=state.currency;update();},{plan,lang,currency:currency.toUpperCase()});
+      await page.locator(`.pick[onclick="choosePlan('${plan}')"]`).click();await page.locator('#lang-'+lang).click();await page.locator('#cur-'+currency).click();
+      for(const selector of ['.hero','#compareGrid','#heroPlan','#routeStopsList','#budgetTotal','#fxNote'])assert.equal(await page.locator(selector).innerHTML(),await oldPage.locator(selector).innerHTML());
+      assert.deepEqual(await page.locator('#budgetBreakdown strong').allTextContents(),await oldPage.locator('#budgetBreakdown strong').allTextContents());
+      for(const [selector,attr]of [['#google-embed','src'],['#externalRoute','href']])assert.equal(await page.locator(selector).getAttribute(attr),await oldPage.locator(selector).getAttribute(attr));
+      assert.equal(await page.locator('.experience-card').count(),plan==='A'?10:12);assert.equal(await page.locator('.day').count(),plan==='A'?9:11);
+      const active=await page.locator('main').innerText();assert.doesNotMatch(active,/Camellia|Komurasaki|Kōsa|Atelier SUSHI|小紫庵/);
+      assert.ok(active.includes('Tōka-an')||active.includes('桃花庵'));assert.ok(active.includes('Mouriya Gion'));
+      const tea=page.locator('.experience-card').filter({hasText:lang==='en'?'Tōka-an tea ceremony':'桃花庵茶道'});
+      assert.equal(await tea.locator('a').getAttribute('href'),'https://tokaan.net/');
+      const sushi=page.locator('.experience-card').filter({hasText:lang==='en'?'Sushi class — operator to be decided':'寿司课——主办方待定'});
+      assert.equal(await sushi.locator('a').getAttribute('href'),'sushi-classes.html');assert.ok((await sushi.textContent()).includes(lang==='en'?'raw rice grains':'生米'));
+      assert.equal(await page.locator('.experience-card h3').filter({hasText:/matcha|抹茶/i}).count(),0);
+      assert.ok((await page.locator('.day').nth(2).textContent()).includes(lang==='en'?'Uji':'宇治'));
+      assert.ok((await page.locator('.day').nth(2).textContent()).includes(lang==='en'?'Tōka-an':'桃花庵'));
+      assert.ok((await page.locator('.day.anniv').textContent()).includes('Mouriya Gion'));
+      assert.ok((await page.locator('.day.anniv').textContent()).includes(lang==='en'?'Not reserved':'未预订'));
+      assert.ok((await page.locator('[data-t="budgetCaution"]').textContent()).includes(lang==='en'?'legacy planning allowances':'旧版规划额度'));
+      const sourceLinks=await page.locator('#sourceList a').evaluateAll(nodes=>nodes.map(n=>({label:n.textContent,url:n.getAttribute('href')})));
+      assert.deepEqual(sourceLinks.map(item=>item.url),after.sourceURLs);
+      assert.deepEqual(sourceLinks.map(item=>item.label),after.S[lang].sourceNames.map(name=>name+' ↗'));
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+      assert.equal(await page.locator('[data-t]').evaluateAll(nodes=>nodes.some(node=>!node.textContent.trim())),false);
       regressions++;
     }
-    console.error(`Original guide regressions passed: ${width}px`);
+    console.error(`Itinerary regression configurations passed: ${width}px`);
   }
-  // Verify ordinary relative navigation works under GitHub Pages' repository prefix.
-  await page.goto(origin + '/japan-anniversary-2027/index.html');
-  const nav = page.locator('a[href="experiences.html"]');
-  await nav.click(); await page.waitForURL('**/japan-anniversary-2027/experiences.html');
-  await page.locator('.back').click(); await page.waitForURL('**/japan-anniversary-2027/index.html');
-  assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ comparisonConfigurations: comparisons, stableAnswerCodes: 'passed', noAnswerCollection: 'passed', guideRegressionConfigurations: regressions, jsErrors: errors, externalNetwork: 'blocked; provider/map/photo loading not tested' }, null, 2));
-})().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => {
-  await browser?.close(); server.close();
-});
+  await page.goto(origin+'/japan-anniversary-2027/index.html');await page.locator('a[data-t="navSushiCompare"]').click();await page.waitForURL('**/japan-anniversary-2027/sushi-classes.html');
+  await page.locator('#broad-link').click();await page.waitForURL('**/japan-anniversary-2027/experiences.html?lang=en');
+  await page.locator('#lang-zh').click();await page.locator('#sushi a[href^="sushi-classes.html"]').click();await page.waitForURL('**/sushi-classes.html?lang=zh');assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
+  await page.locator('.back').first().click();await page.waitForURL('**/japan-anniversary-2027/index.html');
+  assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({comparisonConfigurations:comparisons,itineraryConfigurations:regressions,budgetTotalsAndAllowances:'unchanged',unrelatedContent:'unchanged',jsErrors:errors,externalLoads:'blocked in browser suite; provider research checked separately'},null,2));
+})().catch(error=>{console.error(error);process.exitCode=1;}).finally(async()=>{await browser?.close();server.close();});
