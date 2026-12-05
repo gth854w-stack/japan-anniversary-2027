@@ -2,42 +2,44 @@
 
 const copy = {
   en: {
-    skip: 'Skip to comparison', back: '← Back to the itinerary', kicker: 'SUSHI ONLY · OPERATOR UNDECIDED',
-    title: 'Which sushi class?',
-    intro: 'Compare six candidates before choosing. A–F below are sushi-only codes, separate from trip Option A/B and historical Q3 codes. No provider is selected or reserved.',
+    skip: 'Skip to comparison', back: '← Back to the itinerary', kicker: 'SUSHI ONLY · D PREFERRED, NOT RESERVED',
+    title: 'Sushi classes · D preferred',
+    intro: 'Kyoto Japanese Food Studio / Miyagawacho Suiren is preferred as Sushi-only D, not reserved. All six candidates remain for review. A–F codes are separate from trip Option A/B and historical Q3.',
     evidenceNote: 'Published descriptions are evidence of what is advertised, not independent verification of what guests actually do. Confirm the full rice process and April 2027 operation directly.',
+    schedule: 'Preferred Option A: Monday April 12 is the early Fushimi Inari hike; Tuesday April 13 targets Suiren 11:00–13:30, unreserved and subject to April availability. Option B keeps its April 13 departure: a Saturday April 10 session IF offered would need careful relocation of Uji/Tōka-an, potentially to Monday April 12, or an alternate compatible class/date. No Option B rearrangement is guaranteed.',
     criteriaTitle: 'The key requirement: start with raw rice grains',
     criteriaIntro: 'Seasoning pre-cooked rice is not the same as cooking rice. Ideally guests perform all five steps, rather than only watching a demonstration:',
     steps: ['Wash raw rice', 'Soak the grains', 'Cook the rice', 'Season with sushi vinegar', 'Cool and handle the rice'],
-    priceNote: 'Durations and prices are indicative source listings checked December 1, 2026, not April 2027 quotes. JPY prices do not revise the itinerary budget.',
-    candidateTitle: 'Six candidates · none selected', rice: 'Rice-cooking evidence', participation: 'Guest participation / gaps',
+    priceNote: 'Suiren’s published schedule, curriculum and fees were rechecked December 5, 2026; other source listings date to December 1. All prices are indicative, not April 2027 quotes. JPY figures do not revise the itinerary budget.',
+    candidateTitle: 'Six candidates · D preferred, not reserved', rice: 'Rice-cooking evidence', participation: 'Guest participation / gaps',
     instructor: 'Instruction experience', location: 'Location', practical: 'Duration / price', pros: 'Pros', cons: 'Cons / uncertainty',
-    ask: 'Ask before choosing', pending: 'Unselected · April 2027 unconfirmed',
-    answerTitle: 'Reply by message',
-    answerIntro: 'Send Sushi-only = A, B, C, D, E, F or ?. Use ? if undecided. Copy this blank template into your own message; the page does not submit or save answers.',
-    template: 'Sushi-only = ___ (A–F or ?)\nRaw-rice cooking required = yes\nSecond choice / questions = ___',
-    checked: 'Source check: December 1, 2026. No April 2027 booking, class availability or hands-on curriculum is confirmed.',
-    broad: 'See the approved tea and dinner decisions ↗', languageLabel: 'Comparison language', navLabel: 'Sushi candidates',
+    ask: 'Ask before booking', preferred: 'Preferred · not reserved · April 2027 unconfirmed', pending: 'Alternative · unselected',
+    answerTitle: 'Discuss the preferred choice',
+    answerIntro: 'D is preferred, not reserved. You can still discuss it or suggest an alternative A–F or ?. Copy the discussion template into your own message; the page does not submit or save answers.',
+    template: 'Preferred sushi class = D · Suiren (not reserved)\nDiscussion / alternative (A–F or ?) = ___\nConfirm personal raw-rice cooking and English interpretation = ___',
+    checked: 'Suiren rechecked December 5, 2026; other sources December 1. No April 2027 booking, class availability or each guest’s personal rice-cooking participation is confirmed.',
+    broad: 'See the approved experience decisions ↗', languageLabel: 'Comparison language', navLabel: 'Sushi candidates',
     official: 'Official provider ↗', faq: 'Official FAQ ↗', partner: 'Partner listing ↗', host: 'Host listing ↗', about: 'Official operator profile ↗',
     date: 'Sources checked: 2026-12-01', answerNav: 'Reply template'
   },
   zh: {
-    skip: '跳至课程比较', back: '← 返回原行程', kicker: '寿司专项 · 主办方待定',
-    title: '选择哪一个寿司课？',
-    intro: '先比较六个候选再决定。下方 A–F 为寿司专项代码，与旅行方案 A／B 及历史 Q3 代码分开。尚未选定或预订任何主办方。',
+    skip: '跳至课程比较', back: '← 返回原行程', kicker: '寿司专项 · 首选 D，尚未预订',
+    title: '寿司课比较 · 首选 D',
+    intro: '首选寿司专项 D：Kyoto Japanese Food Studio／宫川町水簾（Suiren），尚未预订。六候选均保留供审阅。A–F 代码与旅行方案 A／B 及历史 Q3 分开。',
     evidenceNote: '公开介绍只能证明宣传内容，不能独立证实客人实际操作的步骤。须直接核实完整煮饭流程与2027年4月是否运营。',
+    schedule: '首选方案A：4月12日周一清晨徒步伏见稻荷，4月13日周二目标为11:00–13:30的 Suiren 课程，尚未预订，须确认4月名额。方案B保留4月13日离开京都的安排：若4月10日周六有课，须仔细审查宇治／桃花庵移日（可能至4月12日周一），或另找兼容课程／日期。方案B调整不作保证。',
     criteriaTitle: '核心要求：从生米开始煮饭',
     criteriaIntro: '给已煮熟的米饭调味，不等于亲自煮饭。理想情况下，客人亲自完成五个步骤，而不只是观看演示：',
     steps: ['淘洗生米', '浸泡米粒', '煮饭', '用寿司醋调味', '冷却并处理米饭'],
-    priceNote: '时长及价格为2026年12月1日核查的公开参考信息，并非2027年4月报价。日元价格不会改动原行程预算。',
-    candidateTitle: '六个候选 · 均未选定', rice: '煮饭证据', participation: '客人操作／证据缺口',
+    priceNote: 'Suiren 的公开课表、课程与费用重新核查于2026年12月5日；其他资料核查于12月1日。所有价格仅供参考，并非2027年4月报价。日元金额不会改动原行程预算。',
+    candidateTitle: '六个候选 · 首选 D，尚未预订', rice: '煮饭证据', participation: '客人操作／证据缺口',
     instructor: '教学经验', location: '地点', practical: '时长／价格', pros: '优点', cons: '缺点／不确定事项',
-    ask: '决定前须询问', pending: '尚未选定 · 2027年4月未确认',
-    answerTitle: '通过消息回复',
-    answerIntro: '发送 寿司专项 = A、B、C、D、E、F 或 ?。尚未决定填 ?。可将下方空白模板复制到自己的消息中；本页不会提交或保存答案。',
-    template: '寿司专项 = ___（A–F 或 ?）\n必须从生米煮饭 = 是\n第二选择／问题 = ___',
-    checked: '资料核查：2026年12月1日。2027年4月的预订、课程名额及亲自操作内容均未确认。',
-    broad: '查看已批准的茶道与晚餐决定 ↗', languageLabel: '比较页面语言', navLabel: '寿司课候选',
+    ask: '预订前须询问', preferred: '首选 · 尚未预订 · 2027年4月未确认', pending: '备选 · 未选定',
+    answerTitle: '讨论首选课程',
+    answerIntro: '首选 D，尚未预订。仍可讨论或提出 A–F 其他建议或 ?。可将讨论模板复制到自己的消息中；本页不会提交或保存答案。',
+    template: '首选寿司课 = D · Suiren（尚未预订）\n讨论／其他建议（A–F 或 ?）= ___\n确认亲自从生米煮饭与英语口译 = ___',
+    checked: 'Suiren 重新核查于2026年12月5日，其他资料为12月1日。2027年4月预订、课程名额及每位客人亲自煮饭的内容均未确认。',
+    broad: '查看已批准的体验决定 ↗', languageLabel: '比较页面语言', navLabel: '寿司课候选',
     official: '官方主办方 ↗', faq: '官方常见问题 ↗', partner: '合作平台页面 ↗', host: '主办者活动页面 ↗', about: '官方主办者介绍 ↗',
     date: '资料核查：2026-12-01', answerNav: '回复模板'
   }
@@ -75,15 +77,15 @@ const sushiCandidates = [
     cons: ['Short format; freshly cooked rice is not proof of raw-rice cooking by guests.', '课程简短；刚煮好的米饭不等于客人亲自从生米煮饭。'],
     ask: ['Does this session actually include cooking uncooked rice, or only seasoning cooked rice?', '本场次实际包含从生米煮饭，还是仅给熟饭调味？'],
     sources: [['official', 'https://www.moonandbackkyoto.com/sushi-experience']] },
-  { code: 'D', id: 'suiren', name: ['Kyoto Japanese Food Studio · Miyagawacho Suiren', '京都日本料理工作室 · 宫川町水簾'],
+  { code: 'D', id: 'suiren', preferred: true, checked: '2026-12-05', name: ['Kyoto Japanese Food Studio · Miyagawacho Suiren', '京都日本料理工作室 · 宫川町水簾'],
     rice: ['Official curriculum includes making rice and sushi vinegar, giving stronger production evidence than assembly-only classes.', '官方课程包含制作米饭与寿司醋，比只组装寿司的课程有更明确的制作证据。'],
     participation: ['Still verify whether students themselves wash, soak and cook raw grains, then season and cool them.', '仍需核实学员是否亲自淘米、浸泡、用生米煮饭，再调味与冷却。'],
     instructor: ['Official biography identifies executive chef Munehiro Shimatani; teaching is chef-led.', '官方简介列行政总厨 Munehiro Shimatani，由厨师授课。'],
     location: ['Kyoto Station area; public cooking studio.', '京都站一带的公开料理工作室。'],
-    practical: ['Published Tue/Thu/Sat 11:00–13:30; ¥16,500/person plus ¥7,700/person for an English interpreter. Indicative only; reconfirm dates and fees. April 12, 2027 is Monday.', '公开为周二／四／六11:00–13:30；每人¥16,500，英语口译另加每人¥7,700。仅供参考，重新确认日期与费用。2027年4月12日为周一。'],
+    practical: ['Rechecked Dec 5, 2026: published Tue/Thu/Sat 11:00–13:30; ¥16,500 tuition + ¥7,700 English interpretation per person = ¥24,200/person, ¥48,400 for two if both surcharges apply. Indicative, not confirmed 2027 pricing; verify interpretation, fees and availability.', '2026年12月5日重新核查：公开周二／四／六11:00–13:30；每人学费¥16,500＋英语口译¥7,700＝¥24,200，若两人均收附加费，两人¥48,400。仅为参考，并非2027年确认价格；核实口译、费用与名额。'],
     pros: ['Broader Japanese-cooking curriculum alongside sushi.', '除寿司外，还涵盖更广泛的日本料理内容。'],
     cons: ['Interpreter surcharge and limited published weekdays; guest rice-cooking participation unverified.', '有口译附加费与公开上课日限制；客人亲自煮饭尚未核实。'],
-    ask: ['Which rice steps are hands-on, and can a compatible Kyoto date be arranged?', '哪些煮饭步骤由学员动手？能否安排符合京都行程的日期？'],
+    ask: ['Confirm each traveler’s five hands-on rice steps, English interpreter and per-person charges. The page lists applying at least 7 days ahead and 100% cancellation from 7 days before; reconfirm current terms before reserving.', '核实每位客人亲自操作煮饭五步、英语口译及每人收费。页面列至少提前7天申请，开课前7天起收100%取消费；预订前须重新确认现行条款。'],
     sources: [['official', 'https://suiren-group.com/school/index_class_en.html']] },
   { code: 'E', id: 'satoru-akiko', name: ['Satoru & Akiko · Arashiyama home class', 'Satoru 与 Akiko · 岚山家庭料理课'],
     rice: ['The host listing explicitly describes cooking sushi rice in a pot, then seasoning it. This is the clearest explicit pot-cooking claim among these descriptions, not an independently verified lesson.', '主办者页面明确描述锅中煮寿司饭后调味，是这些介绍中最明确的锅煮饭表述，但并非独立验证过的教学。'],
@@ -131,12 +133,12 @@ function render() {
     jump.href = '#' + candidate.id;
     jump.setAttribute('aria-label', candidate.code + ' · ' + candidate.name[n]);
     nav.append(jump);
-    const card = element('article', undefined, 'card');
+    const card = element('article', undefined, 'card' + (candidate.preferred ? ' preferred' : ''));
     card.id = candidate.id; card.dataset.option = candidate.code;
     card.setAttribute('aria-labelledby', candidate.id + '-title');
     const heading = element('h3', candidate.code + ' · ' + candidate.name[n]);
     heading.id = candidate.id + '-title';
-    card.append(element('p', 'Sushi-only ' + candidate.code + ' / 寿司专项 ' + candidate.code, 'option-code'), element('p', t.pending, 'status'), heading);
+    card.append(element('p', 'Sushi-only ' + candidate.code + ' / 寿司专项 ' + candidate.code, 'option-code'), element('p', candidate.preferred ? t.preferred : t.pending, 'status'), heading);
     const details = element('dl');
     for (const key of ['rice', 'participation', 'instructor', 'location', 'practical', 'pros', 'cons', 'ask']) details.append(element('dt', t[key]), element('dd', candidate[key][n]));
     const sources = element('div', undefined, 'source');
@@ -146,7 +148,7 @@ function render() {
       link.setAttribute('aria-label', candidate.name[n] + ': ' + t[type]);
       line.append(link); sources.append(line);
     }
-    sources.append(element('p', t.date, 'checked'));
+    sources.append(element('p', candidate.checked ? (n ? '资料核查：' : 'Source checked: ') + candidate.checked : t.date, 'checked'));
     card.append(details, sources); cards.append(card);
   }
   const reply = element('a', t.answerNav); reply.href = '#answers'; nav.append(reply);

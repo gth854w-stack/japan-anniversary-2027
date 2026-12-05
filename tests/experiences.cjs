@@ -7,8 +7,8 @@ const http = require('node:http');
 const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
-// Pin the guide before the approved issue #5 decisions.
-const baseline = execFileSync('git', ['show', '08cdd84:index.html'], { cwd: root, encoding: 'utf8' });
+// Pin the guide before the approved issue #7 decisions.
+const baseline = execFileSync('git', ['show', '1458cc4:index.html'], { cwd: root, encoding: 'utf8' });
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 const server = http.createServer((req, res) => {
   const name = new URL(req.url, 'http://localhost').pathname.replace(/^\/japan-anniversary-2027(?=\/)/, '');
@@ -30,24 +30,34 @@ function reportData(html) {
 const before=reportData(baseline), after=reportData(fs.readFileSync(path.join(root,'index.html'),'utf8'));
 assert.deepEqual(after.COSTS,before.COSTS,'Keep every original budget total and category allowance');
 assert.deepEqual(after.FX,before.FX);assert.deepEqual(after.dest,before.dest);assert.deepEqual(after.photos,before.photos);
-const changedKeys = new Set(['navSushiCompare','exp4Photo','exp6Photo','exp3T','exp3D','exp3M','exp4T','exp4D','exp4M','exp5T','exp5D','exp5M','exp6T','exp6D','exp6M','kyotoDesc','recTextB','expIntro','totalLabel','budgetCaution','sourcesIntro','dayA','dayB','notes','sourceNames','budgetA','budgetB']);
+const changedKeys = new Set(['navSushiCompare','recA','recTextA','recTextB','exp5T','exp5D','exp5M','kyotoDesc','expIntro','budgetCaution','sourcesIntro','dayA','dayB','notes','sourceNames']);
 for(const lang of ['en','zh']) {
   for(const [key,value] of Object.entries(before.S[lang])) if(!changedKeys.has(key)) assert.deepEqual(after.S[lang][key],value,`Unrelated translation changed: ${lang}/${key}`);
   for(const plan of ['A','B']) {
     const a=after.S[lang]['day'+plan], b=before.S[lang]['day'+plan];
     assert.deepEqual(a.map(day=>day.slice(0,2)),b.map(day=>day.slice(0,2)),'Dates and weekdays must stay fixed');
-    for(let i=plan==='A'?6:5;i<b.length;i++)assert.deepEqual(a[i],b[i],'Hakone/Tokyo days must stay unchanged');
+    for(let i=0;i<b.length;i++)if(!(plan==='A'?[4,5]:[2,4]).includes(i))assert.deepEqual(a[i],b[i],'Only approved schedule rows may change');
     assert.deepEqual(after.S[lang]['budget'+plan].map(row=>row[1]),before.S[lang]['budget'+plan].map(row=>row[1]));
   }
   for(const i of [0,2,3,4])assert.deepEqual(after.S[lang].notes[i],before.S[lang].notes[i]);
   assert.equal(after.S[lang].sourceNames.length,after.sourceURLs.length);
   assert.equal(after.S[lang].exp3T,undefined,'Remove dormant workshop data');
 }
-const expectedExps=structuredClone(before.exps.filter(item=>item.id!==3));
-Object.assign(expectedExps.find(item=>item.id===4),{photo:'byodoin',link:'https://tokaan.net/'});
-expectedExps.find(item=>item.id===5).link='sushi-classes.html';
-expectedExps.find(item=>item.id===6).link='https://www.mouriya.co.jp/en/gion';
-assert.deepEqual(after.exps,expectedExps);
+assert.deepEqual(after.exps,before.exps,'Provider card links/photos stay unchanged');
+assert.equal(new Date(Date.UTC(2027,3,12)).getUTCDay(),1);
+assert.equal(new Date(Date.UTC(2027,3,13)).getUTCDay(),2);
+assert.equal(16500+7700,24200);assert.equal((16500+7700)*2,48400);
+// Preserve all six research candidates and existing evidence. Only D's approved
+// preference, updated published price and pre-booking questions change.
+function sushiData(source){return JSON.parse(vm.runInNewContext(source.split('let language =')[0]+';JSON.stringify(sushiCandidates)'));}
+const priorSushi=sushiData(execFileSync('git',['show','1458cc4:sushi-classes.js'],{cwd:root,encoding:'utf8'}));
+const currentSushi=sushiData(fs.readFileSync(path.join(root,'sushi-classes.js'),'utf8'));
+assert.deepEqual(currentSushi.map(item=>item.code),['A','B','C','D','E','F']);
+assert.equal(currentSushi.filter(item=>item.preferred).length,1);
+for(const [i,candidate]of currentSushi.entries()){
+  if(candidate.code!=='D')assert.deepEqual(candidate,priorSushi[i]);
+  else for(const [key,value]of Object.entries(priorSushi[i]))if(!['practical','ask'].includes(key))assert.deepEqual(candidate[key],value);
+}
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const origin=`http://127.0.0.1:${server.address().port}`;
@@ -67,31 +77,40 @@ assert.deepEqual(after.exps,expectedExps);
       assert.equal(await page.locator('#lang-'+lang).getAttribute('aria-pressed'),'true');
       assert.equal(await page.locator('form,iframe,input,textarea,select,button[type="submit"]').count(),0);
       if(route==='experiences.html'){
-        assert.equal(await page.locator('.card').count(),13);assert.equal(await page.locator('.card.preferred').count(),2);
-        for(const id of ['tokaan','mouriya'])assert.ok((await page.locator(`[data-candidate="${id}"]`).getAttribute('class')).includes('preferred'));
-        for(const [id,state] of [['camellia','former'],['komurasaki','removed'],['atelier','pending'],['kosa','former']]){
-          const card=page.locator(`[data-candidate="${id}"]`);assert.ok((await card.getAttribute('class')).includes(state));assert.equal(await card.locator('.status').textContent(),lang==='en'?({former:'Previous choice · no longer recommended',removed:'Separate workshop removed · not planned',pending:'Sushi operator undecided · not selected'})[state]:({former:'原选择 · 不再推荐',removed:'已取消单独工作坊 · 不在计划中',pending:'寿司主办方待定 · 未选定'})[state]);
+        assert.equal(await page.locator('.card').count(),14);assert.equal(await page.locator('.card.preferred').count(),3);
+        for(const id of ['tokaan','mouriya','suiren'])assert.ok((await page.locator(`[data-candidate="${id}"]`).getAttribute('class')).includes('preferred'));
+        for(const [id,state] of [['camellia','former'],['komurasaki','removed'],['atelier','alternative'],['kosa','former']]){
+          const card=page.locator(`[data-candidate="${id}"]`);assert.ok((await card.getAttribute('class')).includes(state));assert.equal(await card.locator('.status').textContent(),lang==='en'?({former:'Previous choice · no longer recommended',removed:'Separate workshop removed · not planned',alternative:'Historical alternative · unselected'})[state]:({former:'原选择 · 不再推荐',removed:'已取消单独工作坊 · 不在计划中',alternative:'历史备选 · 尚未选定'})[state]);
         }
         for(const id of ['tokaan','taihoan','fukujuen-uji'])assert.equal(await page.locator(`[data-candidate="${id}"] .chip`).textContent(),lang==='en'?'Suggested by travelers (wife/user)':'旅行者提出（妻子／用户）');
-        assert.ok((await page.locator('#sushi .option-code').first().textContent()).includes(lang==='en'?'Historical':'历史'));
+        assert.ok((await page.locator('[data-candidate="atelier"] .option-code').textContent()).includes(lang==='en'?'Historical':'历史'));
         assert.ok((await page.locator('#matcha .category-intro').textContent()).includes(lang==='en'?'no separate matcha workshop':'不安排单独抹茶课'));
-        assert.ok((await page.locator('#answer-template').textContent()).includes(lang==='en'?'Sushi-only = ___':'寿司专项 = ___'));
+        assert.ok((await page.locator('#answer-template').textContent()).includes(lang==='en'?'Sushi-only = D':'寿司专项 = D'));
         assert.equal(await page.locator('#sushi a[href^="sushi-classes.html"]').getAttribute('href'),'sushi-classes.html?lang='+lang);
-        assert.equal(await page.locator('dd').count(),39);
+        assert.equal(await page.locator('dd').count(),42);
+        assert.equal(await page.locator('[data-candidate="suiren"] .option-code').textContent(),lang==='en'?'Sushi-only = D':'寿司专项 = D');
+        assert.ok((await page.locator('[data-candidate="suiren"]').textContent()).includes('48,400'));
+        assert.equal(await page.locator('[data-candidate="suiren"] .source a').getAttribute('href'),'https://suiren-group.com/school/index_class_en.html');
       }else{
         assert.equal(await page.locator('#sushi-cards .card').count(),6);assert.equal(await page.locator('#rice-criteria li').count(),5);
-        assert.equal(await page.locator('.card.preferred,.card.selected,input:checked').count(),0);
+        assert.equal(await page.locator('.card.preferred').count(),1);assert.equal(await page.locator('#suiren.preferred').count(),1);
         assert.equal(await page.locator('.source a').count(),9);
         for(const [i,id]of stableIds.entries()){
           const card=page.locator('#'+id);assert.equal(await card.getAttribute('data-option'),String.fromCharCode(65+i));
           assert.ok((await card.locator('h3').textContent()).startsWith(String.fromCharCode(65+i)+' · '));
           assert.ok((await card.locator('dd').first().textContent()).includes(expectedRice[lang][i]));
-          assert.equal(await card.locator('dd').count(),8);assert.ok((await card.locator('.status').textContent()).includes(lang==='en'?'Unselected':'尚未选定'));
+          assert.equal(await card.locator('dd').count(),8);assert.equal(await card.locator('.status').textContent(),id==='suiren'?(lang==='en'?'Preferred · not reserved · April 2027 unconfirmed':'首选 · 尚未预订 · 2027年4月未确认'):(lang==='en'?'Alternative · unselected':'备选 · 未选定'));
         }
         assert.ok((await page.locator('#satoru-akiko').textContent()).includes('Kyoto Green Cuisine'));
         assert.ok((await page.locator('#roujiya').textContent()).includes('404'));
         assert.ok((await page.locator('#suiren').textContent()).includes('7,700'));
-        assert.ok((await page.locator('#suiren').textContent()).includes(lang==='en'?'Monday':'周一'));
+        assert.ok((await page.locator('#suiren').textContent()).includes('24,200'));
+        assert.ok((await page.locator('#suiren').textContent()).includes('48,400'));
+        assert.ok((await page.locator('#suiren').textContent()).includes('2026-12-05'));
+        assert.ok((await page.locator('[data-copy="schedule"]').textContent()).includes(lang==='en'?'Tuesday April 13':'4月13日周二'));
+        assert.ok((await page.locator('[data-copy="schedule"]').textContent()).includes(lang==='en'?'Saturday April 10':'4月10日周六'));
+        assert.ok((await page.locator('#suiren').textContent()).includes(lang==='en'?'100% cancellation':'100%取消费'));
+        assert.ok((await page.locator('#answer-template').textContent()).includes('D · Suiren'));
         assert.ok((await page.locator('#answer-template').textContent()).includes('___'));
         assert.ok((await page.locator('#answer-template').textContent()).includes('?'));
         assert.ok((await page.locator('[data-copy="evidenceNote"]').textContent()).includes(lang==='en'?'not independent verification':'不能独立证实'));
@@ -99,6 +118,7 @@ assert.deepEqual(after.exps,expectedExps);
       for(const link of await page.locator('.source a').all()){
         assert.ok((await link.getAttribute('href')).startsWith('https://'));assert.equal(await link.getAttribute('target'),'_blank');assert.equal(await link.getAttribute('rel'),'noopener noreferrer');assert.ok(await link.getAttribute('aria-label'));
       }
+      assert.doesNotMatch(await page.locator('main').innerText(),/operator undecided|主办方待定|none selected|均未选定/i);
       const layout=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,blank:[...document.querySelectorAll('[data-copy],h1,h2,h3,dd,.chip,.status')].some(e=>!e.textContent.trim()),invisible:[...document.querySelectorAll('.card')].some(e=>!e.getBoundingClientRect().width)}));
       assert.deepEqual(layout,{overflow:false,blank:false,invisible:false});
       assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
@@ -118,19 +138,44 @@ assert.deepEqual(after.exps,expectedExps);
     for(const plan of ['A','B'])for(const lang of ['en','zh'])for(const currency of ['usd','jpy','cny']){
       await oldPage.evaluate(state=>{opt=state.plan;lang=state.lang;currency=state.currency;update();},{plan,lang,currency:currency.toUpperCase()});
       await page.locator(`.pick[onclick="choosePlan('${plan}')"]`).click();await page.locator('#lang-'+lang).click();await page.locator('#cur-'+currency).click();
-      for(const selector of ['.hero','#compareGrid','#heroPlan','#routeStopsList','#budgetTotal','#fxNote'])assert.equal(await page.locator(selector).innerHTML(),await oldPage.locator(selector).innerHTML());
+      for(const selector of ['.hero','#heroPlan','#routeStopsList','#budgetTotal','#fxNote'])assert.equal(await page.locator(selector).innerHTML(),await oldPage.locator(selector).innerHTML());
+      // Only Option A's visible preferred badge changes in the trip comparison cards.
+      const planCards=target=>target.locator('#compareGrid').evaluate(node=>{const clone=node.cloneNode(true);clone.querySelector('.plan:first-child .topline small').textContent='PREFERRED';return clone.innerHTML;});
+      assert.equal(await planCards(page),await planCards(oldPage));
+      assert.equal(await page.locator('.plan:first-child .topline small').textContent(),after.S[lang].recA);
       assert.deepEqual(await page.locator('#budgetBreakdown strong').allTextContents(),await oldPage.locator('#budgetBreakdown strong').allTextContents());
       for(const [selector,attr]of [['#google-embed','src'],['#externalRoute','href']])assert.equal(await page.locator(selector).getAttribute(attr),await oldPage.locator(selector).getAttribute(attr));
       assert.equal(await page.locator('.experience-card').count(),plan==='A'?10:12);assert.equal(await page.locator('.day').count(),plan==='A'?9:11);
       const active=await page.locator('main').innerText();assert.doesNotMatch(active,/Camellia|Komurasaki|Kōsa|Atelier SUSHI|小紫庵/);
-      assert.ok(active.includes('Tōka-an')||active.includes('桃花庵'));assert.ok(active.includes('Mouriya Gion'));
+      assert.ok(active.includes('Tōka-an')||active.includes('桃花庵'));assert.ok(active.includes('Mouriya Gion'));assert.doesNotMatch(active,/operator undecided|主办方待定/i);
       const tea=page.locator('.experience-card').filter({hasText:lang==='en'?'Tōka-an tea ceremony':'桃花庵茶道'});
       assert.equal(await tea.locator('a').getAttribute('href'),'https://tokaan.net/');
-      const sushi=page.locator('.experience-card').filter({hasText:lang==='en'?'Sushi class — operator to be decided':'寿司课——主办方待定'});
+      const sushi=page.locator('.experience-card').filter({hasText:lang==='en'?'Kyoto Japanese Food Studio / Suiren sushi class':'Kyoto Japanese Food Studio／Suiren 寿司课'});
       assert.equal(await sushi.locator('a').getAttribute('href'),'sushi-classes.html?lang='+lang);assert.ok((await sushi.textContent()).includes(lang==='en'?'raw rice grains':'生米'));
       assert.equal(await page.locator('.experience-card h3').filter({hasText:/matcha|抹茶/i}).count(),0);
       assert.ok((await page.locator('.day').nth(2).textContent()).includes(lang==='en'?'Uji':'宇治'));
       assert.ok((await page.locator('.day').nth(2).textContent()).includes(lang==='en'?'Tōka-an':'桃花庵'));
+      const monday=await page.locator('.day').nth(4).textContent();
+      const tuesday=await page.locator('.day').nth(5).textContent();
+      if(plan==='A'){
+        assert.ok(monday.includes(lang==='en'?'Fushimi Inari':'伏见稻荷'));
+        assert.ok((await page.locator('.day').nth(4).locator('h3').textContent()).includes(lang==='en'?'optional wandering':'可选漫步'));
+        assert.ok(tuesday.includes('Suiren'));assert.ok(tuesday.includes('11:00–13:30'));
+        assert.ok(tuesday.includes(lang==='en'?'not confirmed April 2027':'并非2027年4月确认'));
+        if(process.env.SCREENSHOT_DIR&&currency==='usd'&&((width===1440&&lang==='en')||(width===390&&lang==='zh'))){
+          const captureStyle=await page.addStyleTag({content:'.mast{visibility:hidden!important}'});
+          await page.locator('#schedule').screenshot({path:path.join(process.env.SCREENSHOT_DIR,`option-a-schedule-${width}-${lang}.png`)});
+          await captureStyle.evaluate(node=>node.remove());
+        }
+      }else{
+        assert.equal(tuesday,await oldPage.locator('.day').nth(5).textContent(),'Keep Option B departure, not a Tuesday class');
+        assert.ok(monday.includes(lang==='en'?'No Monday Suiren':'未公布周一 Suiren'));
+        const caveat=await page.locator('#recommendation').textContent();
+        for(const fragment of (lang==='en'?['Saturday April 10','Monday April 12','alternate compatible class/date','April 13 departure']:['4月10日周六','4月12日周一','兼容的课程／日期','4月13日离开']))assert.ok(caveat.includes(fragment));
+      }
+      if(currency==='jpy'){
+        for(const amount of ['16,500','7,700','24,200','48,400'])assert.ok((await sushi.textContent()).includes(amount));
+      }
       assert.ok((await page.locator('.day.anniv').textContent()).includes('Mouriya Gion'));
       assert.ok((await page.locator('.day.anniv').textContent()).includes(lang==='en'?'Not reserved':'未预订'));
       assert.ok((await page.locator('[data-t="budgetCaution"]').textContent()).includes(lang==='en'?'legacy planning allowances':'旧版规划额度'));
