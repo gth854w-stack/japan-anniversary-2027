@@ -7,8 +7,8 @@ const http = require('node:http');
 const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
-// Pin the guide before the approved issue #7 decisions.
-const baseline = execFileSync('git', ['show', '1458cc4:index.html'], { cwd: root, encoding: 'utf8' });
+// Pin the last approved itinerary; only budget fields may change.
+const baseline = execFileSync('git', ['show', 'bf26dcd:index.html'], { cwd: root, encoding: 'utf8' });
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 const server = http.createServer((req, res) => {
   const name = new URL(req.url, 'http://localhost').pathname.replace(/^\/japan-anniversary-2027(?=\/)/, '');
@@ -28,21 +28,42 @@ function reportData(html) {
   return JSON.parse(vm.runInNewContext(script+';JSON.stringify({S,COSTS,FX,dest,exps,photos,sourceURLs})',{URLSearchParams,window:{location:{search:''}}}));
 }
 const before=reportData(baseline), after=reportData(fs.readFileSync(path.join(root,'index.html'),'utf8'));
-assert.deepEqual(after.COSTS,before.COSTS,'Keep every original budget total and category allowance');
-assert.deepEqual(after.FX,before.FX);assert.deepEqual(after.dest,before.dest);assert.deepEqual(after.photos,before.photos);
-const changedKeys = new Set(['navSushiCompare','recA','recTextA','recTextB','exp5T','exp5D','exp5M','kyotoDesc','expIntro','budgetCaution','sourcesIntro','dayA','dayB','notes','sourceNames']);
+assert.deepEqual(after.COSTS.A.scenarios,[560910,759000,1095720]);
+assert.deepEqual(after.COSTS.B.scenarios,[660555,902880,1300363]);
+assert.deepEqual(after.COSTS.A.lines[2],[5400,12600]);
+assert.deepEqual(after.COSTS.B.lines[3],[7300,15550],'April Tokyo reform included');
+assert.equal(12*1000+16*1500+10*2000+6000,after.COSTS.A.lines[3][0],'Other meals exclude ryokan, class and Mouriya');
+assert.equal(16*1000+20*1500+14*2000+8000,after.COSTS.B.lines[4][0]);
+assert.equal(5400+24200+12800+8000+8000,after.COSTS.A.lines[8][0],'Transport includes one 3-day Hakone pass');
+assert.equal(after.FX.JPY,1);
+assert.equal(after.FX.USD,1.0801/173.95);
+assert.equal(after.FX.CNY,7.2049/173.95);
+for(const plan of ['A','B']) {
+ const c=after.COSTS[plan];
+ assert.equal(c.lines.length,plan==='A'?10:11);
+ for(let i=0;i<2;i++) assert.equal(c.lines.reduce((sum,row)=>sum+row[i],0),c.total[i],'Unrounded range must sum exactly');
+ assert.equal(c.centers.reduce((sum,n)=>sum+n,0),c.central,'Central total must sum exactly');
+ assert.deepEqual(c.contingency,c.subtotal.map((n,i)=>Math.round(n*[.05,.1,.15][i])));
+ assert.ok(c.total[0]<c.central&&c.central<c.total[1]);
+ assert.deepEqual(c.lines[plan==='A'?6:7],[48400,54000],'Suiren includes both interpretation fees');
+ assert.deepEqual(c.lines[plan==='A'?5:6],[34000,50000],'One Tōka-an package allowance');
+}
+assert.deepEqual(after.dest,before.dest);assert.deepEqual(after.photos,before.photos);
+const changedKeys = new Set(['totalLabel','budgetCaution','budgetA','budgetB']);
 for(const lang of ['en','zh']) {
   for(const [key,value] of Object.entries(before.S[lang])) if(!changedKeys.has(key)) assert.deepEqual(after.S[lang][key],value,`Unrelated translation changed: ${lang}/${key}`);
   for(const plan of ['A','B']) {
     const a=after.S[lang]['day'+plan], b=before.S[lang]['day'+plan];
     assert.deepEqual(a.map(day=>day.slice(0,2)),b.map(day=>day.slice(0,2)),'Dates and weekdays must stay fixed');
     for(let i=0;i<b.length;i++)if(!(plan==='A'?[4,5]:[2,4]).includes(i))assert.deepEqual(a[i],b[i],'Only approved schedule rows may change');
-    assert.deepEqual(after.S[lang]['budget'+plan].map(row=>row[1]),before.S[lang]['budget'+plan].map(row=>row[1]));
+    assert.equal(after.S[lang]['budget'+plan].length,after.COSTS[plan].lines.length);
+    assert.deepEqual(a,b,'Budget refresh must preserve every itinerary description');
   }
   for(const i of [0,2,3,4])assert.deepEqual(after.S[lang].notes[i],before.S[lang].notes[i]);
   assert.equal(after.S[lang].sourceNames.length,after.sourceURLs.length);
   assert.equal(after.S[lang].exp3T,undefined,'Remove dormant workshop data');
 }
+assert.deepEqual(after.sourceURLs,before.sourceURLs);
 assert.deepEqual(after.exps,before.exps,'Provider card links/photos stay unchanged');
 assert.equal(new Date(Date.UTC(2027,3,12)).getUTCDay(),1);
 assert.equal(new Date(Date.UTC(2027,3,13)).getUTCDay(),2);
@@ -138,12 +159,27 @@ for(const [i,candidate]of currentSushi.entries()){
     for(const plan of ['A','B'])for(const lang of ['en','zh'])for(const currency of ['usd','jpy','cny']){
       await oldPage.evaluate(state=>{opt=state.plan;lang=state.lang;currency=state.currency;update();},{plan,lang,currency:currency.toUpperCase()});
       await page.locator(`.pick[onclick="choosePlan('${plan}')"]`).click();await page.locator('#lang-'+lang).click();await page.locator('#cur-'+currency).click();
-      for(const selector of ['.hero','#heroPlan','#routeStopsList','#budgetTotal','#fxNote'])assert.equal(await page.locator(selector).innerHTML(),await oldPage.locator(selector).innerHTML());
+      for(const selector of ['.hero','#heroPlan','#routeStopsList'])assert.equal(await page.locator(selector).innerHTML(),await oldPage.locator(selector).innerHTML());
       // Only Option A's visible preferred badge changes in the trip comparison cards.
       const planCards=target=>target.locator('#compareGrid').evaluate(node=>{const clone=node.cloneNode(true);clone.querySelector('.plan:first-child .topline small').textContent='PREFERRED';return clone.innerHTML;});
       assert.equal(await planCards(page),await planCards(oldPage));
       assert.equal(await page.locator('.plan:first-child .topline small').textContent(),after.S[lang].recA);
-      assert.deepEqual(await page.locator('#budgetBreakdown strong').allTextContents(),await oldPage.locator('#budgetBreakdown strong').allTextContents());
+      const expectedTotals={A:{jpy:'¥560,910–¥1,095,720',usd:'US$3,480–US$6,800',cny:'CN¥23,230–CN¥45,380'},B:{jpy:'¥660,555–¥1,300,363',usd:'US$4,100–US$8,070',cny:'CN¥27,360–CN¥53,860'}};
+      assert.equal(await page.locator('#budgetTotal').textContent(),expectedTotals[plan][currency]);
+      assert.equal(await page.locator('#budgetBreakdown .budget-line').count(),plan==='A'?10:11);
+      const expectedCentral={A:{jpy:'¥759,000',usd:'US$4,710',cny:'CN¥31,440'},B:{jpy:'¥902,880',usd:'US$5,610',cny:'CN¥37,400'}};
+      assert.equal(await page.locator('#budgetCentral').textContent(),(lang==='en'?'Central planning total: ':'中位规划总额：')+expectedCentral[plan][currency]);
+      assert.ok((await page.locator('#fxNote').textContent()).includes(lang==='en'?'Dec 4, 2026':'2026年12月4日'));
+      await page.locator('#budgetEvidence summary').click();
+      assert.ok((await page.locator('#budgetEvidence').innerText()).includes('¥48,400'));
+      assert.ok((await page.locator('#budgetEvidence').innerText()).includes(lang==='en'?'No separate matcha class':'不计单独抹茶课'));
+      assert.equal(await page.locator('#budgetEvidence a').count(),14);
+      if(process.env.SCREENSHOT_DIR&&currency==='jpy'&&plan==='A'&&((width===1440&&lang==='en')||(width===390&&lang==='zh'))){
+        const budgetCaptureStyle=await page.addStyleTag({content:'.mast{visibility:hidden!important}'});
+        await page.locator('#budget').screenshot({path:path.join(process.env.SCREENSHOT_DIR,`budget-${width}-${lang}.png`)});
+        await budgetCaptureStyle.evaluate(node=>node.remove());
+      }
+      await page.locator('#budgetEvidence summary').click();
       for(const [selector,attr]of [['#google-embed','src'],['#externalRoute','href']])assert.equal(await page.locator(selector).getAttribute(attr),await oldPage.locator(selector).getAttribute(attr));
       assert.equal(await page.locator('.experience-card').count(),plan==='A'?10:12);assert.equal(await page.locator('.day').count(),plan==='A'?9:11);
       const active=await page.locator('main').innerText();assert.doesNotMatch(active,/Camellia|Komurasaki|Kōsa|Atelier SUSHI|小紫庵/);
@@ -178,7 +214,7 @@ for(const [i,candidate]of currentSushi.entries()){
       }
       assert.ok((await page.locator('.day.anniv').textContent()).includes('Mouriya Gion'));
       assert.ok((await page.locator('.day.anniv').textContent()).includes(lang==='en'?'Not reserved':'未预订'));
-      assert.ok((await page.locator('[data-t="budgetCaution"]').textContent()).includes(lang==='en'?'legacy planning allowances':'旧版规划额度'));
+      assert.ok((await page.locator('[data-t="budgetCaution"]').textContent()).includes(lang==='en'?'planning scenarios':'规划情景'));
       const sourceLinks=await page.locator('#sourceList a').evaluateAll(nodes=>nodes.map(n=>({label:n.textContent,url:n.getAttribute('href')})));
       assert.deepEqual(sourceLinks.map(item=>item.url),after.sourceURLs.map(url=>url==='sushi-classes.html'?url+'?lang='+lang:url));
       assert.deepEqual(sourceLinks.map(item=>item.label),after.S[lang].sourceNames.map(name=>name+' ↗'));
@@ -227,5 +263,5 @@ for(const [i,candidate]of currentSushi.entries()){
     await page.goto(origin+'/index.html'+suffix);assert.equal(await page.locator('html').getAttribute('lang'),'en');
   }
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({comparisonConfigurations:comparisons,itineraryConfigurations:regressions,navigationRoundTrips:navigationChecks,budgetTotalsAndAllowances:'unchanged',unrelatedContent:'unchanged',jsErrors:errors,externalLoads:'blocked in browser suite; provider research checked separately'},null,2));
+  console.log(JSON.stringify({comparisonConfigurations:comparisons,itineraryConfigurations:regressions,navigationRoundTrips:navigationChecks,budgetTotalsAndAllowances:'recalculated; exact sums and currencies checked',unrelatedContent:'unchanged',jsErrors:errors,externalLoads:'blocked in browser suite; provider research checked separately'},null,2));
 })().catch(error=>{console.error(error);process.exitCode=1;}).finally(async()=>{await browser?.close();server.close();});
