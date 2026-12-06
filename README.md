@@ -19,13 +19,9 @@ Standalone static travel report with no build step:
 For a local preview, run `python -m http.server 8767` in this directory and open
 `http://localhost:8767/`. No form, backend, account setup or saved answers are used.
 
-Original budget totals and category allowances are preserved, explicitly marked
-for re-estimation after current supplier quotes. Suiren’s published reference is
-¥16,500 tuition + ¥7,700 English interpretation per person = ¥24,200 per person
-or ¥48,400 for two, if both interpretation surcharges apply. Rechecked December 5,
-2026; it is not a confirmed April 2027 quote or a recalculated trip total. Removed
-workshop fees and previous vendors' specific prices are not carried into new
-recommendations. All bookings and April 2027 availability remain unconfirmed.
+Budget refreshed December 5, 2026 for two adults. Option A: **¥560,910 / ¥759,000 / ¥1,095,720** (minimum / central / maximum), including 5% / 10% / 15% contingency. Option B: **¥660,555 / ¥902,880 / ¥1,300,363**. Exact sums are derived from the three-scenario JPY inputs in `index.html`. USD/CNY use ECB’s December 4, 2026 reference snapshot; rates are not live.
+
+[Budget specification, research record, meal/transport ledgers, roadmap and acceptance criteria](docs/BUDGET.md) distinguish verified published prices, expired benchmarks and April 2027 estimates. No dated lodging quote or April inventory was obtained. Tōka-an package and Mouriya course are not newly selected. Ryokan meals, class lunch and the anniversary dinner are each counted once; no separate matcha class. Tokyo’s published April 2027 accommodation-tax reform is included in Option B. Nothing is merged or published by these changes.
 
 ## Preferred schedule and Option B caveat
 
@@ -61,8 +57,7 @@ Checks cover both languages on the broad and sushi-only comparisons at
 320/390/768/1440px, source links and status labels, stable A–F mappings, reply
 instructions, keyboard navigation, absence of forms/answer collection, and all
 48 itinerary configurations (four widths × A/B × two languages × three currencies).
-Budget totals/category amounts, dates, maps and unrelated report data are
-compared against pre-decision commit `1458cc4` (history must include that commit).
+Budget arithmetic, all three scenarios, contingency, refreshed FX and converted totals are checked explicitly. Dates, maps and unrelated report data are compared against approved itinerary commit `bf26dcd`; sushi candidate history also uses `1458cc4` (history must include both).
 
 Suiren’s official schedule, curriculum, per-person price and reservation terms
 were rechecked December 5, 2026; other sources retain their earlier check dates. Published descriptions are not
@@ -72,3 +67,5 @@ the comparison notes this and links its available official and Klook sources.
 
 External requests are blocked in the repeatable browser suite. It does not verify
 live provider, map or photo loading. Nothing here deploys or publishes the site.
+
+Latest budget validation (December 5, 2026): all 48 itinerary configurations, 16 comparison configurations and 20 navigation round trips passed in Chrome, with no JavaScript errors or horizontal overflow. Expanded bilingual budget notes and exact central/minimum/maximum currency totals were checked. External requests were blocked.
