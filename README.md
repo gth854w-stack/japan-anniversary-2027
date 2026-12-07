@@ -69,3 +69,16 @@ External requests are blocked in the repeatable browser suite. It does not verif
 live provider, map or photo loading. Nothing here deploys or publishes the site.
 
 Latest budget validation (December 5, 2026): all 48 itinerary configurations, 16 comparison configurations and 20 navigation round trips passed in Chrome, with no JavaScript errors or horizontal overflow. Expanded bilingual budget notes and exact central/minimum/maximum currency totals were checked. External requests were blocked.
+
+## Hakone ryokan comparison
+
+`ryokan-comparison.html` compares the original Mikawaya candidate with Yama No
+Chaya, Matsuzakaya Honten and Gōra Kadan, in English US / Simplified Chinese.
+All remain unselected/unreserved. It distinguishes room-attached outdoor onsen,
+two-person bath evidence, seasonal Japanese cuisine, second-night uncertainty
+and undated price indicators. No itinerary, budget or preferred experience is
+changed. The discussion template copies locally, with manual-copy fallback.
+
+[Specification, evidence, roadmap and acceptance criteria](docs/RYOKAN.md).
+Run `node tests/ryokan.cjs` in addition to the existing regression suite;
+`SCREENSHOT_DIR` optionally captures all eight mobile/desktop locale layouts.
