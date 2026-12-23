@@ -1,1 +1,7 @@
 node_modules/
+# Defense in depth only: keep real private records outside the checkout.
+.private/
+private/
+reservations/
+receipts/
+*.private.*

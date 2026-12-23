@@ -1,4 +1,5 @@
 'use strict';
+// Public research history only; never private confirmation or payment records.
 const ryokanCandidates = [
   {
     "id": "mikawaya",
@@ -7,8 +8,8 @@ const ryokanCandidates = [
       "三河屋旅馆"
     ],
     "status": [
-      "Original candidate · unselected / unreserved",
-      "原候选 · 未选定／未预订"
+      "Historical alternative · unselected",
+      "历史备选 · 未选"
     ],
     "room": [
       "Open-air bath room: Main building; Annex; private villa type. All explicitly have outdoor baths; the villa specifies a garden hot-spring bath. Japanese-Western Suite (Annex) has an INDOOR onsen and does not qualify.",
@@ -39,8 +40,8 @@ const ryokanCandidates = [
       "仅历史参考：运营商曾推出每人每晚¥26,400起（两餐、消费税与服务费已含，入汤税另计），已于2026年3月19日结束。双人每晚¥52,800为过期参考，未对应合格房型；未核实当前露天房价格。"
     ],
     "impact": [
-      "Existing ¥120,000–¥220,000 two-night allowance is not a Mikawaya quote or outdoor-bath guarantee. Obtain a room-specific half-board quote.",
-      "现有两晚¥120,000–¥220,000只是预算，并非三河屋报价或露天温泉保证。须取得指定房型含两餐报价。"
+      "Unselected research history. Do not substitute this hotel’s undated indicator for the selected property or use it to rebuild a public total.",
+      "未选的研究历史。不将本酒店未定日期参考价替代所选酒店，也不据此重建公开总额。"
     ],
     "sources": [
       [
@@ -68,8 +69,8 @@ const ryokanCandidates = [
       "山之茶屋"
     ],
     "status": [
-      "Alternative · unselected / unreserved",
-      "备选 · 未选定／未预订"
+      "Historical alternative · unselected",
+      "历史备选 · 未选"
     ],
     "room": [
       "Tsukimidai Ajisai: 65 m², room-attached open-air hot-spring bath. Other specifically advertised outdoor rooms include Yama no Ichigo, Yama no Yube and Takenoko; do not book a generic Standard room.",
@@ -100,8 +101,8 @@ const ryokanCandidates = [
       "官方升级餐食页面显示 Ajisai 双人入住每人每晚¥67,715，即双人每晚¥135,430，含早晚餐与消费税。属于未指定日期估价，并非4月房态；页面亦有售罄提示，不能据此判断4月。须核实服务费与入汤税。"
     ],
     "impact": [
-      "Repeating this undated one-night indicator twice gives ¥270,860, or ¥110,860 above the ¥160,000 central allowance before contingency. Illustration only; April 14 and 15 can price differently.",
-      "若将此未定日期单晚参考价乘二，得¥270,860，较现有¥160,000中位预算多¥110,860（未加应急金）。仅示意；4月14、15日房价可能不同。"
+      "Unselected research history. Do not substitute this hotel’s undated indicator for the selected property or use it to rebuild a public total.",
+      "未选的研究历史。不将本酒店未定日期参考价替代所选酒店，也不据此重建公开总额。"
     ],
     "sources": [
       [
@@ -133,8 +134,8 @@ const ryokanCandidates = [
       "松坂屋本店"
     ],
     "status": [
-      "Alternative · unselected / unreserved",
-      "备选 · 未选定／未预订"
+      "Historical alternative · unselected",
+      "历史备选 · 未选"
     ],
     "room": [
       "Ashibue (48.7 m², 1F), Himeshara (81.8 m², maisonette), Yamahoshi (75.2 m², maisonette): each lists an outdoor onsen and capacity two. Detached Senshintei (92.4 m²) and Gyokoso (74.9 m²) list indoor plus outdoor onsen.",
@@ -165,8 +166,8 @@ const ryokanCandidates = [
       "官方未定日期标准早晚餐套餐：芦笛及芦刈荘露天复式双人每房每晚¥107,800起，含税、信用卡预付。仅起价参考，非4月报价；须确认服务费、入汤税及取消条款。此前¥170,500别墅数字未重新核实，本页不采用。"
     ],
     "impact": [
-      "Repeating ¥107,800 twice gives ¥215,600: ¥55,600 above the central allowance before contingency. A villa needs its own quote; it cannot be priced using this category’s indicator.",
-      "¥107,800乘二为¥215,600，较中位预算多¥55,600（未加应急金）。独栋别墅须独立报价，不可套用此房型价格。"
+      "Unselected research history. Do not substitute this hotel’s undated indicator for the selected property or use it to rebuild a public total.",
+      "未选的研究历史。不将本酒店未定日期参考价替代所选酒店，也不据此重建公开总额。"
     ],
     "sources": [
       [
@@ -202,8 +203,8 @@ const ryokanCandidates = [
       "强罗花坛"
     ],
     "status": [
-      "Alternative · unselected / unreserved",
-      "备选 · 未选定／未预订"
+      "Selected hotel · public research only",
+      "所选酒店 · 仅公开研究"
     ],
     "room": [
       "Aoi: 89 m² room plus 114 m² terrace/garden, outdoor rock bath with garden shower, capacity 1–5. Fuji / Ume are also explicitly outdoor-bath suites. Panoramic indoor baths, balcony-only and Jacuzzi categories are not substitutes.",
@@ -218,24 +219,24 @@ const ryokanCandidates = [
       "传统怀石着重时令海鲜、蔬菜及部分肉类，按月换菜。通常房内用餐，必要时改餐厅。早餐可选日式或西式，应注明日式；提供饮食替代选项并不证明标准怀石已西化。"
     ],
     "second": [
-      "Not verified in the current FAQ or room page. The earlier claim of guaranteed different nightly menus is not established here; monthly change alone is insufficient. Obtain written confirmation for April 14 and 15.",
-      "现行常见问题与客房页面未核实。此前关于每晚必换菜单的说法在此未获证实；按月换菜不足以保证两晚不同。须取得4月14、15日书面确认。"
+      "Not verified in the current FAQ or room page. The earlier claim of guaranteed different nightly menus is not established here; monthly change alone is insufficient. Obtain written confirmation for the two intended nights.",
+      "现行常见问题与客房页面未核实。此前关于每晚必换菜单的说法在此未获证实；按月换菜不足以保证两晚不同。须取得拟入住的两晚书面确认。"
     ],
     "access": [
       "Gora: complimentary station shuttle on calling after arrival; FAQ estimates pickup in about five minutes. Useful access to Gora transport; reconfirm connections from Odawara and luggage handling.",
       "强罗：抵站后电话联系可免费接驳，官方预计约5分钟来接。便于使用强罗交通，仍须核实小田原转乘与行李安排。"
     ],
     "trade": [
-      "Luxury setting with spa and pool facilities; likely the largest splurge is an editorial expectation, not a verified price ranking. Dinner starts at 6 or 7 PM. No fully wheelchair-accessible rooms per FAQ.",
-      "豪华环境，附水疗与泳池；可能最昂贵仅为本页判断，非已核实价格排名。晚餐18:00或19:00开始；官方指无完全无障碍客房。"
+      "Historical public research describes a luxury setting, spa and pool. Review current public meal/check-in windows and accessibility privately; no personal arrival time or actual room is identified here.",
+      "历史公开研究介绍豪华环境、水疗与泳池。私下复核现行公开用餐／入住时间窗及无障碍需求，本页不标明个人抵达时间或实际房间。"
     ],
     "price": [
-      "No numeric current rate for Aoi / Fuji / Ume was verified in accessible official material. Use official reservations for a dated two-night half-board quote; day-use bath prices and standard-room prices are not comparable.",
-      "可访问官方资料未核实葵／藤／梅当前数字房价。应向官方索取指定日期两晚含早晚餐报价；日归浴池价与普通客房价不可比较。"
+      "No current comparable suite rate is asserted here. Consult private records for the actual package and charges; published room-category prices are not the traveler’s paid amount.",
+      "本页不主张现行可比套房价格。实际套餐与收费请查私人记录，公开房型价格并非旅行者实付金额。"
     ],
     "impact": [
-      "Unknown until a qualifying suite quote arrives. Do not assume the existing maximum ¥220,000 covers two nights here. No fabricated luxury range is substituted.",
-      "合格套房报价取得前影响未知。不可假定原最高¥220,000足够两晚，本页不编造豪华房价格区间。"
+      "The former ryokan allowance is insufficient. No private rate, actual room assignment or replacement total is published; reconcile actuals privately.",
+      "原旅馆额度不足。不公开私人价格、实际房间分配或替代总额；实际金额仅私下核对。"
     ],
     "sources": [
       [
