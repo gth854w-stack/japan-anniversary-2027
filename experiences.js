@@ -5,16 +5,16 @@ const copy = {
   en: {
     skip: 'Skip to comparison', back: '← Back to the itinerary', kicker: 'JAPAN · APRIL 2027 · FOR DISCUSSION',
     title: 'Experience comparison',
-    intro: 'Approved decisions: Tōka-an tea in Uji and Mouriya Gion dinner are preferred, not reserved. The separate matcha workshop is removed. Kyoto Japanese Food Studio / Miyagawacho Suiren (Sushi-only D) is now preferred, not reserved.',
-    caution: 'Status and origin are separate: the origin chips preserve who first proposed each option. Historical candidates are retained for reference. April 2027 availability and all bookings remain unconfirmed.',
+    intro: 'Late-April plan: Tōka-an tea in Uji and the commemorative Mouriya Gion dinner are preferred, not reserved. The separate matcha workshop is removed. Kyoto Japanese Food Studio / Miyagawacho Suiren (Sushi-only D) is now preferred, not reserved.',
+    caution: 'Status and origin are separate: the origin chips preserve who first proposed each option. Historical candidates are retained for reference. These experience sessions and their April 2027 availability remain unconfirmed.',
     current: 'Originally proposed by ChatGPT', traveler: 'Suggested by travelers (wife/user)', researched: 'New ChatGPT-researched alternative',
     preferred: 'Preferred in approved plan · not reserved', former: 'Previous choice · no longer recommended', removed: 'Separate workshop removed · not planned', alternative: 'Historical alternative · unselected',
     different: 'Different type of experience', pros: 'Pros', cons: 'Cons / limitations', fit: 'Fit / what to verify',
     provider: 'Official provider / source ↗', listing: 'Klook listing / source ↗',
-    checked: 'Original comparison research: November 17, 2026. Approved preferences updated December 5, 2026; current sushi evidence is on the linked sushi-only page. No April 2027 booking is confirmed and no authenticity scores are assigned.',
+    checked: 'Original comparison research: November 17, 2026. Scheduling follows the sanitized late-April replan in issue #11; earlier supplier research retains its own dates; current sushi evidence is on the linked sushi-only page. No April 2027 booking is confirmed and no authenticity scores are assigned.',
     sourceDate: 'Source checked: 2026-11-17 · 2027 availability unconfirmed',
     answerNav: 'How to reply', answerKicker: 'SEND A SHORT LIST', answerTitle: 'Share your choices by message',
-    answerIntro: 'Tea, matcha, wagyu and sushi preferences are recorded below. Suiren is preferred as Sushi-only D, not reserved. Use the six-candidate page to discuss the choice or suggest an alternative; codes remain separate from trip A/B and historical Q3.',
+    answerIntro: 'Tea, matcha, wagyu and sushi preferences are recorded below. Suiren is preferred as Sushi-only D, not reserved. Use the six-candidate page to discuss the choice or suggest an alternative; codes identify experiences, and historical Q3 entries remain for reference.',
     answerHint: 'Preferences recorded · all unreserved:',
     replyWith: 'Reply with', undecided: '? = undecided',
     sushiLink: 'Review six sushi classes · Suiren D preferred ↗', decision: 'Approved decision', historical: 'Historical', languageLabel: 'Comparison language', navLabel: 'Comparison categories'
@@ -22,16 +22,16 @@ const copy = {
   zh: {
     skip: '跳至体验比较', back: '← 返回原行程', kicker: '日本 · 2027年4月 · 讨论参考',
     title: '体验比较',
-    intro: '批准决定：首选宇治桃花庵茶道与 Mouriya Gion 晚餐，均未预订；已取消单独抹茶课。现首选 Kyoto Japanese Food Studio／宫川町水簾（寿司专项 D），尚未预订。',
-    caution: '计划状态与提议来源分开标示：来源标签保留最初由谁提出，旧候选保留作参考。2027年4月名额与所有预订仍未确认。',
+    intro: '4月下旬计划：首选宇治桃花庵茶道与 Mouriya Gion 纪念晚餐，均未预订；已取消单独抹茶课。现首选 Kyoto Japanese Food Studio／宫川町水簾（寿司专项 D），尚未预订。',
+    caution: '计划状态与提议来源分开标示：来源标签保留最初由谁提出，旧候选保留作参考。这些体验的2027年4月场次与名额仍未确认。',
     current: '最初由 ChatGPT 提出', traveler: '旅行者提出（妻子／用户）', researched: 'ChatGPT 新研究的备选',
     preferred: '批准计划中的首选 · 尚未预订', former: '原选择 · 不再推荐', removed: '已取消单独工作坊 · 不在计划中', alternative: '历史备选 · 尚未选定',
     different: '不同类型的体验', pros: '优点', cons: '缺点／限制', fit: '适合方向／待核实事项',
     provider: '官方主办方／资料 ↗', listing: 'Klook 活动页面／资料 ↗',
-    checked: '原比较资料核查：2026年11月17日。批准偏好更新于2026年12月5日；最新寿司证据见链接的寿司专项页。未确认任何2027年4月预订，也不对“正宗程度”评分。',
+    checked: '原比较资料核查：2026年11月17日。行程按议题 #11 去敏的4月下旬计划重排，原供应商研究保留各自日期；最新寿司证据见链接的寿司专项页。未确认任何2027年4月预订，也不对“正宗程度”评分。',
     sourceDate: '资料核查：2026-11-17 · 2027年名额未确认',
     answerNav: '如何回复', answerKicker: '发送简短答案', answerTitle: '通过消息分享你的选择',
-    answerIntro: '下方记录已批准的茶道、抹茶、和牛及寿司偏好。首选寿司专项 D（Suiren），尚未预订。可用六候选页面讨论或提出其他建议；代码仍与旅行方案 A／B 及历史 Q3 分开。',
+    answerIntro: '下方记录已批准的茶道、抹茶、和牛及寿司偏好。首选寿司专项 D（Suiren），尚未预订。可用六候选页面讨论或提出其他建议；代码仅标识体验，历史 Q3 条目保留作参考。',
     answerHint: '已记录偏好 · 均未预订：',
     replyWith: '回复格式', undecided: '? = 尚未决定',
     sushiLink: '查看六个寿司课候选 · 首选 Suiren D ↗', decision: '批准决定', historical: '历史', languageLabel: '比较页面语言', navLabel: '体验比较类别'
@@ -42,7 +42,7 @@ const copy = {
 const categories = [
   {
     id: 'tea', question: 'Q1', title: ['Tea ceremony', '茶道'],
-    intro: ['Approved Q1 = B: Tōka-an in Uji, paired with Byōdō-in where practical. Exact package and English support still need confirmation.', '已批准 Q1 = B：宇治桃花庵，尽可能与平等院结合。具体套餐与英语支持仍需核实。'],
+    intro: ['Approved Q1 = B: Tōka-an in Uji, provisionally paired with Byōdō-in on Thursday April 22. Exact package and English support still need confirmation.', '已批准 Q1 = B：宇治桃花庵，暂定4月22日周四与平等院结合。具体套餐与英语支持仍需核实。'],
     candidates: [
       { id: 'camellia', state: 'former', option: 'A', origin: 'current', name: ['Camellia Flower', 'Camellia Flower 茶屋'], url: 'https://tea-kyoto.com/flower-general-information',
         pros: ['English-friendly introduction in a convenient Kyoto location.', '英语友好，位于京都，交通方便，适合初次接触茶道。'],
@@ -78,12 +78,12 @@ const categories = [
   },
   {
     id: 'sushi', question: 'Q3', title: ['Sushi class', '寿司课'],
-    intro: ['Suiren is preferred as Sushi-only D, not reserved. Option A targets Tuesday April 13, 11:00–13:30; published availability and each traveler’s raw-rice participation still need confirmation. Option B keeps its April 13 departure and needs a reviewed Saturday April 10 session/Uji move (potentially Monday April 12), or another compatible class/date. Q3 A–C below are historical codes only.', '首选寿司专项 D（Suiren），尚未预订。方案A目标为4月13日周二11:00–13:30，实际开课及每位客人从生米操作仍需确认。方案B保留4月13日离开的安排，须审查4月10日周六课程与宇治调整（可能移至4月12日周一），或其他兼容课程／日期。下方 Q3 A–C 仅为历史代码。'],
+    intro: ['Suiren is preferred as Sushi-only D, not reserved. The single itinerary provisionally targets Tuesday April 20, 11:00–13:30. The published curriculum is accepted; exact guest participation is not independently verified. Confirm late-April operation and interpretation. Q3 A–C below are historical codes only.', '首选寿司专项 D（Suiren），尚未预订。单一行程暂定4月20日周二11:00–13:30。已接受公开课程，具体客人操作未独立核实。确认4月下旬开课与口译安排。下方 Q3 A–C 仅为历史代码。'],
     candidates: [
       { id: 'suiren', state: 'preferred', option: 'D', origin: 'researched', checked: '2026-12-05', name: ['Kyoto Japanese Food Studio / Miyagawacho Suiren', 'Kyoto Japanese Food Studio／宫川町水簾'], url: 'https://suiren-group.com/school/index_class_en.html',
-        pros: ['Official chef-led curriculum includes rice cooking and sushi vinegar. Preferred for Tuesday April 13 in Option A, target 11:00–13:30; not reserved.', '官方厨师指导课程包含煮饭与寿司醋。方案A首选4月13日周二课程，目标11:00–13:30；未预订。'],
-        cons: ['Published Tue/Thu/Sat sessions and April availability must be confirmed. Each traveler’s washing/soaking/cooking from raw grains, seasoning and cooling are unverified. English interpretation is separately charged per person.', '公开周二／四／六课程与4月名额需确认。每位客人亲自淘米、浸泡、从生米煮饭、调味与冷却均未核实。英语口译另按每人收费。'],
-        fit: ['Checked Dec 5, 2026: ¥16,500 tuition + ¥7,700 interpretation per person = ¥24,200/person, ¥48,400 for two if both surcharges apply. Indicative only; reconfirm price, interpretation and reservation/cancellation terms. Original trip budget allowances are not recalculated.', '2026年12月5日核查：每人学费¥16,500＋口译¥7,700＝¥24,200；若两人均收附加费，两人¥48,400。仅供参考；重新核实价格、口译及预约／取消条款。未重新计算原旅行预算额度。'] },
+        pros: ['Official chef-led curriculum includes rice cooking and sushi vinegar. Preferred for the provisional Tuesday April 20 slot, target 11:00–13:30; not reserved. The published curriculum is accepted.', '官方厨师指导课程包含煮饭与寿司醋。暂定首选4月20日周二课程，目标11:00–13:30；未预订。已接受公开课程。'],
+        cons: ['Published Tue/Thu/Sat sessions and April availability must be confirmed. Exact guest-led steps are not independently verified; that uncertainty does not block the accepted class. English interpretation is separately charged per person.', '公开周二／四／六课程与4月名额需确认。客人亲自操作的具体步骤未独立核实，但不作为否决已接受课程的条件。英语口译另按每人收费。'],
+        fit: ['Checked Dec 5, 2026: ¥16,500 tuition + ¥7,700 interpretation per person = ¥24,200/person, ¥48,400 for two if both surcharges apply. Indicative only; reconfirm price, interpretation and reservation/cancellation terms. These published references do not validate the now-stale trip budget; no private paid amount is shown.', '2026年12月5日核查：每人学费¥16,500＋口译¥7,700＝¥24,200；若两人均收附加费，两人¥48,400。仅供参考；重新核实价格、口译及预约／取消条款。这些公开参考价不能验证现已失效的旅行预算，不展示私人实付金额。'] },
       { id: 'atelier', state: 'alternative', option: 'A', origin: 'current', name: ['Atelier SUSHI', 'Atelier SUSHI 寿司工坊'], url: 'https://www.atelierthe99sushi.com/',
         pros: ['Small English-led workshops in an intimate Kyoto setting, with attention to ingredients and sourcing.', '京都的小团英语工作坊，环境亲切，注重食材与来源。'],
         cons: ['Fish is typically prepared in advance in the comparison brief; confirm this directly. Extensive knife work is not established.', '比较资料描述鱼片通常提前处理；应直接核实。尚未确认包含深入用刀练习。'],
@@ -100,7 +100,7 @@ const categories = [
   },
   {
     id: 'wagyu', question: 'Q4', title: ['Wagyu', '和牛'],
-    intro: ['Approved Q4 = B: Mouriya Gion is the preferred anniversary dinner, not a reservation. A cooking class is a different experience.', '已批准 Q4 = B：首选 Mouriya Gion 周年晚餐，并非已预订。料理课属于不同类型的体验。'],
+    intro: ['Approved Q4 = B: Mouriya Gion is the preferred commemorative dinner on Saturday April 24, not a reservation. A cooking class is a different experience.', '已批准 Q4 = B：首选4月24日周六 Mouriya Gion 纪念晚餐，并非已预订。料理课属于不同类型的体验。'],
     candidates: [
       { id: 'kosa', state: 'former', option: 'A', origin: 'current', name: ['Kōsa', 'Kōsa 京都餐厅'], url: 'https://www.kosakyoto.com/',
         pros: ['Comfortable modern anniversary-dinner setting, with wagyu options on the published menu.', '现代舒适的周年晚餐环境，公开菜单列有和牛选择。'],
@@ -109,7 +109,7 @@ const categories = [
       { id: 'mouriya', state: 'preferred', option: 'B', origin: 'researched', name: ['Mouriya Gion', 'Mouriya Gion 祇园莫利亚'], url: 'https://www.mouriya.co.jp/en/gion',
         pros: ['Kobe-beef specialist with counter seating and chef-led teppanyaki.', '专门经营神户牛肉，设有吧台座位，可观看厨师铁板烧。'],
         cons: ['Premium cost; guests watch and dine rather than cook hands-on.', '费用较高；客人观看与用餐，并非亲自烹饪。'],
-        fit: ['Preferred April 11 anniversary dinner, not reserved. Confirm the exact beef course, April price and availability; this is dining, not a cooking class.', '首选4月11日周年晚餐，尚未预订。核实具体牛肉套餐、4月价格与名额；属于用餐，并非料理课。'] },
+        fit: ['Preferred April 24 commemorative dinner, not reserved. Confirm the exact beef course, April price and availability; this is dining, not a cooking class.', '首选4月24日纪念晚餐，尚未预订。核实具体牛肉套餐、4月价格与名额；属于用餐，并非料理课。'] },
       { id: 'misono', option: 'C', origin: 'researched', name: ['Steak Misono Kyoto', 'Steak Misono 京都御园'], url: 'https://misono.org/en/shop/kyoto/menu/',
         pros: ['Established teppanyaki tradition and an opportunity for chef interaction over a steak dinner.', '具有悠久铁板烧传统，可在牛排晚餐中与厨师互动。'],
         cons: ['A classical steak dinner rather than hands-on instruction.', '属于经典牛排晚餐，并非动手教学。'],
