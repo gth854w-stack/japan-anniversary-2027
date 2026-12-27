@@ -34,7 +34,7 @@ assert.equal(current.find(item=>/Selected hotel/.test(item.status[0])).id,'gora'
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('synthetic denied'))}}));await page.locator('#copy-template').click();await page.waitForFunction(()=>/manually|手动/.test(document.getElementById('copy-status').textContent));
   for(const a of await page.locator('a[href*=".html"]').all()){const url=new URL(await a.getAttribute('href'),origin);if(url.origin===origin)assert.equal(url.searchParams.get('lang'),target);}
   await page.locator('.intro .back').click();assert.equal(await page.locator('html').getAttribute('lang'),target==='zh'?'zh-CN':'en');assert.equal(await page.locator('.day').count(),9);assert.equal(await page.locator('.pick').count(),0);
-  await page.locator('[data-t=navRyokanCompare]').click();assert.equal(new URL(page.url()).searchParams.get('lang'),target);
+  await page.locator('.experience-card a[href^="ryokan-comparison.html"]').click();assert.equal(new URL(page.url()).searchParams.get('lang'),target);
   await page.goto(`${origin}/ryokan-comparison.html?lang=${lang}`);await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.className),'skip');await page.keyboard.press('Enter');assert.equal(new URL(page.url()).hash,'#main');
   for(const a of await page.locator('a[href^="#"]').all())assert.equal(await page.locator(await a.getAttribute('href')).count(),1);
   assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);await page.close();count++;

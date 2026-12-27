@@ -35,11 +35,13 @@ earlier fixed anniversary date.
 ## Pages and budget
 
 - `index.html`: the single itinerary, selected experiences, map and status legend.
-- `experiences.html`: earlier four-category comparison with current preferences
-  and historical proposal provenance.
-- `sushi-classes.html`: all six A–F research candidates, with D preferred.
-- `ryokan-comparison.html`: public research history; Gōra Kadan selected, other
-  hotels unselected. No actual room assignment, package or paid rate is shown.
+- `experiences.html`: bilingual options index linking individual research pages.
+- `kyoto-hotels.html`: four proposed Kyoto lodging bases for two adults, Apr 19–25; no hotel booked or priced.
+- `tea-ceremony.html`: Tōka-an preferred and former Uji/Kyoto ceremony alternatives.
+- `wagyu-dinner.html`: Mouriya Gion preferred and historical dining/cooking alternatives.
+- `sushi-classes.html`: all six A–F sushi research candidates, with Suiren D preferred.
+- `ryokan-comparison.html`: Gōra Kadan selected; other hotels historical, unselected.
+- The separate matcha-workshop comparison and redundant original sushi category are retired from current public pages. Earlier proposals remain in repository version history.
 
 The previous **¥759,000 central estimate is STALE**. Its old ryokan allowance is
 insufficient for the selected Gōra Kadan plan. There is no invented replacement
@@ -87,3 +89,7 @@ For a personal local preview, run `python -m http.server 8767` and open
 Only a feature branch and PR are prepared. Merge and publication require separate
 user authorization. No reservation, private-data upload or email connection is
 part of this implementation.
+
+## Options navigation and Kyoto lodging research
+
+See [options design, research ledger and acceptance criteria](docs/OPTIONS.md). Each relevant itinerary experience card links directly to its own bilingual research page; the main options index provides an overview. Private confirmations and prices remain outside the repository. Tests for new pages and navigation are in `tests/experiences.cjs`.

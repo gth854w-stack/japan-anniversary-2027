@@ -1,0 +1,38 @@
+name: PR browser regressions
+on:
+  push:
+    branches:
+      - feat/kyoto-hotel-and-experience-navigation
+  workflow_dispatch:
+jobs:
+  browser-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Run browser regression suites
+        env:
+          SCREENSHOT_DIR: ${{ runner.temp }}/screenshots
+        run: |
+          mkdir -p "$SCREENSHOT_DIR"
+          node tests/experiences.cjs
+          node tests/ryokan.cjs
+          node tests/privacy.cjs
+      - name: Upload diagnostic screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr13-bilingual-previews
+          path: ${{ runner.temp }}/screenshots
+          if-no-files-found: ignore
