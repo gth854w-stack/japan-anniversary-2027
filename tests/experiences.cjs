@@ -4,7 +4,8 @@ const privacyFiles=scan();
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const data=JSON.parse(vm.runInNewContext(script.split('const numberFormatter')[0]+';JSON.stringify({S,FX,BUDGET_REFERENCE,dest,exps,photos,sourceURLs})',{URLSearchParams,window:{location:{search:''}}}));
-assert.equal(data.dest.length,2);assert.equal(data.exps.length,10);
+assert.equal(data.dest.length,2);assert.equal(data.exps.length,11);
+assert.deepEqual(data.exps.filter(x=>x.options).map(x=>x.id),[4,5,6,12,9]);
 assert.equal(data.BUDGET_REFERENCE.priorCentral,759000);
 assert.equal(data.BUDGET_REFERENCE.suirenForTwo,48400);
 assert.deepEqual(data.BUDGET_REFERENCE.priorRyokan,[120000,160000,220000]);
@@ -38,7 +39,7 @@ assert.deepEqual(current.filter(item=>item.preferred).map(item=>item.code),['D']
    assert.equal(await page.locator('#cur-'+currency).getAttribute('aria-pressed'),'true');
    assert.equal(await page.locator('#tripSummary').count(),1);assert.equal(await page.locator('#compareGrid,.pick,[onclick*="choosePlan"]').count(),0);
    assert.equal(await page.evaluate(()=>typeof choosePlan),'undefined');assert.equal(await page.locator('.day').count(),9);
-   assert.equal(await page.locator('.destination-card').count(),2);assert.equal(await page.locator('.experience-card').count(),10);
+   assert.equal(await page.locator('.destination-card').count(),2);assert.equal(await page.locator('.experience-card').count(),11);
    const text=await page.locator('main').innerText();assert.doesNotMatch(text,/Option [AB]|方案[AB]|10 nights|10晚|Tokyo|东京|April 11|4月11日|Mikawaya|三河屋/);
    assert.ok(text.includes(lang==='en'?'8 nights':'8晚'));
    const dates=await page.locator('.day .date').evaluateAll(nodes=>nodes.map(node=>node.firstChild.textContent));assert.deepEqual(dates,lang==='en'?expectedDates:Array.from({length:9},(_,i)=>`4月${19+i}日`));
@@ -48,7 +49,11 @@ assert.deepEqual(current.filter(item=>item.preferred).map(item=>item.code),['D']
    assert.ok((await page.locator('[data-t="chooseIntro"]').textContent()).includes(lang==='en'?'planning constraints':'规划约束'));
    const goracard=page.locator('.experience-card').filter({hasText:lang==='en'?'Gōra Kadan · selected':'强罗花坛 · 所选'});
    assert.equal(await goracard.count(),1);assert.doesNotMatch(await goracard.locator('h3').textContent(),/confirm|book|预订|确认/i);
-   assert.equal(await goracard.locator('a').getAttribute('href'),'https://www.gorakadan.com/hakone/');
+   assert.equal(await goracard.locator('a').getAttribute('href'),'ryokan-comparison.html?lang='+lang);
+   assert.equal(await page.locator('.experience-card a[href^="kyoto-hotels.html"]').count(),1);
+   assert.equal(await page.locator('.experience-card a[href^="tea-ceremony.html"]').count(),1);
+   assert.equal(await page.locator('.experience-card a[href^="wagyu-dinner.html"]').count(),1);
+   assert.equal(await page.locator('#experiences > p a[href^="sushi-classes.html"],#experiences > p a[href^="ryokan-comparison.html"]').count(),0);
    assert.ok((await page.locator('.experience-card').filter({hasText:lang==='en'?'Suiren sushi class':'Suiren 寿司课'}).textContent()).includes(lang==='en'?'curriculum is accepted':'已接受公开课程'));
    assert.ok((await page.locator('#budgetCentral').textContent()).includes('759,000'));assert.ok((await page.locator('#budgetTotal').textContent()).includes(lang==='en'?'Re-estimation':'重新估算'));
    assert.ok((await page.locator('[data-t="budgetCaution"]').textContent()).includes(lang==='en'?'insufficient':'不足'));
@@ -63,15 +68,21 @@ assert.deepEqual(current.filter(item=>item.preferred).map(item=>item.code),['D']
    itinerary++;
   }
  }
- for(const route of ['experiences.html','sushi-classes.html'])for(const width of [320,390,768,1440])for(const lang of ['en','zh']){
+ for(const route of ['experiences.html','tea-ceremony.html','wagyu-dinner.html','kyoto-hotels.html','sushi-classes.html'])for(const width of [320,390,768,1440])for(const lang of ['en','zh']){
   await page.setViewportSize({width,height:950});await page.goto(`${origin}/${route}?lang=${lang}`);
   assert.equal(await page.locator('html').getAttribute('lang'),lang==='zh'?'zh-CN':'en');
   assert.deepEqual(await layout(page),{overflow:false,blank:false});const text=await page.locator('main').innerText();assert.doesNotMatch(text,/Option [AB]|方案[AB]|April 1[0-8]|4月1[0-8]日/);
   assert.equal(await page.locator('form,input,select,textarea,iframe').count(),0);
-  assert.ok(text.includes(lang==='en'?'accepted':'接受'));
+  if(route==='sushi-classes.html')assert.ok(text.includes(lang==='en'?'accepted':'接受'));
   if(route==='experiences.html'){
-   assert.equal(await page.locator('.card').count(),14);assert.equal(await page.locator('.card.preferred').count(),3);assert.ok((await page.locator('#sushi .category-intro').textContent()).includes(lang==='en'?'April 20':'4月20日'));
-   for(const id of ['tokaan','taihoan','fukujuen-uji'])assert.equal(await page.locator(`[data-candidate="${id}"] .chip`).textContent(),lang==='en'?'Suggested by travelers (wife/user)':'旅行者提出（妻子／用户）');
+   assert.equal(await page.locator('.card').count(),5);
+   for(const name of ['kyoto-hotels.html','tea-ceremony.html','sushi-classes.html','wagyu-dinner.html','ryokan-comparison.html'])assert.equal(await page.locator('.card a[href^="'+name+'"]').count(),1);
+   assert.doesNotMatch(text,/Fukujuen|Komurasaki|抹茶工作坊候选/);
+  }else if(route==='tea-ceremony.html'||route==='wagyu-dinner.html'||route==='kyoto-hotels.html'){
+   assert.equal(await page.locator('.card').count(),{'tea-ceremony.html':3,'wagyu-dinner.html':4,'kyoto-hotels.html':4}[route]);
+   if(route==='tea-ceremony.html')assert.equal(await page.locator('#tokaan.preferred').count(),1);
+   if(route==='wagyu-dinner.html')assert.equal(await page.locator('#mouriya.preferred').count(),1);
+   if(route==='kyoto-hotels.html')assert.ok(text.includes(lang==='en'?'USD':'美元'));
   }else{
    assert.equal(await page.locator('.card').count(),6);assert.equal(await page.locator('#suiren.preferred').count(),1);assert.deepEqual(await page.locator('.card').evaluateAll(nodes=>nodes.map(node=>node.dataset.option)),['A','B','C','D','E','F']);
    assert.ok((await page.locator('[data-copy="schedule"]').textContent()).includes(lang==='en'?'April 25':'4月25日'));assert.equal(await page.locator('#rice-criteria li').count(),5);
@@ -82,7 +93,7 @@ assert.deepEqual(current.filter(item=>item.preferred).map(item=>item.code),['D']
  }
  for(const width of [390,1440])for(const lang of ['en','zh']){
   await page.setViewportSize({width,height:950});const base=origin+'/japan-anniversary-2027/';
-  for(const [selector,destination]of [['[data-t="navExperiencesCompare"]','experiences.html'],['[data-t="navSushiCompare"]','sushi-classes.html'],['[data-t="navRyokanCompare"]','ryokan-comparison.html'],['.experience-card a[href^="sushi-classes.html"]','sushi-classes.html'],['#sourceList a[href^="sushi-classes.html"]','sushi-classes.html']]){
+  for(const [selector,destination]of [['[data-t="navExperiencesCompare"]','experiences.html'],['.experience-card a[href^="sushi-classes.html"]','sushi-classes.html'],['.experience-card a[href^="ryokan-comparison.html"]','ryokan-comparison.html'],['.experience-card a[href^="tea-ceremony.html"]','tea-ceremony.html'],['.experience-card a[href^="wagyu-dinner.html"]','wagyu-dinner.html'],['.experience-card a[href^="kyoto-hotels.html"]','kyoto-hotels.html'],['#sourceList a[href^="sushi-classes.html"]','sushi-classes.html']]){
    await page.goto(base+'index.html');await page.locator('#lang-'+lang).click();const entry=page.locator(selector);let target=page;
    if(await entry.getAttribute('target')==='_blank'){const popup=page.waitForEvent('popup');await entry.click();target=await popup;}else await entry.click();
    await target.waitForURL(base+destination+'?lang='+lang);assert.equal(await target.locator('html').getAttribute('lang'),lang==='zh'?'zh-CN':'en');
