@@ -7,8 +7,7 @@ preference uploads, or reservation import is required.
 
 One **eight-night itinerary**, April 19–27, 2027: The Gate Hotel Kyoto Takasegawa
 selected for six Kyoto nights (April 19–25) and Gōra Kadan selected for two
-Hakone nights (April 25–27). **Flight plans are still unconfirmed.** No hotel
-confirmation status, private room/category, booking references, or charges are published. The previous longer route is retired;
+Hakone nights (April 25–27). **Flight plans are still unconfirmed.** No hotel confirmation status, private room/category, booking references, or source documents are published. Hotel **prices and amounts** are displayed separately in the public budget by user permission. The previous longer route is retired;
 its history remains in git rather than the current public guide.
 
 Proposed sequence, subject to vendor availability and transport:
@@ -42,10 +41,7 @@ earlier fixed anniversary date.
 - `ryokan-comparison.html`: Gōra Kadan selected; other hotels historical, unselected.
 - The separate matcha-workshop comparison and redundant original sushi category are retired from current public pages. Earlier proposals remain in repository version history.
 
-The previous **¥759,000 central estimate is STALE**. Its old ryokan allowance is
-insufficient for the selected Gōra Kadan plan. There is no invented replacement
-public total. USD/JPY/CNY controls remain for clearly labeled historical public
-references, using the stored ECB December 4, 2026 snapshot, not live FX.
+The previous **¥759,000 whole-trip estimate is retired**. The public budget now shows the actual USD Kyoto hotel card charge (US$2,655.19), the Gōra Kadan JPY quoted total (¥416,000; approximately US$2,583.05 at the stored ECB December 4, 2026 snapshot), and a clearly qualified accommodation-only subtotal of approximately **US$5,238.24**. Flights, classes, dining, transfers and other expenses remain unpriced. No invented full-trip total is shown.
 
 See [budget status and reconciliation](docs/BUDGET.md), [private-only workflow and
 offline roadmap](docs/PRIVATE_WORKFLOW.md), and [ryokan research status](docs/RYOKAN.md).
@@ -95,4 +91,10 @@ See [options design, research ledger and acceptance criteria](docs/OPTIONS.md). 
 
 ## Trip preparation checklist
 
-`index.html` now includes three bilingual, accessible checklists: **Bookings and entry** (including nationality-dependent visa verification), **Other pre-trip tasks**, and **Packing**. `trip-checklists.js` renders 38 generic tasks and saves only checked task IDs in the browser's `localStorage` on that particular device. The site does not collect passport numbers, nationality, flight details, confirmation codes, receipts, or private booking information. No server sync exists. Clearing site data clears the checklist; a reset control removes the saved progress. Completion is user-entered and **not** evidence of a reservation, visa, payment, or arrival eligibility. Read `docs/CHECKLISTS.md` for requirements, sources and acceptance criteria.
+`index.html` now includes three bilingual, accessible checklists: **Bookings and entry** (including nationality-dependent visa verification), **Other pre-trip tasks**, and **Packing**. `trip-checklists.js` renders 38 generic tasks and saves only checked task IDs in the browser's `localStorage` on that particular device. The site does not collect passport numbers, nationality, flight details, confirmation codes, receipts, or private booking information. No server sync exists. Users may export/import a small anonymous JSON file of checked task IDs to restore progress on another device; changes are otherwise local. Clearing site data clears the checklist; a reset control removes the saved progress. Completion is user-entered and **not** evidence of a reservation, visa, payment, or arrival eligibility. Read `docs/CHECKLISTS.md` for requirements, sources and acceptance criteria.
+
+## Public price disclosure and checklist longevity
+
+Per the user (December 31, 2026), prices and actual/estimated totals are not considered private. This permission does not extend to names, confirmation identifiers, receipts, passwords, room/package choice or payment credentials. USD is primary; the Gōra Kadan reference uses the existing dated ECB historical cross rate, not a settled dollar transaction.
+
+Checklist completion survives ordinary site updates when deployed to the same GitHub Pages origin and task IDs/storage key remain unchanged. Back up locally with **Export checklist backup** and restore via **Import backup**; the versioned JSON contains only generic task IDs, never user documents or hotel credentials. No automatic iCloud synchronization is implemented.
