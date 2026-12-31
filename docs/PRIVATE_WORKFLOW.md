@@ -8,9 +8,9 @@ new backend or custom cryptographic implementation.
 
 | Public repository / website | Private, outside this checkout |
 |---|---|
-| Sanitized itinerary dates, generic activities, supplier URLs, research dates and uncertainties | Traveler identities, contact information, confirmation references, tickets, seat numbers, actual room/package records, receipts, payment identifiers and paid amounts |
+| Sanitized itinerary dates, generic activities, supplier URLs, research dates, **user-approved monetary amounts**, and uncertainties | Traveler identities, contact information, confirmation references, tickets, seat numbers, actual room/package records, receipt documents, payment identifiers and payment credentials |
 | Planned / preferred / selected labels | Exact confirmation status and proof |
-| Historical published fee references, clearly stale prior model | Actual lodging charges, taxes collected, meal inclusions, refunds and settlement FX |
+| Clearly sourced public prices, including actual confirmed charges where explicitly permitted; separate quoted JPY from converted USD estimates | Full reservation correspondence, room assignments, receipts, detailed personal booking records, refunds and payment method identifiers |
 | Generic provisional transfer plan | Personal arrival time, pickup arrangements, document scans and emergency contacts |
 
 Only the user-approved public planning dates and hotel selection inform this
@@ -25,11 +25,9 @@ never copy it into source, issues, PR descriptions, logs, screenshots or fixture
 2. Maintain a local checklist keyed by public activity/date identifiers. Resolve
    confirmation status, actual room/package inclusions, terms and personal
    transfer details there. Do not paste the resolved answers into public issues.
-3. Reconcile the actual budget privately. Count included hotel meals, class lunch,
-   commemorative dinner, taxes and transport exactly once. Rebuild contingency
-   after all current inputs; the retired public budget is not a spending cap.
+3. Reconcile the budget using verified actual charges and separately qualified estimates. The user explicitly permits displaying **prices and monetary totals** publicly. Count included hotel meals, class lunch, commemorative dinner, taxes and transport exactly once; never mislabel a quoted price as a paid charge. The retired model is not a spending cap.
 4. Before sharing a public update, review a separate **sanitized export** containing
-   only explicitly approved dates, activities, supplier links and planning notes.
+   only explicitly approved dates, activities, supplier links, monetary amounts, and planning notes.
    Never copy the private data folder into a public build or rely on minification,
    a hidden URL, robots.txt, noindex or an unpublished branch for confidentiality.
 5. Review the staged diff before commit. Defensive ignore rules help prevent
@@ -70,3 +68,7 @@ answers, imports no files, stores no confirmations and makes no reservation.
 Planned means provisional, preferred/selected means a choice, and confirmed
 privately means the traveler checks evidence outside the public guide. Other
 lodging and flight bookings must not be inferred from selected public dates.
+
+## Monetary disclosure policy (user directive, 2026-12-31)
+
+Prices—confirmed, quoted and estimated—are **not treated as confidential by the traveler**. The budget may display the Kyoto hotel card charge in USD and the Gōra Kadan JPY quote (converted at a labeled historical rate). This does NOT authorize exposing reservation codes, traveler names, contact details, account login IDs, receipts, full confirmation text, payment credentials, full card numbers, detailed room/package choices, or personal arrival logistics. Retain provenance, currency, FX date and actual-paid-vs-estimated labels. Never publish original booking documents or a spreadsheet containing private identifiers.
