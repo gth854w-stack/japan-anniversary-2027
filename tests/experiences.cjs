@@ -40,10 +40,12 @@ assert.deepEqual(current.filter(item=>item.preferred).map(item=>item.code),['D']
    assert.equal(await page.locator('#tripSummary').count(),1);assert.equal(await page.locator('#compareGrid,.pick,[onclick*="choosePlan"]').count(),0);
    assert.equal(await page.evaluate(()=>typeof choosePlan),'undefined');assert.equal(await page.locator('.day').count(),9);
    assert.equal(await page.locator('.destination-card').count(),2);assert.equal(await page.locator('.experience-card').count(),11);
-   assert.equal(await page.locator('#tripChecklistGroups .checklist-pane').count(),3);
-   assert.equal(await page.locator('#tripChecklistGroups input[type=checkbox]').count(),38);
-   assert.equal(await page.locator('#tripChecklistGroups a[href="https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html"]').count(),1);
-   assert.equal(await page.locator('#tripChecklistGroups a[href="https://services.digital.go.jp/en/visit-japan-web"]').count(),1);
+   assert.equal(await page.locator('#checklists .checklist-pane').count(),3);
+   assert.equal(await page.locator('#checklists input[type=checkbox]').count(),0);
+   assert.equal(await page.locator('#checklists a[href="https://www.mofa.go.jp/j_info/visit/visa/index.html"]').count(),1);
+   assert.equal(await page.locator('#checklists a[href="https://services.digital.go.jp/en/visit-japan-web"]').count(),1);
+   assert.equal(await page.locator('#checklists [data-t="checklistHeading"]').textContent(),lang==='en'?'Before we go':'出发前准备');
+   assert.ok((await page.locator('#checklists').innerText()).includes(lang==='en'?'Apple Notes':'Apple 备忘录'));
    const text=await page.locator('main').innerText();assert.doesNotMatch(text,/Option [AB]|方案[AB]|10 nights|10晚|Tokyo|东京|April 11|4月11日|Mikawaya|三河屋/);
    assert.ok(text.includes(lang==='en'?'8 nights':'8晚'));
    const dates=await page.locator('.day .date').evaluateAll(nodes=>nodes.map(node=>node.firstChild.textContent));assert.deepEqual(dates,lang==='en'?expectedDates:Array.from({length:9},(_,i)=>`4月${19+i}日`));
@@ -80,40 +82,17 @@ assert.deepEqual(current.filter(item=>item.preferred).map(item=>item.code),['D']
    itinerary++;
   }
  }
- // Local-only progress: no default assumption about visa status or actual reservations.
+ // Apple Notes is the external checklist system. The site must not store checklist progress.
  await page.goto(origin+'/index.html');
+ assert.equal(await page.locator('#checklists .checklist-pane').count(),3);
+ assert.equal(await page.locator('#tripChecklistExport,#tripChecklistImport,#tripChecklistClear').count(),0);
+ assert.equal(await page.locator('#checklists input, #tripChecklistFile').count(),0);
  assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
- assert.equal(await page.locator('#tripChecklistProgress').textContent(),'0 / 38 completed');
- const visa=page.locator('input[data-checklist-id="visa-check"]');const bookings=page.locator('input[data-checklist-id="hotel-kyoto"]');
- assert.equal(await visa.isChecked(),false);assert.equal(await bookings.isChecked(),false);
- await visa.check();await bookings.check();
- assert.equal(await page.locator('#tripChecklistProgress').textContent(),'2 / 38 completed');
- assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('japan-anniversary-2027-checklist-v1')).sort()),['hotel-kyoto','visa-check']);
- await page.reload();assert.equal(await page.locator('input[data-checklist-id="visa-check"]').isChecked(),true);
  await page.locator('#lang-zh').click();
- assert.equal(await page.locator('#tripChecklistProgress').textContent(),'2 / 38 已完成');
- assert.equal(await page.locator('input[data-checklist-id="visa-check"]').isChecked(),true);
- assert.equal(await page.locator('.checklist-pane').first().locator('h3').textContent(),'预订与入境手续');
+ assert.equal(await page.locator('#checklists [data-t="checklistHeading"]').textContent(),'出发前准备');
  await page.locator('#lang-en').click();
- page.once('dialog',dialog=>dialog.dismiss());await page.locator('#tripChecklistClear').click();
- assert.equal(await page.locator('#tripChecklistProgress').textContent(),'2 / 38 completed');
- page.once('dialog',dialog=>dialog.accept());await page.locator('#tripChecklistClear').click();
- assert.equal(await page.locator('#tripChecklistProgress').textContent(),'0 / 38 completed');
+ assert.equal(await page.locator('#checklists [data-t="checklistHeading"]').textContent(),'Before we go');
  assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
- // Backup and restore generic checklist IDs without sending them to a server.
- const downloadPromise=page.waitForEvent('download');
- await page.locator('#tripChecklistExport').click();
- const download=await downloadPromise;
- assert.equal(download.suggestedFilename(),'japan-2027-checklist-backup.json');
- const file=Buffer.from(JSON.stringify({format:'japan-anniversary-checklist',version:1,checked:['visa-check','hotel-kyoto']}));
- await page.locator('#tripChecklistFile').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:file});
- assert.equal(await page.locator('#tripChecklistProgress').textContent(),'2 / 38 completed');
- const invalid=Buffer.from(JSON.stringify({format:'japan-anniversary-checklist',version:1,checked:['secret-password']}));
- await page.locator('#tripChecklistFile').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:invalid});
- assert.equal(await page.locator('#tripChecklistProgress').textContent(),'2 / 38 completed');
- assert.ok((await page.locator('#tripChecklistBackupStatus').textContent()).includes('Invalid'));
- page.once('dialog',dialog=>dialog.accept());await page.locator('#tripChecklistClear').click();
- assert.equal(await page.locator('#tripChecklistProgress').textContent(),'0 / 38 completed');
  for(const route of ['experiences.html','tea-ceremony.html','wagyu-dinner.html','kyoto-hotels.html','sushi-classes.html'])for(const width of [320,390,768,1440])for(const lang of ['en','zh']){
   await page.setViewportSize({width,height:950});await page.goto(`${origin}/${route}?lang=${lang}`);
   assert.equal(await page.locator('html').getAttribute('lang'),lang==='zh'?'zh-CN':'en');
