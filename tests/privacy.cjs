@@ -21,7 +21,7 @@ function scan(){
  assert.ok(violations(Array(16).fill('4').join('')).length);
  assert.ok(violations('https://example.test/?'+'access_'+'token=synthetic').length);
  assert.deepEqual(violations('Historical reference ¥759,000; review 2026-12-06; source https://example.test/20261206123456'),[]);
- // No booking attachment, receipt, export or import feature is part of this change.
+ // No private booking attachment or receipt enters the site; the checklist JSON import/export contains generic whitelisted task IDs only.
  for(const name of fs.readdirSync(root))assert.doesNotMatch(name,/\.(?:pdf|eml|ics|csv|xlsx)$/i);
  return files.length;
 }

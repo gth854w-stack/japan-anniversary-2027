@@ -7,8 +7,7 @@ preference uploads, or reservation import is required.
 
 One **eight-night itinerary**, April 19–27, 2027: The Gate Hotel Kyoto Takasegawa
 selected for six Kyoto nights (April 19–25) and Gōra Kadan selected for two
-Hakone nights (April 25–27). **Flight plans are still unconfirmed.** No hotel
-confirmation status, private room/category, booking references, or charges are published. The previous longer route is retired;
+Hakone nights (April 25–27). **Flight plans are still unconfirmed.** No hotel confirmation status, private room/category, booking references, or source documents are published. Hotel **prices and amounts** are displayed separately in the public budget by user permission. The previous longer route is retired;
 its history remains in git rather than the current public guide.
 
 Proposed sequence, subject to vendor availability and transport:
@@ -42,10 +41,7 @@ earlier fixed anniversary date.
 - `ryokan-comparison.html`: Gōra Kadan selected; other hotels historical, unselected.
 - The separate matcha-workshop comparison and redundant original sushi category are retired from current public pages. Earlier proposals remain in repository version history.
 
-The previous **¥759,000 central estimate is STALE**. Its old ryokan allowance is
-insufficient for the selected Gōra Kadan plan. There is no invented replacement
-public total. USD/JPY/CNY controls remain for clearly labeled historical public
-references, using the stored ECB December 4, 2026 snapshot, not live FX.
+The previous **¥759,000 whole-trip estimate is retired**. The public budget now shows the actual USD Kyoto hotel card charge (US$2,655.19), the Gōra Kadan JPY quoted total (¥416,000; approximately US$2,583.05 at the stored ECB December 4, 2026 snapshot), and a clearly qualified accommodation-only subtotal of approximately **US$5,238.24**. Flights, classes, dining, transfers and other expenses remain unpriced. No invented full-trip total is shown.
 
 See [budget status and reconciliation](docs/BUDGET.md), [private-only workflow and
 offline roadmap](docs/PRIVATE_WORKFLOW.md), and [ryokan research status](docs/RYOKAN.md).
@@ -92,3 +88,10 @@ part of this implementation.
 ## Options navigation and Kyoto lodging research
 
 See [options design, research ledger and acceptance criteria](docs/OPTIONS.md). Each relevant itinerary experience card links directly to its own bilingual research page; the main options index provides an overview. Private confirmations and prices remain outside the repository. Tests for new pages and navigation are in `tests/experiences.cjs`.
+
+## Apple Notes trip checklists
+
+The main public page includes a bilingual, read-only **Before we go** section for three categories: **Bookings & visas**, **Other pre-trip tasks**, and **Packing**. The users copy plain-text lists from ChatGPT into **three collaborative Apple Notes**, convert them using Notes' native Checklist action, and share privately. The website has no checkboxes, localStorage progress, JSON backups or access to Apple Notes. Website changes cannot affect the actual Notes checklist.
+
+See [checklist workflow](docs/CHECKLISTS.md).
+

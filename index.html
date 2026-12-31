@@ -22,11 +22,20 @@
 .google-pane{height:454px;position:relative}
 .google-pane iframe{display:block;width:100%;height:100%;border:0;background:#dce8e7}
 @media(max-width:720px){.map-frame{min-height:365px}.google-pane{height:365px}}
+
+/* Read-only guidance: checklist completion lives in shared Apple Notes. */
+.checklist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}
+.checklist-pane{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;min-width:0}
+.checklist-pane h3{margin:0 0 12px;font-size:21px;line-height:1.3}
+.checklist-pane p{margin:0 0 12px;line-height:1.55;font-size:14px;overflow-wrap:anywhere}
+.checklist-privacy{font-size:13px;color:var(--muted);max-width:930px}
+@media(max-width:850px){.checklist-grid{grid-template-columns:1fr}.checklist-pane{padding:18px}}
+@media print{.checklist-pane{break-inside:avoid}}
 </style>
 </head>
 <body>
 <noscript><div style="padding:18px 24px;background:#fff2dc;color:#493b24;text-align:center;border-bottom:1px solid #d8be91">This interactive report requires JavaScript. Open the HTML page in Safari or Firefox rather than the iOS Files preview. / 本报告需要 JavaScript，请使用 Safari 或 Firefox 浏览器打开。</div></noscript>
-<header class="mast"><div class="wrap"><a class="brand" href="#top">OUR <span>ANNIVERSARY</span> / JAPAN 2027</a><nav class="view-nav"><a href="#routes" data-t="navCompare">Trip plan</a><a href="#map-section" data-t="navMap">Map</a><a href="#experiences" data-t="navExplore">Experiences</a><a href="#budget" data-t="navBudget">Budget</a></nav><div class="tools">
+<header class="mast"><div class="wrap"><a class="brand" href="#top">OUR <span>ANNIVERSARY</span> / JAPAN 2027</a><nav class="view-nav"><a href="#routes" data-t="navCompare">Trip plan</a><a href="#map-section" data-t="navMap">Map</a><a href="#experiences" data-t="navExplore">Experiences</a><a href="#checklists" data-t="navChecklist">Checklists</a><a href="#budget" data-t="navBudget">Budget</a></nav><div class="tools">
   <div class="switch" role="group" id="language-control" aria-label="Report language"><button id="lang-en" type="button" class="active" aria-pressed="true">English</button><button id="lang-zh" type="button" aria-pressed="false">简体中文</button></div>
   <div class="switch currency-switch" role="group" id="currency-control" aria-label="Display currency"><button type="button" id="cur-usd" class="active" aria-pressed="true">USD</button><button type="button" id="cur-jpy" aria-pressed="false">JPY</button><button type="button" id="cur-cny" aria-pressed="false">CNY</button></div>
 </div></div></header>
@@ -36,7 +45,16 @@
 <section class="section wrap" id="destinations"><div class="section-header"><div><p class="kicker" data-t="destKicker">THE PLACES</p><h2 data-t="destTitle">Stay less. See deeper.</h2><p class="section-sub" data-t="destIntro">A hotel is a base, not an obligation to spend every hour nearby. City day trips and mountain walks add range without packing your bags again.</p></div></div><div class="destination-grid" id="destGrid"></div></section>
 <section class="section wrap" id="experiences"><div class="section-header"><div><p class="kicker" data-t="expKicker">CURATED EXPERIENCES</p><h2 data-t="expTitle">The moments that make the trip</h2><p class="section-sub" data-t="expIntro">Preferred Kyoto experiences remain unbooked. Gōra Kadan is the selected Hakone base; personal confirmation records stay private.</p></div></div><p><a class="resource" href="experiences.html" data-t="navExperiencesCompare">Compare experience alternatives / 体验比较 ↗</a></p><div class="experience-grid" id="experienceGrid"></div></section>
 <section class="section wrap" id="schedule"><div class="section-header"><div><p class="kicker" data-t="daysKicker">A LIGHTLY PLANNED RHYTHM</p><h2 data-t="daysTitle">Suggested day-by-day flow</h2><p class="section-sub" data-t="daysIntro">Built around one meaningful activity plus room for wandering. Dates are suggestions; class operating days and flight times need checking.</p></div></div><div class="itinerary-list" id="daysGrid"></div></section>
-<section class="section wrap" id="budget"><div class="section-header"><div><p class="kicker" data-t="budgetKicker">MONEY & COMFORT</p><h2 data-t="budgetTitle">Budget revision required</h2><p class="section-sub" data-t="budgetIntro">The old estimate is stale; no verified public replacement total is available.</p></div></div><div class="budget-grid"><div class="budget-main"><small data-t="totalLabel">STALE MODEL · NO CURRENT TRIP TOTAL</small><div class="number" id="budgetTotal" aria-live="polite"></div><p id="budgetCentral" aria-live="polite"></p><p data-t="budgetDetail">Private lodging and payment figures are excluded. Flights, Kyoto lodging and transfers remain planning assumptions.</p></div><div class="budget-table" id="budgetBreakdown"></div></div><div id="budgetEvidence" class="fine"></div><p class="fine fx-note" id="fxNote" aria-live="polite"></p><p class="fine" data-t="budgetCaution">The former budget and ryokan allowance are stale and insufficient for the selected hotel. Reconcile a replacement only in private records.</p></section>
+<section class="section wrap" id="checklists" aria-labelledby="tripChecklistHeading">
+<div class="section-header"><div><p class="kicker" data-t="checklistKicker">BEFORE DEPARTURE</p><h2 id="tripChecklistHeading" data-t="checklistHeading">Before we go</h2><p class="section-sub" data-t="checklistIntro">Keep your checkable tasks in three shared Apple Notes, separate from this public itinerary. The website lists their scope and planning resources; it does not read or write Notes.</p></div></div>
+<div class="checklist-grid notes-checklist-grid">
+<article class="checklist-pane"><h3 data-t="checklistBookingsTitle">Bookings &amp; visas</h3><p data-t="checklistBookingsText">Flights; both selected hotels; Suiren sushi class; Tōka-an tea ceremony; Mouriya dinner; train and ryokan transfers; passport-specific Japan visa requirements.</p><p><a href="https://www.mofa.go.jp/j_info/visit/visa/index.html" target="_blank" rel="noopener noreferrer" data-t="checklistVisaLink">Japan visa information ↗</a></p></article>
+<article class="checklist-pane"><h3 data-t="checklistPrepTitle">Other pre-trip tasks</h3><p data-t="checklistPrepText">Passport validity, insurance, entry procedures, phone data, money, transportation, offline maps and weather.</p><p><a href="https://services.digital.go.jp/en/visit-japan-web" target="_blank" rel="noopener noreferrer" data-t="checklistVisitLink">Visit Japan Web ↗</a></p></article>
+<article class="checklist-pane"><h3 data-t="checklistPackingTitle">Packing</h3><p data-t="checklistPackingText">Documents, comfortable shoes, layers for Kyoto and Hakone, rain gear, chargers, medications, toiletries and personal essentials.</p></article>
+</div>
+<p class="checklist-privacy" data-t="checklistNotesPrivacy">Create three checklists in Apple Notes and share them directly with your travel companion. Never publish private Notes sharing invitations, travel documents or reservation credentials on this public website. Notes status is not synchronized to this page.</p>
+</section>
+<section class="section wrap" id="budget"><div class="section-header"><div><p class="kicker" data-t="budgetKicker">MONEY & COMFORT</p><h2 data-t="budgetTitle">Budget revision required</h2><p class="section-sub" data-t="budgetIntro">The old estimate is stale; no verified public replacement total is available.</p></div></div><div class="budget-grid"><div class="budget-main"><small data-t="totalLabel">STALE MODEL · NO CURRENT TRIP TOTAL</small><div class="number" id="budgetTotal" aria-live="polite"></div><p id="budgetCentral" aria-live="polite"></p><p data-t="budgetDetail">Hotel charges and quoted amounts are shown in USD first. Flights, activities and transfers still need pricing.</p></div><div class="budget-table" id="budgetBreakdown"></div></div><div id="budgetEvidence" class="fine"></div><p class="fine fx-note" id="fxNote" aria-live="polite"></p><p class="fine" data-t="budgetCaution">The former budget and ryokan allowance are stale and insufficient for the selected hotel. Reconcile a replacement only in private records.</p></section>
 <section class="section wrap"><div class="section-header"><div><p class="kicker" data-t="practicalKicker">BEFORE YOU BOOK</p><h2 data-t="practicalTitle">Logistics and crowd control</h2></div></div><div class="notegrid" id="logisticsGrid"></div></section>
 <section class="section wrap" id="sources"><div class="section-header"><div><p class="kicker" data-t="sourcesKicker">RESEARCH NOTES</p><h2 data-t="sourcesTitle">Source links and verification</h2><p class="section-sub" data-t="sourcesIntro">Historical public sources; the revised schedule follows sanitized issue #11. Current availability has not been verified.</p></div></div><ol class="sources" id="sourceList"></ol></section>
 </main>
@@ -53,6 +71,8 @@ const S={
     "navCompare": "Trip plan",
     "navMap": "Map",
     "navExplore": "Experiences",
+    "navChecklist": "Checklists",
+    "checklistKicker": "BEFORE DEPARTURE",
     "navBudget": "Budget",
     "heroEyebrow": "JAPAN · APRIL 2027",
     "heroTitle": "Old-world Kyoto.<br>Mountain-air Hakone.",
@@ -79,11 +99,11 @@ const S={
     "daysTitle": "Suggested day-by-day flow",
     "daysIntro": "Nine calendar days and eight nights. Kyoto/flight dates and vendor sessions are planning assumptions. The revised celebration is April 24; this is not a confirmed supplier calendar.",
     "budgetKicker": "MONEY & COMFORT",
-    "budgetTitle": "Budget revision required",
-    "budgetIntro": "The earlier mid-range ryokan model no longer fits the selected high-tier hotel. There is no verified public replacement total. Displayed supplier references are historical planning evidence, not paid amounts.",
-    "totalLabel": "STALE MODEL · NO CURRENT TRIP TOTAL",
-    "budgetDetail": "Private lodging/payment figures are deliberately excluded. Selected Kyoto lodging, flights, tax, meal inclusions and transfer choices still need private reconciliation.",
-    "budgetCaution": "The former ¥759,000 central estimate is STALE. Its ¥120,000 / ¥160,000 / ¥220,000 two-night ryokan allowance is insufficient for this selected Gōra Kadan plan. Do not reuse the old subtotal, contingency or maximum as a current cap. Reconcile actual amounts only in a local private budget, count included meals/taxes once, and review transport before deriving any new total.",
+    "budgetTitle": "Updated lodging budget",
+    "budgetIntro": "The two selected hotels now have a recorded Kyoto card charge and a Gōra Kadan reservation quote. This is an accommodation subtotal, not a complete trip budget.",
+    "totalLabel": "TWO HOTELS · ACTUAL + ESTIMATED USD",
+    "budgetDetail": "The Gate charge is actual in USD; Gōra Kadan is a JPY reservation quote converted using the fixed reference FX, not a verified USD charge. Airfare, experiences, rail, other meals and contingency are not included.",
+    "budgetCaution": "The old ¥759,000 whole-trip model is retired. The figure above covers the two hotels only and mixes one actual USD payment with one indicative conversion; it is not an amount fully paid or an all-in trip forecast.",
     "practicalKicker": "BEFORE YOU BOOK",
     "practicalTitle": "Logistics and crowd control",
     "sourcesKicker": "RESEARCH NOTES",
@@ -214,11 +234,11 @@ const S={
     "budgetPrior": "STALE prior central reference: ",
     "budgetUnknown": "Private reconciliation required",
     "budgetRows": [
-      "The Gate Kyoto · six selected nights (private financial reconciliation)",
-      "Gōra Kadan lodging · private-only reconciliation",
-      "Meals, taxes and transfers · rebuild ledger",
-      "Suiren · historical published reference for two",
-      "Tōka-an / Mouriya · current quotes required"
+      "The Gate Kyoto · actual card charge",
+      "Gōra Kadan · reservation quote (USD estimate)",
+      "Flights · not yet booked",
+      "Experiences and dining · not yet booked",
+      "Rail, transfers and other costs · pending"
     ],
     "days": [
       [
@@ -275,7 +295,18 @@ const S={
         "Hakone → HND · conditional departure",
         "Only use this airport-transfer plan if the eventual flight time allows it. Check local transport and airport connection buffers; no flight booking is assumed."
       ]
-    ]
+    ],
+    "checklistHeading": "Before we go",
+    "checklistIntro": "Keep progress in three collaborative Apple Notes, independent of website updates. These cards summarize what to track; the website cannot view or modify your Apple Notes.",
+    "checklistBookingsTitle": "Bookings & visas",
+    "checklistBookingsText": "Flights, hotel details, Suiren sushi class, Tōka-an tea, Mouriya dinner, Shinkansen and transfers. Check Japan visa rules separately for each passport.",
+    "checklistVisaLink": "Official Japanese visa guidance ↗",
+    "checklistPrepTitle": "Other pre-trip tasks",
+    "checklistPrepText": "Passports, insurance, Visit Japan Web, phone data, cash/cards, luggage, offline maps and weather.",
+    "checklistVisitLink": "Visit Japan Web ↗",
+    "checklistPackingTitle": "Packing",
+    "checklistPackingText": "Documents, comfortable shoes, warmer Hakone layers, rain gear, chargers, medications, toiletries and dinner clothes.",
+    "checklistNotesPrivacy": "Use Apple Notes → Checklist for interactive items; share the notes privately with your travel companion. No Notes collaboration links or personal booking details are published or synchronized here."
   },
   "zh": {
     "exp5Photo": "寿司示意图，并非 Suiren 课程现场",
@@ -286,6 +317,8 @@ const S={
     "navCompare": "行程计划",
     "navMap": "地图",
     "navExplore": "体验项目",
+    "navChecklist": "准备清单",
+    "checklistKicker": "出发前",
     "navBudget": "预算",
     "heroEyebrow": "日本 · 2027年4月",
     "heroTitle": "古都京都。<br>山间箱根。",
@@ -312,11 +345,11 @@ const S={
     "daysTitle": "建议每日安排",
     "daysIntro": "九个日历日、八晚。京都／航班日期及供应商场次仍属规划假设。纪念晚餐改为4月24日，并非确认的供应商课表。",
     "budgetKicker": "舒适度与费用",
-    "budgetTitle": "预算需要重估",
-    "budgetIntro": "此前中档旅馆模型已不适用于所选高档酒店，没有经核实的公开替代总额。所示供应商参考信息仅为旧规划证据，并非实付金额。",
-    "totalLabel": "旧模型已失效 · 无当前旅行总额",
-    "budgetDetail": "特意不公开私人住宿／支付金额。已选京都酒店、航班、税费、含餐与接驳仍须在私人记录中核对。",
-    "budgetCaution": "原中位估计¥759,000已失效。原双人两晚旅馆额度¥120,000／¥160,000／¥220,000不足以适用本次所选强罗花坛计划。不可将原小计、应急金或最高值继续当作当前上限。仅在本地私人预算核对实际金额，餐食与税费不重复计算，并复核交通后再形成新总额。",
+    "budgetTitle": "最新住宿预算",
+    "budgetIntro": "两家已选酒店有一笔京都酒店的实际美元信用卡付款和一笔强罗花坛预订报价。此处是住宿小计，并非完整旅行预算。",
+    "totalLabel": "两家酒店 · 美元实付加估算",
+    "budgetDetail": "The Gate 为实际美元扣款；强罗花坛为日元报价，按固定参考汇率估算美元，并非已验证的美元付款。机票、体验、铁路、其他餐饮及预备金未包括。",
+    "budgetCaution": "旧旅行总预算¥759,000已停用。上方仅含两家酒店，混合一笔实际美元付款和一项换算估价；不代表全部已付款或完整旅行总费用。",
     "practicalKicker": "预订前必读",
     "practicalTitle": "交通、拥挤程度与实际操作",
     "sourcesKicker": "资料说明",
@@ -447,11 +480,11 @@ const S={
     "budgetPrior": "已失效的原中位参考：",
     "budgetUnknown": "须在私人记录中核对",
     "budgetRows": [
-      "京都 The Gate 酒店 · 已选六晚（仅私下核对费用）",
-      "强罗花坛住宿 · 仅私下核对",
-      "餐饮、税费与接驳 · 重建明细",
-      "Suiren · 两人旧公开费用参考",
-      "桃花庵／Mouriya · 须获取现行报价"
+      "京都 The Gate · 已实际扣款",
+      "强罗花坛 · 预订报价（美元估算）",
+      "机票 · 尚未预订",
+      "体验与餐饮 · 尚未预订",
+      "铁路、接驳及其他费用 · 待定"
     ],
     "days": [
       [
@@ -508,7 +541,18 @@ const S={
         "箱根→羽田 · 有条件返程",
         "仅在最终航班时间允许时采用此机场接驳计划。复核当地交通与机场换乘余量，不假定已订航班。"
       ]
-    ]
+    ],
+    "checklistHeading": "出发前准备",
+    "checklistIntro": "请在三个可协作的 Apple 备忘录中管理完成进度，不受网站更新影响。网页卡片仅概述事项，无法查看或修改你的备忘录。",
+    "checklistBookingsTitle": "预订与签证",
+    "checklistBookingsText": "往返机票、酒店信息、Suiren 寿司课程、桃花庵茶道、Mouriya 晚餐、新干线与接驳。两位旅客须按各自护照核对日本签证规则。",
+    "checklistVisaLink": "日本官方签证说明 ↗",
+    "checklistPrepTitle": "其他行前准备",
+    "checklistPrepText": "护照、保险、Visit Japan Web、移动网络、现金及银行卡、行李、离线地图和天气。",
+    "checklistVisitLink": "Visit Japan Web 入境网站 ↗",
+    "checklistPackingTitle": "行李清单",
+    "checklistPackingText": "证件、步行鞋、箱根保暖衣物、雨具、充电设备、药品、洗漱用品与晚餐服装。",
+    "checklistNotesPrivacy": "使用 Apple 备忘录的清单功能，并私下邀请旅伴协作。此公开网页不包含备忘录协作链接、个人预订资料，也不会同步清单状态。"
   }
 };
 const photos={"kyoto":"https://kyoto.tokyoevent.net/wp-content/uploads/2025/03/20170302010029_770846394_3077_0.jpg","hakone":"https://cdn2.veltra.com/ptr/20250110055336_55641438_12123_0.jpg?impolicy=custom&imwidth=1000","temple":"https://kyoto.tokyoevent.net/wp-content/uploads/2025/03/20170302010029_770846394_3077_0.jpg","byodoin":"https://cdn-ak.f.st-hatena.com/images/fotolife/t/toonii/20260201/20260201111622.jpg","sushi":"https://rimage.gnst.jp/livejapan.com/public/article/detail/a/20/00/a2000827/img/en/a2000827_parts_6553d2a5ac85e.jpg?20231115044356=&q=80","wagyu":"https://tblg.k-img.com/restaurant/images/Rvw/236872/640x640_rect_7dce57ceb691ff53f119d7dbc4c140c7.jpg","fushimi":"https://fushimiinarihike.com/assets/img/fushimi-inari-shrine-orange-torii-gates-hiking-trail-kyoto.webp","train":"https://media.timeout.com/images/105939683/1920/1440/image.jpg","ryokan":"https://aeoncompass.blob.core.windows.net/hotel/images/1424001791/00944213.jpg","onsen":"https://sugoii-japan.com/wp-content/uploads/2020/02/Japanese-Traditional-Inn-6-Yutorelo-an-1-768x512.jpg","tokaido":"https://dashboard.japantravel.com/photo/67399-224105/1440x960!/kanagawa-old-tokaido-road-hike-part-1-224105.webp"};
@@ -519,15 +563,31 @@ const sourceURLs=["https://whenjapan.com/en/guides/japan-sakura-2027-forecast-ho
 let lang=new URLSearchParams(window.location.search).get('lang')==='zh'?'zh':'en',currency='USD';
 // Historical ECB reference only: 2026-12-04. Not a live or settlement rate.
 const FX={JPY:1,USD:1.0801/173.95,CNY:7.2049/173.95};
-// Public historical references, never actual private lodging/payment amounts.
-const BUDGET_REFERENCE={priorCentral:759000,priorRyokan:[120000,160000,220000],suirenForTwo:48400};
+// User permits public price disclosure; do not include reservation numbers, traveler names or proof.
+const BUDGET_REFERENCE={kyotoPaidUSD:2655.19,kyotoQuotedJPY:407862,goraQuoteJPY:416000,suirenForTwo:48400};
 const numberFormatter=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
 function price(jpy){const actual=jpy*FX[currency];const rounded=actual>=1000&&currency!=='JPY'?Math.round(actual/10)*10:Math.round(actual);return ({USD:'US$',JPY:'¥',CNY:'CN¥'})[currency]+numberFormatter.format(rounded);}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const picture=(url,alt)=>`<div class="photo"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(url)}" alt="${esc(alt)}" onerror="this.style.visibility='hidden'"><span class="fallback-title">${esc(alt)}</span></div>`;
-function fxCaption(){return lang==='en'?'Historical conversion snapshot: ECB December 4, 2026; not live. Selected currency '+currency+'. References are rounded, not current quotes or paid amounts.':'历史换算快照：欧洲央行2026年12月4日，非实时。当前显示货币 '+currency+'。参考金额经取整，并非现行报价或实付金额。';}
-function budgetEvidence(){return lang==='en'?'<details><summary>Why there is no replacement total</summary><p>The old ryokan allowance is insufficient for Gōra Kadan. Rebuild lodging, meals, tax and transport privately before summing a new budget. No private rate is used here. Suiren’s historical ¥48,400 reference for two came from published tuition plus interpretation, not a receipt.</p><p><a href="docs/BUDGET.md">Public budget status and references</a> · <a href="docs/PRIVATE_WORKFLOW.md">Private-only reconciliation and offline-guide roadmap</a></p></details>':'<details><summary>为何没有替代总额</summary><p>原旅馆额度不足以适用于强罗花坛。须先在私人记录中重建住宿、餐饮、税费与交通，再计算新预算。本页不使用私人房价。Suiren 两人¥48,400为旧公开学费加口译参考，并非收据金额。</p><p><a href="docs/BUDGET.md">公开预算状态与参考</a> · <a href="docs/PRIVATE_WORKFLOW.md">仅私下核对与离线指南路线图</a></p></details>';}
-const HOTEL_OPTION_COPY={"en":{"exp12Photo":"Kyoto scenery preview; not an accommodation photograph","exp12T":"The Gate Kyoto · selected hotel","exp12D":"The Gate Hotel Kyoto Takasegawa is the selected base for April 19–25. The options page preserves prior hotel research; private room, confirmation and financial records are never published.","exp12M":"Six nights · selected","optionsLink":"Compare options / research ↗"},"zh":{"exp12Photo":"京都地区示意照片，并非候选酒店照片","exp12T":"京都 The Gate · 已选酒店","exp12D":"京都已选 The Gate Hotel Kyoto Takasegawa 作为4月19—25日的住宿基地。选项页保留旧研究记录；实际房型、确认及付款资料不公开。","exp12M":"六晚 · 已选","optionsLink":"查看选项与研究 ↗"}};
+const currencyAmount=(value,unit,decimals=0)=>({USD:'US$',JPY:'¥',CNY:'CN¥'})[unit]+new Intl.NumberFormat('en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals}).format(value);
+function hotelAmount(which){
+ const gate=which==='kyoto',jpy=gate?BUDGET_REFERENCE.kyotoQuotedJPY:BUDGET_REFERENCE.goraQuoteJPY;
+ if(currency==='USD')return (gate?'':'≈')+currencyAmount(gate?BUDGET_REFERENCE.kyotoPaidUSD:jpy*FX.USD,'USD',2);
+ if(currency==='JPY')return currencyAmount(jpy,'JPY');
+ return '≈'+currencyAmount(jpy*FX.CNY,'CNY',0);
+}
+function hotelSubtotal(){
+ if(currency==='USD')return '≈'+currencyAmount(BUDGET_REFERENCE.kyotoPaidUSD+BUDGET_REFERENCE.goraQuoteJPY*FX.USD,'USD',2);
+ if(currency==='JPY')return currencyAmount(BUDGET_REFERENCE.kyotoQuotedJPY+BUDGET_REFERENCE.goraQuoteJPY,'JPY');
+ return '≈'+currencyAmount((BUDGET_REFERENCE.kyotoQuotedJPY+BUDGET_REFERENCE.goraQuoteJPY)*FX.CNY,'CNY',0);
+}
+function fxCaption(){return lang==='en'?
+ 'USD default: The Gate is an actual $2,655.19 card charge. Gōra Kadan is ¥416,000 quoted, converted at the ECB Dec 4, 2026 reference rate (not live and not a verified card charge). JPY values are original booking amounts; CNY is historical approximation.':
+ '美元默认：The Gate 为实际扣款 US$2,655.19；强罗花坛报价¥416,000按欧洲央行2026年12月4日参考汇率换算（非实时，亦非已确认的银行卡扣款）。日元为预订原金额；人民币为历史汇率估算。';}
+function budgetEvidence(){return lang==='en'?
+ '<details><summary>How this lodging subtotal is calculated</summary><p>Kyoto: actual card payment US$2,655.19, representing a discounted ¥407,862 booking total. Hakone: ¥416,000 total quote for two nights; estimated at about US$2,583.05 using the stored Dec 4, 2026 ECB reference cross rate. Their USD subtotal is approximately US$5,238.24. Payment status for Hakone in USD is not confirmed. The subtotal excludes flights, meals not included in hotel plans, tours, rail/transfers, contingencies and any additional charges at the properties. Do not add a duplicate breakfast or included ryokan dinner. The prior ¥759,000 model is obsolete.</p><p><a href="docs/BUDGET.md">Budget assumptions and status</a></p></details>':
+ '<details><summary>住宿小计如何计算</summary><p>京都：银行卡实际扣款 US$2,655.19，优惠后原订单金额为¥407,862。箱根：两晚报价¥416,000，按2026年12月4日欧洲央行参考交叉汇率估计约 US$2,583.05。两者合计约 US$5,238.24。尚未核实强罗花坛实际美元扣款。本小计不含机票、套餐外餐饮、活动、铁路与接驳、预备金及酒店可能额外收取的费用。酒店所含早餐或旅馆晚餐不得重复计算。旧模型¥759,000已作废。</p><p><a href="docs/BUDGET.md">预算依据及状态</a></p></details>';}
+const HOTEL_OPTION_COPY={"en":{"exp12Photo":"Kyoto scenery preview; not an accommodation photograph","exp12T":"The Gate Kyoto · selected hotel","exp12D":"The Gate Hotel Kyoto Takasegawa is the selected base for April 19–25. The options page preserves prior hotel research; personal room and reservation identifiers remain outside the public website.","exp12M":"Six nights · selected","optionsLink":"Compare options / research ↗"},"zh":{"exp12Photo":"京都地区示意照片，并非候选酒店照片","exp12T":"京都 The Gate · 已选酒店","exp12D":"京都已选 The Gate Hotel Kyoto Takasegawa 作为4月19—25日的住宿基地。选项页保留旧研究记录；实际房型及预订识别信息不公开。","exp12M":"六晚 · 已选","optionsLink":"查看选项与研究 ↗"}};
 function update(){
  const t={...S[lang],...HOTEL_OPTION_COPY[lang],navRyokanCompare:lang==='en'?'Ryokan research history · Gōra Kadan selected ↗':'旅馆研究历史 · 已选强罗花坛 ↗'};
  document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=lang==='zh'?'日本纪念旅行 · 2027年4月下旬':'Japan commemorative trip · late April 2027';
@@ -540,9 +600,9 @@ function update(){
  document.getElementById('destGrid').innerHTML=dest.map(d=>`<article class="destination-card">${picture(photos[d.id],d.names[lang])}<div class="destination-body"><h3>${esc(d.names[lang])}</h3><p>${esc(t[d.id+'Desc'])}</p><div class="tags">${t[d.id+'Tags'].map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div><a class="resource" href="${d.link}" target="_blank" rel="noopener noreferrer">${esc(t.resource)}</a></div></article>`).join('');
  document.getElementById('experienceGrid').innerHTML=exps.map(e=>`<article class="experience-card">${picture(photos[e.photo],t['exp'+e.id+'Photo']||t['exp'+e.id+'T'])}<div class="body"><div class="smallcat">${esc(t[e.cat])}</div><h3>${esc(t['exp'+e.id+'T'])}</h3><p>${esc(t['exp'+e.id+'D'])}</p><div class="foot"><span class="duration">${esc(t['exp'+e.id+'M'])}</span><a class="resource" href="${e.link}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t['exp'+e.id+'T'])}: ${esc(t.resource)}">${esc(e.options?t.optionsLink:t.resource)}</a></div></div></article>`).join('');
  document.getElementById('daysGrid').innerHTML=t.days.map((day,i)=>`<article class="day ${i===5?'anniv':''}"><div class="date">${esc(day[0])}<small>${esc(day[1])}</small></div><div><h3>${esc(day[2])}</h3><p>${esc(day[3])}</p></div></article>`).join('');
- document.getElementById('budgetTotal').textContent=t.budgetStale;
- document.getElementById('budgetCentral').textContent=t.budgetPrior+price(BUDGET_REFERENCE.priorCentral)+' (JPY ¥759,000)';
- document.getElementById('budgetBreakdown').innerHTML=t.budgetRows.map((label,i)=>`<div class="budget-line"><span>${esc(label)}</span><strong>${esc(i===3?price(BUDGET_REFERENCE.suirenForTwo):t.budgetUnknown)}</strong></div>`).join('');
+ document.getElementById('budgetTotal').textContent=hotelSubtotal();
+ document.getElementById('budgetCentral').textContent=lang==='en'?'Lodging subtotal for April 19–27 (not the full trip budget)':'4月19—27日住宿小计（并非全程总预算）';
+ document.getElementById('budgetBreakdown').innerHTML=t.budgetRows.map((label,i)=>`<div class="budget-line"><span>${esc(label)}</span><strong>${esc(i===0?hotelAmount('kyoto'):i===1?hotelAmount('gora'):t.budgetUnknown)}</strong></div>`).join('');
  document.getElementById('budgetEvidence').innerHTML=budgetEvidence();document.getElementById('fxNote').textContent=fxCaption();
  document.getElementById('logisticsGrid').innerHTML=[...t.notes,t.crowdNote].map(note=>`<article class="note"><h3>${esc(note[0])}</h3><p>${esc(note[1])}</p></article>`).join('');
  const crowdLink=document.createElement('a');crowdLink.className='resource';crowdLink.href='https://global.kyoto.travel/en/comfort/';crowdLink.target='_blank';crowdLink.rel='noopener noreferrer';crowdLink.textContent=t.crowdNote[2];document.querySelector('#logisticsGrid .note:last-child p').append(' ',crowdLink);

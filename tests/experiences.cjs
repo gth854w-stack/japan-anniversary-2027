@@ -6,9 +6,9 @@ const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const data=JSON.parse(vm.runInNewContext(script.split('const numberFormatter')[0]+';JSON.stringify({S,FX,BUDGET_REFERENCE,dest,exps,photos,sourceURLs})',{URLSearchParams,window:{location:{search:''}}}));
 assert.equal(data.dest.length,2);assert.equal(data.exps.length,11);
 assert.deepEqual(data.exps.filter(x=>x.options).map(x=>x.id),[4,5,6,12,9]);
-assert.equal(data.BUDGET_REFERENCE.priorCentral,759000);
+assert.equal(data.BUDGET_REFERENCE.kyotoPaidUSD,2655.19);assert.equal(data.BUDGET_REFERENCE.kyotoQuotedJPY,407862);assert.equal(data.BUDGET_REFERENCE.goraQuoteJPY,416000);
 assert.equal(data.BUDGET_REFERENCE.suirenForTwo,48400);
-assert.deepEqual(data.BUDGET_REFERENCE.priorRyokan,[120000,160000,220000]);
+
 assert.deepEqual(data.FX,{JPY:1,USD:1.0801/173.95,CNY:7.2049/173.95},'Historical FX retained, no settlement rate inferred');
 assert.doesNotMatch(script,/choosePlan|COST_INPUTS|const COSTS|dayB|bOnly|Tokyo|东京/);
 const expectedDates=['APR 19','APR 20','APR 21','APR 22','APR 23','APR 24','APR 25','APR 26','APR 27'];
@@ -40,6 +40,12 @@ assert.deepEqual(current.filter(item=>item.preferred).map(item=>item.code),['D']
    assert.equal(await page.locator('#tripSummary').count(),1);assert.equal(await page.locator('#compareGrid,.pick,[onclick*="choosePlan"]').count(),0);
    assert.equal(await page.evaluate(()=>typeof choosePlan),'undefined');assert.equal(await page.locator('.day').count(),9);
    assert.equal(await page.locator('.destination-card').count(),2);assert.equal(await page.locator('.experience-card').count(),11);
+   assert.equal(await page.locator('#checklists .checklist-pane').count(),3);
+   assert.equal(await page.locator('#checklists input[type=checkbox]').count(),0);
+   assert.equal(await page.locator('#checklists a[href="https://www.mofa.go.jp/j_info/visit/visa/index.html"]').count(),1);
+   assert.equal(await page.locator('#checklists a[href="https://services.digital.go.jp/en/visit-japan-web"]').count(),1);
+   assert.equal(await page.locator('#checklists [data-t="checklistHeading"]').textContent(),lang==='en'?'Before we go':'出发前准备');
+   assert.ok((await page.locator('#checklists').innerText()).includes(lang==='en'?'Apple Notes':'Apple 备忘录'));
    const text=await page.locator('main').innerText();assert.doesNotMatch(text,/Option [AB]|方案[AB]|10 nights|10晚|Tokyo|东京|April 11|4月11日|Mikawaya|三河屋/);
    assert.ok(text.includes(lang==='en'?'8 nights':'8晚'));
    const dates=await page.locator('.day .date').evaluateAll(nodes=>nodes.map(node=>node.firstChild.textContent));assert.deepEqual(dates,lang==='en'?expectedDates:Array.from({length:9},(_,i)=>`4月${19+i}日`));
@@ -59,11 +65,15 @@ assert.deepEqual(current.filter(item=>item.preferred).map(item=>item.code),['D']
    assert.equal(await page.locator('.experience-card a[href^="wagyu-dinner.html"]').count(),1);
    assert.equal(await page.locator('#experiences > p a[href^="sushi-classes.html"],#experiences > p a[href^="ryokan-comparison.html"]').count(),0);
    assert.ok((await page.locator('.experience-card').filter({hasText:lang==='en'?'Suiren sushi class':'Suiren 寿司课'}).textContent()).includes(lang==='en'?'curriculum is accepted':'已接受公开课程'));
-   assert.ok((await page.locator('#budgetCentral').textContent()).includes('759,000'));assert.ok((await page.locator('#budgetTotal').textContent()).includes(lang==='en'?'Re-estimation':'重新估算'));
-   assert.ok((await page.locator('[data-t="budgetCaution"]').textContent()).includes(lang==='en'?'insufficient':'不足'));
-   const historical=await page.locator('#budgetBreakdown strong').nth(3).textContent();assert.equal(historical,{usd:'US$301',jpy:'¥48,400',cny:'CN¥2,000'}[currency]);
-   assert.ok((await page.locator('#budgetCentral').textContent()).includes({usd:'US$4,710',jpy:'¥759,000',cny:'CN¥31,440'}[currency]));
-   await page.locator('#budgetEvidence summary').click();assert.ok((await page.locator('#budgetEvidence').innerText()).includes(lang==='en'?'no replacement total':'没有替代总额'));await page.locator('#budgetEvidence summary').click();
+   assert.ok((await page.locator('#budgetCentral').textContent()).includes(lang==='en'?'Lodging subtotal':'住宿小计'));
+   assert.ok((await page.locator('[data-t="budgetCaution"]').textContent()).includes(lang==='en'?'retired':'停用'));
+   const hotelAmounts=await page.locator('#budgetBreakdown strong').allTextContents();
+   const subtotal=await page.locator('#budgetTotal').textContent();
+   if(currency==='usd'){assert.equal(subtotal,'≈US$5,238.24');assert.deepEqual(hotelAmounts.slice(0,2),['US$2,655.19','≈US$2,583.05']);}
+   if(currency==='jpy'){assert.equal(subtotal,'¥823,862');assert.deepEqual(hotelAmounts.slice(0,2),['¥407,862','¥416,000']);}
+   if(currency==='cny'){assert.ok(subtotal.includes('≈CN¥'));assert.ok(hotelAmounts[0].includes('≈CN¥'));}
+   assert.equal(hotelAmounts.length,5);
+   await page.locator('#budgetEvidence summary').click();assert.ok((await page.locator('#budgetEvidence').innerText()).includes(lang==='en'?'not confirmed':'尚未核实'));await page.locator('#budgetEvidence summary').click();
    const sourceLinks=await page.locator('#sourceList a').evaluateAll(nodes=>nodes.map(node=>[node.textContent,node.getAttribute('href')]));
    assert.deepEqual(sourceLinks,data.S[lang].sourceNames.map((name,i)=>[name+' ↗',!data.sourceURLs[i].startsWith('https://')&&data.sourceURLs[i].endsWith('.html')?data.sourceURLs[i]+'?lang='+lang:data.sourceURLs[i]]));
    const map=await page.locator('#google-embed').getAttribute('src');assert.ok(map.includes('Odawara')&&map.includes('Gora'));assert.ok(map.includes('hl='+(lang==='zh'?'zh-CN':'en')));assert.doesNotMatch(map,/Tokyo/);
@@ -72,6 +82,17 @@ assert.deepEqual(current.filter(item=>item.preferred).map(item=>item.code),['D']
    itinerary++;
   }
  }
+ // Apple Notes is the external checklist system. The site must not store checklist progress.
+ await page.goto(origin+'/index.html');
+ assert.equal(await page.locator('#checklists .checklist-pane').count(),3);
+ assert.equal(await page.locator('#tripChecklistExport,#tripChecklistImport,#tripChecklistClear').count(),0);
+ assert.equal(await page.locator('#checklists input, #tripChecklistFile').count(),0);
+ assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
+ await page.locator('#lang-zh').click();
+ assert.equal(await page.locator('#checklists [data-t="checklistHeading"]').textContent(),'出发前准备');
+ await page.locator('#lang-en').click();
+ assert.equal(await page.locator('#checklists [data-t="checklistHeading"]').textContent(),'Before we go');
+ assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
  for(const route of ['experiences.html','tea-ceremony.html','wagyu-dinner.html','kyoto-hotels.html','sushi-classes.html'])for(const width of [320,390,768,1440])for(const lang of ['en','zh']){
   await page.setViewportSize({width,height:950});await page.goto(`${origin}/${route}?lang=${lang}`);
   assert.equal(await page.locator('html').getAttribute('lang'),lang==='zh'?'zh-CN':'en');
