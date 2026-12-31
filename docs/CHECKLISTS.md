@@ -38,7 +38,7 @@ These sources were reviewed December 31, 2026. Requirements may change before Ap
 - [x] Check marks and progress counters persist across locale toggles and refresh only on this device, with a clear-all control.
 - [x] No private booking data or assumed visa nationality. Official source links included.
 - [x] Responsive compact layout and printed list; no new user account/backend or vendor connections.
-- [ ] Browser regression and privacy checks, visual review on desktop/mobile and localization.
+- [x] GitHub Actions browser regression and privacy checks passed; screenshot captures saved for desktop/mobile EN/zh, but not manually reviewed.
 - [ ] User approves PR before public merge/deployment.
 
 ## Test scenarios
