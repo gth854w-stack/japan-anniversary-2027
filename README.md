@@ -5,11 +5,10 @@ preference uploads, or reservation import is required.
 
 ## Current public plan
 
-One **eight-night itinerary**, April 19–27, 2027: six provisional Kyoto nights
-(April 19–25) and two Hakone nights (April 25–27), with **Gōra Kadan selected**.
-The Kyoto dates and KIX/HND routing are planning assumptions inferred from the
-six-plus-two-night structure; Kyoto lodging and flights are unknown. No hotel
-confirmation status or proof is published. The previous longer route is retired;
+One **eight-night itinerary**, April 19–27, 2027: The Gate Hotel Kyoto Takasegawa
+selected for six Kyoto nights (April 19–25) and Gōra Kadan selected for two
+Hakone nights (April 25–27). **Flight plans are still unconfirmed.** No hotel
+confirmation status, private room/category, booking references, or charges are published. The previous longer route is retired;
 its history remains in git rather than the current public guide.
 
 Proposed sequence, subject to vendor availability and transport:
@@ -36,7 +35,7 @@ earlier fixed anniversary date.
 
 - `index.html`: the single itinerary, selected experiences, map and status legend.
 - `experiences.html`: bilingual options index linking individual research pages.
-- `kyoto-hotels.html`: four proposed Kyoto lodging bases for two adults, Apr 19–25; no hotel booked or priced.
+- `kyoto-hotels.html`: The Gate Kyoto selected; the other three hotels remain research history, without private room/booking/payment data.
 - `tea-ceremony.html`: Tōka-an preferred and former Uji/Kyoto ceremony alternatives.
 - `wagyu-dinner.html`: Mouriya Gion preferred and historical dining/cooking alternatives.
 - `sushi-classes.html`: all six A–F sushi research candidates, with Suiren D preferred.
