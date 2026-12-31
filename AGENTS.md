@@ -15,7 +15,7 @@ This repository is the **public standalone Japan Anniversary Trip 2027 website**
 
 - Implement on a feature branch, add automated tests, and create a draft PR. Never merge or publish without explicit approval.
 - English (US) and Simplified Chinese, mobile/accessibility, locale-preserving links, and clear provisional vs confirmed labels are required.
-- Public GitHub Pages must not receive personal booking details, invoices, confirmation references, paid amounts, contact details, or user-uploaded confirmations.
+- Public GitHub Pages must not receive personal booking identifiers, credentials, traveler identities, contact details, detailed room assignments, receipts, invoices or user-uploaded confirmations. **User explicitly permits publishing prices, quoted/estimated amounts and actual paid amounts** (Dec 31, 2026); label settlement versus quotation and FX assumptions accurately.
 - User-facing financial comparisons should be in USD first; show source JPY and conversion date separately when useful, without pretending estimated FX is a settled USD payment.
 - The user uses Apple Numbers for the private booking tracker: avoid Excel-only macros, linked external connections and unsupported formulas.
 - Keep the single April 19–27, 2027 eight-night trip; Kyoto dates remain provisional, Gōra Kadan is selected for the April 25–27 Hakone segment. Do not resurrect the canceled separate matcha workshop or old Tokyo trip option.
