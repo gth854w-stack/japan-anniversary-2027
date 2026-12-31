@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feat/kyoto-hotel-and-experience-navigation
+      - feat/kyoto-gate-selection
   workflow_dispatch:
 jobs:
   browser-checks:
@@ -33,6 +34,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pr13-bilingual-previews
+          name: bilingual-booking-selection-previews
           path: ${{ runner.temp }}/screenshots
           if-no-files-found: ignore

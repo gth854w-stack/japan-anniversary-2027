@@ -46,7 +46,11 @@ assert.deepEqual(current.filter(item=>item.preferred).map(item=>item.code),['D']
    for(const [index,part]of [[1,'Suiren'],[3,lang==='en'?'Tōka-an':'桃花庵'],[4,lang==='en'?'Fushimi':'伏见稻荷'],[5,'Mouriya'],[6,lang==='en'?'Gōra Kadan':'强罗花坛']])assert.ok((await page.locator('.day').nth(index).textContent()).includes(part));
    assert.ok((await page.locator('.day').last().textContent()).includes(lang==='en'?'if the eventual flight':'最终航班时间允许'));
    assert.ok((await page.locator('.day.anniv').textContent()).includes(lang==='en'?'APR 24':'4月24日'));
-   assert.ok((await page.locator('[data-t="chooseIntro"]').textContent()).includes(lang==='en'?'planning constraints':'规划约束'));
+   assert.ok((await page.locator('[data-t="chooseIntro"]').textContent()).includes('The Gate Hotel Kyoto Takasegawa'));
+   assert.ok((await page.locator('.day').first().textContent()).includes('The Gate Hotel Kyoto Takasegawa'));
+   const kyotoCard=page.locator('.experience-card').filter({hasText:lang==='en'?'The Gate Kyoto · selected':'京都 The Gate · 已选'});
+   assert.equal(await kyotoCard.count(),1);
+   assert.doesNotMatch(await kyotoCard.locator('h3').textContent(),/confirm|book|预订|确认/i);
    const goracard=page.locator('.experience-card').filter({hasText:lang==='en'?'Gōra Kadan · selected':'强罗花坛 · 所选'});
    assert.equal(await goracard.count(),1);assert.doesNotMatch(await goracard.locator('h3').textContent(),/confirm|book|预订|确认/i);
    assert.equal(await goracard.locator('a').getAttribute('href'),'ryokan-comparison.html?lang='+lang);
@@ -82,7 +86,12 @@ assert.deepEqual(current.filter(item=>item.preferred).map(item=>item.code),['D']
    assert.equal(await page.locator('.card').count(),{'tea-ceremony.html':3,'wagyu-dinner.html':4,'kyoto-hotels.html':4}[route]);
    if(route==='tea-ceremony.html')assert.equal(await page.locator('#tokaan.preferred').count(),1);
    if(route==='wagyu-dinner.html')assert.equal(await page.locator('#mouriya.preferred').count(),1);
-   if(route==='kyoto-hotels.html')assert.ok(text.includes(lang==='en'?'USD':'美元'));
+   if(route==='kyoto-hotels.html'){
+    assert.ok(text.includes(lang==='en'?'USD':'美元'));
+    assert.equal(await page.locator('#gate.preferred').count(),1);
+    assert.ok(text.includes('The Gate Hotel Kyoto Takasegawa'));
+    assert.ok(text.includes(lang==='en'?'selected':'已选'));
+   }
   }else{
    assert.equal(await page.locator('.card').count(),6);assert.equal(await page.locator('#suiren.preferred').count(),1);assert.deepEqual(await page.locator('.card').evaluateAll(nodes=>nodes.map(node=>node.dataset.option)),['A','B','C','D','E','F']);
    assert.ok((await page.locator('[data-copy="schedule"]').textContent()).includes(lang==='en'?'April 25':'4月25日'));assert.equal(await page.locator('#rice-criteria li').count(),5);

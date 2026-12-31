@@ -1,7 +1,7 @@
 # Public budget status: STALE — replacement total unavailable
 
 Issue #11 supersedes the earlier mid-range model. The current public plan has
-six provisional Kyoto nights plus two selected Gōra Kadan nights, with new
+six selected The Gate Kyoto nights plus two selected Gōra Kadan nights, with new
 late-April dates. This document contains public research references only.
 
 ## Retired model
@@ -23,7 +23,7 @@ as the traveler's settlement amounts.
 
 | Component | Current treatment |
 |---|---|
-| Kyoto room-only lodging | Six nights are provisional; request date-appropriate public quotes. No Kyoto hotel is confirmed. |
+| Kyoto lodging | The Gate Hotel Kyoto Takasegawa is selected as the April 19–25 public base. Actual room, breakfast/payment inclusions, amount charged and booking terms are private. |
 | Gōra Kadan | Selected hotel; actual room/package charges and confirmation status remain private. No current public allowance or total. |
 | Suiren | Historical published tuition ¥16,500 + English interpretation ¥7,700 per person = ¥24,200 each, ¥48,400 for two if both charges apply. Checked December 5, 2026; not a receipt or late-April quote. Curriculum accepted, session unbooked. |
 | Tōka-an | Preferred provisional April 22 activity. Package, language, Thursday operation, availability and current price require confirmation. No new package selection. |

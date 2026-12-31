@@ -1,6 +1,6 @@
 # Options navigation and Kyoto lodging shortlist
 
-Updated 2026-12-27. Applies to standalone public Japan Anniversary Trip 2027 site, not the private Our Travel Planner platform.
+Updated 2026-12-31. Applies to standalone public Japan Anniversary Trip 2027 site, not the private Our Travel Planner platform.
 
 ## Acceptance criteria
 
@@ -10,14 +10,14 @@ Updated 2026-12-27. Applies to standalone public Japan Anniversary Trip 2027 sit
 - [x] The **canceled separate matcha workshop** category and duplicate original sushi category are removed from visible old comparison and its unused script; version control retains their history.
 - [x] New options pages support EN-US / 简体中文 and preserve language in return navigation; mobile card layout and keyboard skip link use existing styles.
 - [x] Kyoto candidates are real hotels supported by official supplier pages, with distinct location/value propositions.
-- [x] April 19–25 is explicitly *provisional*; no unverified 2027 availability, rates or bookings. Prices are requested in **USD**, with local taxes reconciled.
+- [x] April 19–25 is the selected hotel segment; flight times are still provisional. No current hotel availability, private booking proof, room details, or rates are published. Actual USD charges and local taxes are tracked privately.
 - [x] No private reservation data, receipt, contact information or paid rate is included.
 - [ ] Independent browser test run and screenshot review on the PR branch.
 - [ ] User approves PR before merge or GitHub Pages deployment.
 
 ## Kyoto shortlist and evidence
 
-All choices **unselected / unreserved**. Two adults, six *provisional* nights April 19–25, 2027, anchored to April 25 Hakone transfer. The trip's exact arrival / departure flights are unconfirmed. Four hotels were selected for *different* tradeoffs, rather than implying a verified price ranking or best hotel:
+The Gate Hotel Kyoto Takasegawa is now the **selected Kyoto lodging base** for two adults, April 19–25, 2027, followed by selected Gōra Kadan April 25–27. This is public hotel-selection information only, NOT booking-status confirmation. The other three hotels remain **historical unselected alternatives**. The trip's arrival / departure flights are unconfirmed. Four hotels were selected for *different* tradeoffs, rather than implying a verified price ranking or best hotel:
 
 | Candidate | Focus | Official source | Limits |
 |---|---|---|---|
@@ -49,3 +49,7 @@ Recommended initial comparisons: Gate for day-to-day transit and dining, Celesti
 ## Project status
 
 A PR is proposed for review only. **Do not merge or publish until explicitly approved**. No Kyoto hotel has been selected and no existing booking has been changed.
+
+## Kyoto lodging choice update — December 31, 2026
+
+The Gate Hotel Kyoto Takasegawa by Hulic is the selected public Kyoto base for the six-night April 19–25 segment. Its exact private reservation confirmation, room, payment details, credentials, and cancellation terms must never enter this public repository. Preserve this hotel only as a *selected planning base* on the website; do not mark its private confirmation status or imply other bookings are confirmed. Flights and preferred Kyoto experiences remain open. The private Apple Numbers-compatible tracker is maintained separately.

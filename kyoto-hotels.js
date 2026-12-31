@@ -30,8 +30,8 @@ const hotels=[
     "id": "gate",
     "name": "The Gate Hotel Kyoto Takasegawa by Hulic",
     "type": [
-      "Best central transport base",
-      "市中心交通便利"
+      "Selected Kyoto hotel · central base",
+      "已选京都酒店 · 市中心基地"
     ],
     "area": [
       "Kawaramachi / Kiyamachi",
@@ -108,15 +108,15 @@ const hotels=[
 const copy={
   "en": {
     "title": "Kyoto hotels · six-night shortlist",
-    "intro": "For two adults, April 19–25, 2027 (six nights). These Kyoto dates are provisional until flights are booked. None of these Kyoto hotels is selected or reserved.",
-    "caution": "Published descriptions and location evidence only. No live availability, date-specific room category, rate, cancellation policy or current Kyoto accommodation tax amount has been verified for the requested stay. Compare comparable room-only six-night totals in USD, including compulsory taxes, and check whether breakfast is included.",
+    "intro": "The Gate Hotel Kyoto Takasegawa is selected for the six-night Kyoto segment, April 19–25, 2027. Other hotels remain historical alternatives. Flights and activities are not yet confirmed.",
+    "caution": "Research history only. The Gate is selected; personal confirmation, room category, exact payments and reservation terms remain in private records. The remaining hotels are not currently being considered for booking. Public published-rate comparisons are not the traveler’s actual charges.",
     "back": "← Back to itinerary",
     "hub": "All options",
     "label": "What makes it suitable",
     "strength": "Advantages",
     "trade": "Tradeoffs and questions",
     "price": "Six-night price (USD)",
-    "unknown": "Not quoted · request a dated offer",
+    "unknown": "Private: no payment information published",
     "source": "Hotel website / Booking",
     "evidence": "Official information",
     "criteria": "What to compare before booking",
@@ -125,15 +125,15 @@ const copy={
   },
   "zh": {
     "title": "京都酒店 · 六晚候选",
-    "intro": "两位成人，暂定2027年4月19–25日（六晚）。京都日期仍须根据航班确定。以下酒店均未选定、未预订。",
-    "caution": "仅根据公开酒店介绍与位置资料整理。尚未核实指定日期房态、房型、价格、取消条款或现行京都住宿税。须比较含所有强制税费的六晚美元总价，并确认早餐是否包含。",
+    "intro": "2027年4月19—25日京都六晚已选 The Gate Hotel Kyoto Takasegawa。其他酒店仅作为历史备选。机票与体验活动仍待确认。",
+    "caution": "本页仅保留酒店研究历史。已选择 The Gate；个人确认、实际房型、付款金额及预订条款仅存私人记录。其他酒店暂不考虑预订。公开报价不等于旅行者实际支出。",
     "back": "← 返回行程",
     "hub": "全部选项",
     "label": "适合之处",
     "strength": "优势",
     "trade": "取舍与待核实事项",
     "price": "六晚价格（美元）",
-    "unknown": "尚无报价 · 须索取指定日期价格",
+    "unknown": "仅私下记录付款信息",
     "source": "酒店官网／预订",
     "evidence": "官方资料",
     "criteria": "预订前比较",
@@ -147,7 +147,7 @@ function render(){const t=copy[lang],n=lang==='zh'?1:0;document.documentElement.
  for(const x of document.querySelectorAll('[data-label]'))x.textContent=t[x.dataset.label]||'';
  for(const a of document.querySelectorAll('a[data-internal]')){const url=new URL(a.getAttribute('href'),location.href);url.searchParams.set('lang',lang);a.href=url.href;}
  const root=document.getElementById('hotel-cards');root.replaceChildren();
- for(const h of hotels){const card=document.createElement('article');card.className='card';card.id=h.id;
+ for(const h of hotels){const card=document.createElement('article');card.className='card'+(h.id==='gate'?' preferred':'');card.id=h.id;
  const x=(tag,str,cls)=>{const e=document.createElement(tag);e.textContent=str;if(cls)e.className=cls;return e};
  card.append(x('p',h.type[n]+' · '+h.area[n],'status'),x('h2',h.name));const dl=x('dl');for(const [k,v] of [['label',h.fit[n]],['strength',h.strength[n]],['trade',h.trade[n]],['price',t.unknown]]){dl.append(x('dt',t[k]),x('dd',v));}card.append(dl);
  for(const [key,url]of [['source',h.url],['evidence',h.evidence]]){const a=x('a',t[key]+' ↗','resource');a.href=url;a.target='_blank';a.rel='noopener noreferrer';card.append(a,x('span','  '));}root.append(card);}
