@@ -89,12 +89,9 @@ part of this implementation.
 
 See [options design, research ledger and acceptance criteria](docs/OPTIONS.md). Each relevant itinerary experience card links directly to its own bilingual research page; the main options index provides an overview. Private confirmations and prices remain outside the repository. Tests for new pages and navigation are in `tests/experiences.cjs`.
 
-## Trip preparation checklist
+## Apple Notes trip checklists
 
-`index.html` now includes three bilingual, accessible checklists: **Bookings and entry** (including nationality-dependent visa verification), **Other pre-trip tasks**, and **Packing**. `trip-checklists.js` renders 38 generic tasks and saves only checked task IDs in the browser's `localStorage` on that particular device. The site does not collect passport numbers, nationality, flight details, confirmation codes, receipts, or private booking information. No server sync exists. Users may export/import a small anonymous JSON file of checked task IDs to restore progress on another device; changes are otherwise local. Clearing site data clears the checklist; a reset control removes the saved progress. Completion is user-entered and **not** evidence of a reservation, visa, payment, or arrival eligibility. Read `docs/CHECKLISTS.md` for requirements, sources and acceptance criteria.
+The main public page includes a bilingual, read-only **Before we go** section for three categories: **Bookings & visas**, **Other pre-trip tasks**, and **Packing**. The users copy plain-text lists from ChatGPT into **three collaborative Apple Notes**, convert them using Notes' native Checklist action, and share privately. The website has no checkboxes, localStorage progress, JSON backups or access to Apple Notes. Website changes cannot affect the actual Notes checklist.
 
-## Public price disclosure and checklist longevity
+See [checklist workflow](docs/CHECKLISTS.md).
 
-Per the user (December 31, 2026), prices and actual/estimated totals are not considered private. This permission does not extend to names, confirmation identifiers, receipts, passwords, room/package choice or payment credentials. USD is primary; the Gōra Kadan reference uses the existing dated ECB historical cross rate, not a settled dollar transaction.
-
-Checklist completion survives ordinary site updates when deployed to the same GitHub Pages origin and task IDs/storage key remain unchanged. Back up locally with **Export checklist backup** and restore via **Import backup**; the versioned JSON contains only generic task IDs, never user documents or hotel credentials. No automatic iCloud synchronization is implemented.
