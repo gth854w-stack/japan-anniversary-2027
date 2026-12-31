@@ -4,6 +4,12 @@ const privacyFiles=scan();
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const data=JSON.parse(vm.runInNewContext(script.split('const numberFormatter')[0]+';JSON.stringify({S,FX,BUDGET_REFERENCE,dest,exps,photos,sourceURLs})',{URLSearchParams,window:{location:{search:''}}}));
+const taskSource=fs.readFileSync(path.join(root,'trip-status.js'),'utf8');
+const taskGroups=JSON.parse(vm.runInNewContext(taskSource.split('function renderTripTaskStatus')[0]+';JSON.stringify(TRIP_TASK_GROUPS)'));
+assert.deepEqual(taskGroups.map(g=>g.items.length),[11,12,15]);
+assert.deepEqual(taskGroups.map(g=>g.items.filter(x=>x.done).map(x=>x.ref)),[['B03','B04'],[],[]]);
+assert.deepEqual(taskGroups.flatMap(g=>g.items.map(i=>i.ref)),['B01','B02','B03','B04','B05','B06','B07','B08','B09','B10','B11',...Array.from({length:12},(_,i)=>'T'+String(i+1).padStart(2,'0')),...Array.from({length:15},(_,i)=>'P'+String(i+1).padStart(2,'0'))]);
+assert.ok(taskGroups.every(g=>g.items.every(i=>typeof i.en==='string'&&typeof i.zh==='string')));
 assert.equal(data.dest.length,2);assert.equal(data.exps.length,11);
 assert.deepEqual(data.exps.filter(x=>x.options).map(x=>x.id),[4,5,6,12,9]);
 assert.equal(data.BUDGET_REFERENCE.kyotoPaidUSD,2655.19);assert.equal(data.BUDGET_REFERENCE.kyotoQuotedJPY,407862);assert.equal(data.BUDGET_REFERENCE.goraQuoteJPY,416000);
@@ -41,11 +47,17 @@ assert.deepEqual(current.filter(item=>item.preferred).map(item=>item.code),['D']
    assert.equal(await page.evaluate(()=>typeof choosePlan),'undefined');assert.equal(await page.locator('.day').count(),9);
    assert.equal(await page.locator('.destination-card').count(),2);assert.equal(await page.locator('.experience-card').count(),11);
    assert.equal(await page.locator('#checklists .checklist-pane').count(),3);
-   assert.equal(await page.locator('#checklists input[type=checkbox]').count(),0);
-   assert.equal(await page.locator('#checklists a[href="https://www.mofa.go.jp/j_info/visit/visa/index.html"]').count(),1);
+   assert.equal(await page.locator('#checklists input[type=checkbox]').count(),38);
+   assert.equal(await page.locator('#checklists input[type=checkbox]:checked').count(),2);
+   assert.equal(await page.locator('#checklists input[type=checkbox]:not(:disabled)').count(),0);
+   assert.equal(await page.locator('#task-B03 input:checked,#task-B04 input:checked').count(),2);
+   assert.equal(await page.locator('#checklists a[href="https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html"]').count(),1);
    assert.equal(await page.locator('#checklists a[href="https://services.digital.go.jp/en/visit-japan-web"]').count(),1);
-   assert.equal(await page.locator('#checklists [data-t="checklistHeading"]').textContent(),lang==='en'?'Before we go':'出发前准备');
-   assert.ok((await page.locator('#checklists').innerText()).includes(lang==='en'?'Apple Notes':'Apple 备忘录'));
+   assert.equal(await page.locator('#checklists [data-t="checklistHeading"]').textContent(),lang==='en'?'Before we go · tracked tasks':'出发前准备 · 任务追踪');
+   assert.equal(await page.locator('#tripTaskSummary').textContent(),lang==='en'?'2 / 38 complete':'2 / 38 已完成');
+   assert.equal(await page.locator('.task-ref').first().textContent(),'B01');
+   assert.equal(await page.locator('#task-T01 .task-ref').textContent(),'T01');
+   assert.equal(await page.locator('#task-P15 .task-ref').textContent(),'P15');
    const text=await page.locator('main').innerText();assert.doesNotMatch(text,/Option [AB]|方案[AB]|10 nights|10晚|Tokyo|东京|April 11|4月11日|Mikawaya|三河屋/);
    assert.ok(text.includes(lang==='en'?'8 nights':'8晚'));
    const dates=await page.locator('.day .date').evaluateAll(nodes=>nodes.map(node=>node.firstChild.textContent));assert.deepEqual(dates,lang==='en'?expectedDates:Array.from({length:9},(_,i)=>`4月${19+i}日`));
@@ -82,16 +94,20 @@ assert.deepEqual(current.filter(item=>item.preferred).map(item=>item.code),['D']
    itinerary++;
   }
  }
- // Apple Notes is the external checklist system. The site must not store checklist progress.
+ // GitHub-published task statuses remain stable after refresh/language changes.
  await page.goto(origin+'/index.html');
- assert.equal(await page.locator('#checklists .checklist-pane').count(),3);
- assert.equal(await page.locator('#tripChecklistExport,#tripChecklistImport,#tripChecklistClear').count(),0);
- assert.equal(await page.locator('#checklists input, #tripChecklistFile').count(),0);
+ assert.equal(await page.locator('#tripTaskSummary').textContent(),'2 / 38 complete');
+ assert.equal(await page.locator('#task-B03 input').isChecked(),true);
+ assert.equal(await page.locator('#task-B04 input').isChecked(),true);
+ assert.equal(await page.locator('#task-B05 input').isChecked(),false);
  assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
+ await page.reload();
+ assert.equal(await page.locator('#task-B03 input').isChecked(),true);
  await page.locator('#lang-zh').click();
- assert.equal(await page.locator('#checklists [data-t="checklistHeading"]').textContent(),'出发前准备');
+ assert.equal(await page.locator('#tripTaskSummary').textContent(),'2 / 38 已完成');
+ assert.equal(await page.locator('#task-P15 .task-ref').textContent(),'P15');
  await page.locator('#lang-en').click();
- assert.equal(await page.locator('#checklists [data-t="checklistHeading"]').textContent(),'Before we go');
+ assert.equal(await page.locator('#tripTaskSummary').textContent(),'2 / 38 complete');
  assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
  for(const route of ['experiences.html','tea-ceremony.html','wagyu-dinner.html','kyoto-hotels.html','sushi-classes.html'])for(const width of [320,390,768,1440])for(const lang of ['en','zh']){
   await page.setViewportSize({width,height:950});await page.goto(`${origin}/${route}?lang=${lang}`);
@@ -133,5 +149,5 @@ assert.deepEqual(current.filter(item=>item.preferred).map(item=>item.code),['D']
  }
  for(const suffix of ['', '?lang=invalid','?opt=B']){await page.goto(origin+'/index.html'+suffix);assert.equal(await page.locator('html').getAttribute('lang'),'en');assert.equal(await page.locator('.day').count(),9);assert.equal(await page.locator('.pick').count(),0);}
  await page.goto(origin+'/sushi-classes.html?lang=zh');await page.locator('#lang-en').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('html').getAttribute('lang'),'en');
- assert.deepEqual(errors,[]);console.log(JSON.stringify({itineraryConfigurations:itinerary,comparisonConfigurations:comparisons,navigationRoundTrips:navigation,privacyFiles,days:9,nights:8,tripChoices:1,budget:'stale; no replacement total',jsErrors:errors,external:'blocked; no live availability or map claims'},null,2));
+ assert.deepEqual(errors,[]);console.log(JSON.stringify({itineraryConfigurations:itinerary,comparisonConfigurations:comparisons,navigationRoundTrips:navigation,privacyFiles,days:9,nights:8,tripChoices:1,budget:'two hotels; USD actual plus estimated quote',jsErrors:errors,external:'blocked; no live availability or map claims'},null,2));
  }finally{await env.close();}})().catch(error=>{console.error(error);process.exitCode=1;});
