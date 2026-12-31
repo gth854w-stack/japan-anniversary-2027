@@ -23,29 +23,14 @@
 .google-pane iframe{display:block;width:100%;height:100%;border:0;background:#dce8e7}
 @media(max-width:720px){.map-frame{min-height:365px}.google-pane{height:365px}}
 
-/* Checklists: responsive, accessible and printable; only generic task IDs persist locally. */
-.checklist-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}
-.checklist-progress{font-size:16px;font-weight:800;margin:0;color:var(--ink)}
-.checklist-actions{display:flex;gap:8px;flex-wrap:wrap}
-.checklist-clear{border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:10px 15px;min-height:44px;cursor:pointer;font:inherit;font-size:13px}
-.checklist-clear:focus-visible,.checklist-label input:focus-visible{outline:3px solid #ae613d;outline-offset:3px}
-.checklist-privacy{color:var(--muted);font-size:12px;max-width:950px}
-.checklist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:23px 0}
-.checklist-pane{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;min-width:0}
-.checklist-pane h3{font-size:22px;line-height:1.3;margin:0 0 6px}
-.checklist-sub{font-size:13px;color:var(--muted);margin:4px 0 10px}
-.checklist-count{font-size:12px;font-weight:700;color:var(--accent);margin:10px 0}
-.checklist-items{padding:0;margin:0;list-style:none}
-.checklist-items li{border-top:1px solid var(--line)}
-.checklist-label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:12px 0;cursor:pointer;font-size:14px;line-height:1.45}
-.checklist-label input{width:20px;height:20px;flex:0 0 20px;accent-color:#214b37;margin:1px 0 0;cursor:pointer}
-.checklist-item-body{min-width:0;overflow-wrap:anywhere}
-.checklist-label input:checked+.checklist-item-body>span:first-child{text-decoration:line-through;opacity:.72}
-.checklist-item-body small{display:block;margin:5px 0 0;color:var(--muted);font-size:12px}
-.checklist-link{display:block;margin-top:6px}
-.checklist-link a{font-size:12px;font-weight:700}
-@media(max-width:800px){.checklist-grid{grid-template-columns:1fr}.checklist-pane{padding:19px}}
-@media print{.checklist-clear{display:none}.checklist-pane{break-inside:avoid}.checklist-grid{grid-template-columns:1fr}}
+/* Read-only guidance: checklist completion lives in shared Apple Notes. */
+.checklist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}
+.checklist-pane{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;min-width:0}
+.checklist-pane h3{margin:0 0 12px;font-size:21px;line-height:1.3}
+.checklist-pane p{margin:0 0 12px;line-height:1.55;font-size:14px;overflow-wrap:anywhere}
+.checklist-privacy{font-size:13px;color:var(--muted);max-width:930px}
+@media(max-width:850px){.checklist-grid{grid-template-columns:1fr}.checklist-pane{padding:18px}}
+@media print{.checklist-pane{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -60,7 +45,15 @@
 <section class="section wrap" id="destinations"><div class="section-header"><div><p class="kicker" data-t="destKicker">THE PLACES</p><h2 data-t="destTitle">Stay less. See deeper.</h2><p class="section-sub" data-t="destIntro">A hotel is a base, not an obligation to spend every hour nearby. City day trips and mountain walks add range without packing your bags again.</p></div></div><div class="destination-grid" id="destGrid"></div></section>
 <section class="section wrap" id="experiences"><div class="section-header"><div><p class="kicker" data-t="expKicker">CURATED EXPERIENCES</p><h2 data-t="expTitle">The moments that make the trip</h2><p class="section-sub" data-t="expIntro">Preferred Kyoto experiences remain unbooked. Gōra Kadan is the selected Hakone base; personal confirmation records stay private.</p></div></div><p><a class="resource" href="experiences.html" data-t="navExperiencesCompare">Compare experience alternatives / 体验比较 ↗</a></p><div class="experience-grid" id="experienceGrid"></div></section>
 <section class="section wrap" id="schedule"><div class="section-header"><div><p class="kicker" data-t="daysKicker">A LIGHTLY PLANNED RHYTHM</p><h2 data-t="daysTitle">Suggested day-by-day flow</h2><p class="section-sub" data-t="daysIntro">Built around one meaningful activity plus room for wandering. Dates are suggestions; class operating days and flight times need checking.</p></div></div><div class="itinerary-list" id="daysGrid"></div></section>
-<section class="section wrap" id="checklists" aria-labelledby="tripChecklistHeading"><div class="section-header"><div><p class="kicker" data-t="checklistKicker">BEFORE DEPARTURE</p><h2 id="tripChecklistHeading">Before we go</h2><p class="section-sub" id="tripChecklistIntro"></p></div></div><div class="checklist-toolbar"><p class="checklist-progress" id="tripChecklistProgress" aria-live="polite"></p><div class="checklist-actions"><button id="tripChecklistExport" type="button" class="checklist-clear">Export checklist backup</button><button id="tripChecklistImport" type="button" class="checklist-clear">Import backup</button><input id="tripChecklistFile" type="file" accept=".json,application/json" hidden><button id="tripChecklistClear" type="button" class="checklist-clear">Clear all check marks</button></div></div><p id="tripChecklistBackupStatus" class="checklist-privacy" role="status" aria-live="polite"></p><p id="tripChecklistPrivacy" class="checklist-privacy"></p><div class="checklist-grid" id="tripChecklistGroups"></div><p class="checklist-privacy" id="tripChecklistNote"></p></section>
+<section class="section wrap" id="checklists" aria-labelledby="tripChecklistHeading">
+<div class="section-header"><div><p class="kicker" data-t="checklistKicker">BEFORE DEPARTURE</p><h2 id="tripChecklistHeading" data-t="checklistHeading">Before we go</h2><p class="section-sub" data-t="checklistIntro">Keep your checkable tasks in three shared Apple Notes, separate from this public itinerary. The website lists their scope and planning resources; it does not read or write Notes.</p></div></div>
+<div class="checklist-grid notes-checklist-grid">
+<article class="checklist-pane"><h3 data-t="checklistBookingsTitle">Bookings &amp; visas</h3><p data-t="checklistBookingsText">Flights; both selected hotels; Suiren sushi class; Tōka-an tea ceremony; Mouriya dinner; train and ryokan transfers; passport-specific Japan visa requirements.</p><p><a href="https://www.mofa.go.jp/j_info/visit/visa/index.html" target="_blank" rel="noopener noreferrer" data-t="checklistVisaLink">Japan visa information ↗</a></p></article>
+<article class="checklist-pane"><h3 data-t="checklistPrepTitle">Other pre-trip tasks</h3><p data-t="checklistPrepText">Passport validity, insurance, entry procedures, phone data, money, transportation, offline maps and weather.</p><p><a href="https://services.digital.go.jp/en/visit-japan-web" target="_blank" rel="noopener noreferrer" data-t="checklistVisitLink">Visit Japan Web ↗</a></p></article>
+<article class="checklist-pane"><h3 data-t="checklistPackingTitle">Packing</h3><p data-t="checklistPackingText">Documents, comfortable shoes, layers for Kyoto and Hakone, rain gear, chargers, medications, toiletries and personal essentials.</p></article>
+</div>
+<p class="checklist-privacy" data-t="checklistNotesPrivacy">Create three checklists in Apple Notes and share them directly with your travel companion. Never publish private Notes sharing invitations, travel documents or reservation credentials on this public website. Notes status is not synchronized to this page.</p>
+</section>
 <section class="section wrap" id="budget"><div class="section-header"><div><p class="kicker" data-t="budgetKicker">MONEY & COMFORT</p><h2 data-t="budgetTitle">Budget revision required</h2><p class="section-sub" data-t="budgetIntro">The old estimate is stale; no verified public replacement total is available.</p></div></div><div class="budget-grid"><div class="budget-main"><small data-t="totalLabel">STALE MODEL · NO CURRENT TRIP TOTAL</small><div class="number" id="budgetTotal" aria-live="polite"></div><p id="budgetCentral" aria-live="polite"></p><p data-t="budgetDetail">Hotel charges and quoted amounts are shown in USD first. Flights, activities and transfers still need pricing.</p></div><div class="budget-table" id="budgetBreakdown"></div></div><div id="budgetEvidence" class="fine"></div><p class="fine fx-note" id="fxNote" aria-live="polite"></p><p class="fine" data-t="budgetCaution">The former budget and ryokan allowance are stale and insufficient for the selected hotel. Reconcile a replacement only in private records.</p></section>
 <section class="section wrap"><div class="section-header"><div><p class="kicker" data-t="practicalKicker">BEFORE YOU BOOK</p><h2 data-t="practicalTitle">Logistics and crowd control</h2></div></div><div class="notegrid" id="logisticsGrid"></div></section>
 <section class="section wrap" id="sources"><div class="section-header"><div><p class="kicker" data-t="sourcesKicker">RESEARCH NOTES</p><h2 data-t="sourcesTitle">Source links and verification</h2><p class="section-sub" data-t="sourcesIntro">Historical public sources; the revised schedule follows sanitized issue #11. Current availability has not been verified.</p></div></div><ol class="sources" id="sourceList"></ol></section>
@@ -302,7 +295,18 @@ const S={
         "Hakone → HND · conditional departure",
         "Only use this airport-transfer plan if the eventual flight time allows it. Check local transport and airport connection buffers; no flight booking is assumed."
       ]
-    ]
+    ],
+    "checklistHeading": "Before we go",
+    "checklistIntro": "Keep progress in three collaborative Apple Notes, independent of website updates. These cards summarize what to track; the website cannot view or modify your Apple Notes.",
+    "checklistBookingsTitle": "Bookings & visas",
+    "checklistBookingsText": "Flights, hotel details, Suiren sushi class, Tōka-an tea, Mouriya dinner, Shinkansen and transfers. Check Japan visa rules separately for each passport.",
+    "checklistVisaLink": "Official Japanese visa guidance ↗",
+    "checklistPrepTitle": "Other pre-trip tasks",
+    "checklistPrepText": "Passports, insurance, Visit Japan Web, phone data, cash/cards, luggage, offline maps and weather.",
+    "checklistVisitLink": "Visit Japan Web ↗",
+    "checklistPackingTitle": "Packing",
+    "checklistPackingText": "Documents, comfortable shoes, warmer Hakone layers, rain gear, chargers, medications, toiletries and dinner clothes.",
+    "checklistNotesPrivacy": "Use Apple Notes → Checklist for interactive items; share the notes privately with your travel companion. No Notes collaboration links or personal booking details are published or synchronized here."
   },
   "zh": {
     "exp5Photo": "寿司示意图，并非 Suiren 课程现场",
@@ -537,7 +541,18 @@ const S={
         "箱根→羽田 · 有条件返程",
         "仅在最终航班时间允许时采用此机场接驳计划。复核当地交通与机场换乘余量，不假定已订航班。"
       ]
-    ]
+    ],
+    "checklistHeading": "出发前准备",
+    "checklistIntro": "请在三个可协作的 Apple 备忘录中管理完成进度，不受网站更新影响。网页卡片仅概述事项，无法查看或修改你的备忘录。",
+    "checklistBookingsTitle": "预订与签证",
+    "checklistBookingsText": "往返机票、酒店信息、Suiren 寿司课程、桃花庵茶道、Mouriya 晚餐、新干线与接驳。两位旅客须按各自护照核对日本签证规则。",
+    "checklistVisaLink": "日本官方签证说明 ↗",
+    "checklistPrepTitle": "其他行前准备",
+    "checklistPrepText": "护照、保险、Visit Japan Web、移动网络、现金及银行卡、行李、离线地图和天气。",
+    "checklistVisitLink": "Visit Japan Web 入境网站 ↗",
+    "checklistPackingTitle": "行李清单",
+    "checklistPackingText": "证件、步行鞋、箱根保暖衣物、雨具、充电设备、药品、洗漱用品与晚餐服装。",
+    "checklistNotesPrivacy": "使用 Apple 备忘录的清单功能，并私下邀请旅伴协作。此公开网页不包含备忘录协作链接、个人预订资料，也不会同步清单状态。"
   }
 };
 const photos={"kyoto":"https://kyoto.tokyoevent.net/wp-content/uploads/2025/03/20170302010029_770846394_3077_0.jpg","hakone":"https://cdn2.veltra.com/ptr/20250110055336_55641438_12123_0.jpg?impolicy=custom&imwidth=1000","temple":"https://kyoto.tokyoevent.net/wp-content/uploads/2025/03/20170302010029_770846394_3077_0.jpg","byodoin":"https://cdn-ak.f.st-hatena.com/images/fotolife/t/toonii/20260201/20260201111622.jpg","sushi":"https://rimage.gnst.jp/livejapan.com/public/article/detail/a/20/00/a2000827/img/en/a2000827_parts_6553d2a5ac85e.jpg?20231115044356=&q=80","wagyu":"https://tblg.k-img.com/restaurant/images/Rvw/236872/640x640_rect_7dce57ceb691ff53f119d7dbc4c140c7.jpg","fushimi":"https://fushimiinarihike.com/assets/img/fushimi-inari-shrine-orange-torii-gates-hiking-trail-kyoto.webp","train":"https://media.timeout.com/images/105939683/1920/1440/image.jpg","ryokan":"https://aeoncompass.blob.core.windows.net/hotel/images/1424001791/00944213.jpg","onsen":"https://sugoii-japan.com/wp-content/uploads/2020/02/Japanese-Traditional-Inn-6-Yutorelo-an-1-768x512.jpg","tokaido":"https://dashboard.japantravel.com/photo/67399-224105/1440x960!/kanagawa-old-tokaido-road-hike-part-1-224105.webp"};
@@ -592,7 +607,6 @@ function update(){
  document.getElementById('logisticsGrid').innerHTML=[...t.notes,t.crowdNote].map(note=>`<article class="note"><h3>${esc(note[0])}</h3><p>${esc(note[1])}</p></article>`).join('');
  const crowdLink=document.createElement('a');crowdLink.className='resource';crowdLink.href='https://global.kyoto.travel/en/comfort/';crowdLink.target='_blank';crowdLink.rel='noopener noreferrer';crowdLink.textContent=t.crowdNote[2];document.querySelector('#logisticsGrid .note:last-child p').append(' ',crowdLink);
  document.getElementById('sourceList').innerHTML=t.sourceNames.map((label,i)=>`<li><a href="${esc(sourceURLs[i])}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a></li>`).join('');
- if(window.renderTripChecklists)window.renderTripChecklists(lang);
  const stops=lang==='en'?[['Kyoto','Apr 19–25 · 6 provisional nights'],['Hakone · Gōra Kadan','Apr 25–27 · 2 nights']]:[['京都','4月19—25日 · 暂定6晚'],['箱根 · 强罗花坛','4月25—27日 · 2晚']];
  document.getElementById('routeStopsList').innerHTML=stops.map((stop,i)=>`<div class="route"><div class="route-n">${i+1}</div><div><h4>${esc(stop[0])}</h4><small>${esc(stop[1])}</small></div></div>`).join('');
  const iframe=document.getElementById('google-embed');const mapLang=lang==='zh'?'zh-CN':'en';
@@ -606,5 +620,5 @@ for(const code of ['USD','JPY','CNY'])document.getElementById('cur-'+code.toLowe
 update();
 
 </script>
-<script src="trip-checklists.js" defer></script>
+
 </body></html>
