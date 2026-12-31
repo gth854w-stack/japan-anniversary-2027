@@ -1,82 +1,48 @@
-# Public budget status: STALE — replacement total unavailable
+# Public budget — actual and quoted hotel amounts, USD primary
 
-Issue #11 supersedes the earlier mid-range model. The current public plan has
-six selected The Gate Kyoto nights plus two selected Gōra Kadan nights, with new
-late-April dates. This document contains public research references only.
+Updated December 31, 2026. The traveler explicitly authorizes publication of **prices and monetary totals**, whether paid, quoted or estimated. Booking identifiers, traveler names, credentials, receipts, detailed room or package records and other personal reservation data remain private and are never added to this public repository.
 
-## Retired model
+## Current two-hotel accommodation subtotal
 
-The former **¥759,000 central estimate is STALE**. It was calculated under a
-mid-range ryokan assumption before this hotel selection and date change. The
-old two-night, two-adult ryokan allowance of **¥120,000 / ¥160,000 / ¥220,000** is
-insufficient for this selected Gōra Kadan plan. Do not reuse its subtotal,
-contingency or maximum as a current cap. The former scenario tables, longer-route
-costs and hypothetical replacement totals have been retired from public display;
-version history preserves the previous research.
+| Stay | Evidence/status | Original JPY amount | USD equivalent |
+|---|---|---:|---:|
+| The Gate Hotel Kyoto Takasegawa, April 19–25, 6 nights | **Actual credit-card charge, settled in USD** | ¥407,862 after discount | **US$2,655.19 actual charge** |
+| Gōra Kadan, April 25–27, 2 nights | **Reservation quote, actual USD settlement unverified** | ¥416,000 quoted | **Approximately US$2,583.05 estimated conversion** |
+| **Lodging subtotal only** | Mixed actual and estimated USD — **not necessarily fully paid** | **¥823,862 summed original amounts** | **Approximately US$5,238.24** |
 
-No actual hotel invoice, amount paid, payment identifier, booking proof or
-reservation reference is stored here. No fabricated luxury rate or verified
-replacement total is substituted. Public reference numbers must never be treated
-as the traveler's settlement amounts.
+Source basis: The Gate completed-payment confirmation dated December 31, 2026 and the previously reviewed Gōra Kadan two-night confirmation. The Gate confirmation lists a pre-discount charge of ¥420,486 but its discounted booked amount is **¥407,862**; the card transaction is **US$2,655.19**. Do **not** add the pre-discount figure or apply an artificial exchange rate to this settled charge.
 
-## What remains public
+Gōra Kadan quotation: ¥416,000 for two adults over two nights. The ¥416,000 quote is not evidence of a settled USD card charge. Its displayed USD value uses the stored **ECB December 4, 2026** reference cross rates: `USD 1.0801 / JPY 173.95`, yielding **US$2,583.05**. This is not live FX, does not reflect bank spreads or an exact 2027 settlement. Some locally collected taxes/fees at hotels may still require separate confirmation.
 
-| Component | Current treatment |
-|---|---|
-| Kyoto lodging | The Gate Hotel Kyoto Takasegawa is selected as the April 19–25 public base. Actual room, breakfast/payment inclusions, amount charged and booking terms are private. |
-| Gōra Kadan | Selected hotel; actual room/package charges and confirmation status remain private. No current public allowance or total. |
-| Suiren | Historical published tuition ¥16,500 + English interpretation ¥7,700 per person = ¥24,200 each, ¥48,400 for two if both charges apply. Checked December 5, 2026; not a receipt or late-April quote. Curriculum accepted, session unbooked. |
-| Tōka-an | Preferred provisional April 22 activity. Package, language, Thursday operation, availability and current price require confirmation. No new package selection. |
-| Mouriya Gion | Preferred provisional April 24 commemorative dinner. Saturday service, course, extras and price require confirmation. No new course selection. |
-| Meals | Rebuild the ledger using actual private package inclusions; do not assume an old meal plan or count an included class lunch, hotel meal or dinner twice. |
-| Taxes | Reconcile actual taxable accommodation charges, bathing tax and already-collected amounts privately; do not infer the former bracket still applies. |
-| Transport | Reassess Kyoto → Odawara → Gora, local rail versus an arranged car, luggage, optional sightseeing and the flight-dependent HND connection. Do not automatically retain a pass without comparing actual journeys. |
-| Contingency | Recompute only after current inputs are reconciled; it is neither an invoice nor a guarantee against fare/FX changes. |
+When currency controls show **JPY**, display the original quoted/charged JPY amounts; the original JPY hotel subtotal of **¥823,862** is arithmetic, not evidence of fully paid funds. **CNY** values use the same dated ECB historical reference rates and are explicitly approximate.
 
-JPY remains canonical for historical public references. The USD/CNY controls use
-the stored **ECB December 4, 2026** EUR cross rates: USD 1.0801, JPY 173.95,
-CNY 7.2049. This fixed snapshot is not live, not a payment rate, and excludes
-retail spreads/card fees. Converted references are rounded. The public UI labels
-the former central number stale in every currency and displays no current total.
+## Not included in the lodging subtotal
 
-## Public evidence and limits
+- **Flights:** inbound to Japan and departure after Hakone are not yet booked or priced; April 27 departure feasibility still depends on flight time.
+- **Preferred Kyoto experiences (not booked):** Suiren sushi-only D April 20, Tōka-an tea April 22, Mouriya Gion commemorative dinner April 24. Prices are not yet verified for these exact sessions.
+- **Suiren published fee reference, not booked:** ¥16,500 tuition + ¥7,700 per-person English interpretation = ¥24,200 per person; **¥48,400 for two** if both interpretation surcharges apply (source checked December 5, 2026). Do not add this until the actual package and interpretation arrangements are verified.
+- **Other dining:** lunches and meals outside included hotel packages. Do not double count included breakfast, included ryokan dinners or cooking-class meals.
+- **Trains and transport:** KIX → Kyoto, Kyoto → Odawara Shinkansen, Odawara → Gora transfer, local transport, optional baggage forwarding, Hakone → departure airport.
+- **Insurance, connectivity, personal expenses, travel contingency, and any additional local levies** not captured in hotel charges.
 
-- [Suiren curriculum and fees](https://suiren-group.com/school/index_class_en.html):
-  previously published Tuesday/Thursday/Saturday, 11:00–13:30, rice cooking and
-  sushi-vinegar preparation. April 20, 2027 is a Tuesday. The published curriculum
-  is accepted; precise guest-led steps are not independently verified, without
-  becoming a condition that reopens the decision.
-- [Tōka-an](https://tokaan.net/): confirm the exact package and Thursday session.
-- [Mouriya Gion](https://www.mouriya.co.jp/en/gion): confirm the Saturday dinner.
-- [Gōra Kadan](https://www.gorakadan.com/hakone/): public supplier information is
-  distinct from the traveler's private room, package and confirmation records.
-- [SmartEX](https://smart-ex.jp/en/) and
-  [Hakone transport](https://www.hakonenavi.jp/international/en/): reassess actual
-  dates, Sunday transfers and the conditional Tuesday airport connection.
-- [Kyoto lodging tax](https://www.city.kyoto.lg.jp/gyozai/page/0000236942.html),
-  [Hakone bathing tax](https://www.town.hakone.kanagawa.jp/www/contents/1100000000874/index.html),
-  [historical ECB snapshot URL](https://www.ecb.europa.eu/stats/shared/pdf/eurofxref.pdf).
+The **full-trip total is currently unknown**. Do not confuse the approximately US$5,238.24 accommodation subtotal with an overall travel budget.
 
-Supplier evidence retains its earlier December 5/6, 2026 research dates. Direct
-live requests during the issue #11 review were blocked by the environment proxy
-with `CONNECT tunnel failed, response 403`. A published timetable is not proof of
-late-April operation, and weekday validation is not a supplier-availability check.
-Late-April/Golden Week demand and any special closures still require review.
+## Historical planning model
 
-## Reconciliation belongs outside this repository
+The former **¥759,000 whole-trip central model is obsolete**. Its mid-range ryokan allowances (¥120,000 / ¥160,000 / ¥220,000) predated the selected hotels and are not spending caps. Retain that history in Git only as a clearly superseded planning model, rather than showing it as the headline budget.
 
-Follow [PRIVATE_WORKFLOW.md](PRIVATE_WORKFLOW.md). Rebuild the actual budget in a
-local private record from verified inclusions, actual settlement amounts and
-current quotes. Compute a new total only there until the user separately
-approves a sanitized public estimate. Do not commit the private worksheet,
-receipt, sample populated with real data, attachment, screenshot or derived paid
-total. No email connection or public import endpoint is needed.
+## Sources and remaining verification
 
-## Acceptance checks
+- [The Gate Kyoto official information](https://www.gate-hotel.jp/en/kyoto/); the detailed user confirmation and payment record remain outside the public repository. No reservation reference, traveler name or login ID is published.
+- [Gōra Kadan official hotel](https://www.gorakadan.com/hakone/); the original confirmation remains private even though the user approves displaying its quote.
+- [Suiren published curriculum and fees](https://suiren-group.com/school/index_class_en.html); verify current April 2027 sessions and interpretation costs.
+- [Tōka-an](https://tokaan.net/) and [Mouriya Gion](https://www.mouriya.co.jp/en/gion); obtain date-specific quotes.
+- [SmartEX](https://smart-ex.jp/en/), [Hakone transport](https://www.hakonenavi.jp/international/en/), [Kyoto accommodation tax](https://www.city.kyoto.lg.jp/gyozai/page/0000236942.html) and [Hakone bathing tax](https://www.town.hakone.kanagawa.jp/www/contents/1100000000874/index.html).
 
-- One eight-night plan, no retired route totals or live-looking replacement sum.
-- Stale ¥759,000 and insufficient former ryokan allowance explicitly labeled.
-- All displayed numeric references trace to public evidence, not private records.
-- Reference conversion works in USD/JPY/CNY; no private settlement FX inferred.
-- No double-counting meals/taxes in a future private ledger.
-- Nothing merged, published, reserved or privately imported by this change.
+## Acceptance criteria
+
+- USD default reflects the actual Kyoto card charge plus clearly estimated Gōra Kadan conversion, not a historical stale full-trip model.
+- JPY original hotel amounts sum to ¥823,862; CNY remains labeled approximate.
+- A paid Kyoto amount is not mislabeled as a quote, nor is the Gōra Kadan JPY quote mislabeled as paid USD.
+- Full-trip categories still awaiting booking/pricing remain separate and must not be fabricated.
+- Never commit personal booking identifiers, source receipts, confirmation documents, passwords, login IDs, or private room/package data.
