@@ -22,11 +22,34 @@
 .google-pane{height:454px;position:relative}
 .google-pane iframe{display:block;width:100%;height:100%;border:0;background:#dce8e7}
 @media(max-width:720px){.map-frame{min-height:365px}.google-pane{height:365px}}
+
+/* Checklists: responsive, accessible and printable; only generic task IDs persist locally. */
+.checklist-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}
+.checklist-progress{font-size:16px;font-weight:800;margin:0;color:var(--ink)}
+.checklist-clear{border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:10px 15px;min-height:44px;cursor:pointer;font:inherit;font-size:13px}
+.checklist-clear:focus-visible,.checklist-label input:focus-visible{outline:3px solid #ae613d;outline-offset:3px}
+.checklist-privacy{color:var(--muted);font-size:12px;max-width:950px}
+.checklist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:23px 0}
+.checklist-pane{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;min-width:0}
+.checklist-pane h3{font-size:22px;line-height:1.3;margin:0 0 6px}
+.checklist-sub{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.checklist-count{font-size:12px;font-weight:700;color:var(--accent);margin:10px 0}
+.checklist-items{padding:0;margin:0;list-style:none}
+.checklist-items li{border-top:1px solid var(--line)}
+.checklist-label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:12px 0;cursor:pointer;font-size:14px;line-height:1.45}
+.checklist-label input{width:20px;height:20px;flex:0 0 20px;accent-color:#214b37;margin:1px 0 0;cursor:pointer}
+.checklist-item-body{min-width:0;overflow-wrap:anywhere}
+.checklist-label input:checked+.checklist-item-body>span:first-child{text-decoration:line-through;opacity:.72}
+.checklist-item-body small{display:block;margin:5px 0 0;color:var(--muted);font-size:12px}
+.checklist-link{display:block;margin-top:6px}
+.checklist-link a{font-size:12px;font-weight:700}
+@media(max-width:800px){.checklist-grid{grid-template-columns:1fr}.checklist-pane{padding:19px}}
+@media print{.checklist-clear{display:none}.checklist-pane{break-inside:avoid}.checklist-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <noscript><div style="padding:18px 24px;background:#fff2dc;color:#493b24;text-align:center;border-bottom:1px solid #d8be91">This interactive report requires JavaScript. Open the HTML page in Safari or Firefox rather than the iOS Files preview. / 本报告需要 JavaScript，请使用 Safari 或 Firefox 浏览器打开。</div></noscript>
-<header class="mast"><div class="wrap"><a class="brand" href="#top">OUR <span>ANNIVERSARY</span> / JAPAN 2027</a><nav class="view-nav"><a href="#routes" data-t="navCompare">Trip plan</a><a href="#map-section" data-t="navMap">Map</a><a href="#experiences" data-t="navExplore">Experiences</a><a href="#budget" data-t="navBudget">Budget</a></nav><div class="tools">
+<header class="mast"><div class="wrap"><a class="brand" href="#top">OUR <span>ANNIVERSARY</span> / JAPAN 2027</a><nav class="view-nav"><a href="#routes" data-t="navCompare">Trip plan</a><a href="#map-section" data-t="navMap">Map</a><a href="#experiences" data-t="navExplore">Experiences</a><a href="#checklists" data-t="navChecklist">Checklists</a><a href="#budget" data-t="navBudget">Budget</a></nav><div class="tools">
   <div class="switch" role="group" id="language-control" aria-label="Report language"><button id="lang-en" type="button" class="active" aria-pressed="true">English</button><button id="lang-zh" type="button" aria-pressed="false">简体中文</button></div>
   <div class="switch currency-switch" role="group" id="currency-control" aria-label="Display currency"><button type="button" id="cur-usd" class="active" aria-pressed="true">USD</button><button type="button" id="cur-jpy" aria-pressed="false">JPY</button><button type="button" id="cur-cny" aria-pressed="false">CNY</button></div>
 </div></div></header>
@@ -36,6 +59,7 @@
 <section class="section wrap" id="destinations"><div class="section-header"><div><p class="kicker" data-t="destKicker">THE PLACES</p><h2 data-t="destTitle">Stay less. See deeper.</h2><p class="section-sub" data-t="destIntro">A hotel is a base, not an obligation to spend every hour nearby. City day trips and mountain walks add range without packing your bags again.</p></div></div><div class="destination-grid" id="destGrid"></div></section>
 <section class="section wrap" id="experiences"><div class="section-header"><div><p class="kicker" data-t="expKicker">CURATED EXPERIENCES</p><h2 data-t="expTitle">The moments that make the trip</h2><p class="section-sub" data-t="expIntro">Preferred Kyoto experiences remain unbooked. Gōra Kadan is the selected Hakone base; personal confirmation records stay private.</p></div></div><p><a class="resource" href="experiences.html" data-t="navExperiencesCompare">Compare experience alternatives / 体验比较 ↗</a></p><div class="experience-grid" id="experienceGrid"></div></section>
 <section class="section wrap" id="schedule"><div class="section-header"><div><p class="kicker" data-t="daysKicker">A LIGHTLY PLANNED RHYTHM</p><h2 data-t="daysTitle">Suggested day-by-day flow</h2><p class="section-sub" data-t="daysIntro">Built around one meaningful activity plus room for wandering. Dates are suggestions; class operating days and flight times need checking.</p></div></div><div class="itinerary-list" id="daysGrid"></div></section>
+<section class="section wrap" id="checklists" aria-labelledby="tripChecklistHeading"><div class="section-header"><div><p class="kicker" data-t="checklistKicker">BEFORE DEPARTURE</p><h2 id="tripChecklistHeading">Before we go</h2><p class="section-sub" id="tripChecklistIntro"></p></div></div><div class="checklist-toolbar"><p class="checklist-progress" id="tripChecklistProgress" aria-live="polite"></p><button id="tripChecklistClear" type="button" class="checklist-clear">Clear all check marks</button></div><p id="tripChecklistPrivacy" class="checklist-privacy"></p><div class="checklist-grid" id="tripChecklistGroups"></div><p class="checklist-privacy" id="tripChecklistNote"></p></section>
 <section class="section wrap" id="budget"><div class="section-header"><div><p class="kicker" data-t="budgetKicker">MONEY & COMFORT</p><h2 data-t="budgetTitle">Budget revision required</h2><p class="section-sub" data-t="budgetIntro">The old estimate is stale; no verified public replacement total is available.</p></div></div><div class="budget-grid"><div class="budget-main"><small data-t="totalLabel">STALE MODEL · NO CURRENT TRIP TOTAL</small><div class="number" id="budgetTotal" aria-live="polite"></div><p id="budgetCentral" aria-live="polite"></p><p data-t="budgetDetail">Private lodging and payment figures are excluded. Flights, Kyoto lodging and transfers remain planning assumptions.</p></div><div class="budget-table" id="budgetBreakdown"></div></div><div id="budgetEvidence" class="fine"></div><p class="fine fx-note" id="fxNote" aria-live="polite"></p><p class="fine" data-t="budgetCaution">The former budget and ryokan allowance are stale and insufficient for the selected hotel. Reconcile a replacement only in private records.</p></section>
 <section class="section wrap"><div class="section-header"><div><p class="kicker" data-t="practicalKicker">BEFORE YOU BOOK</p><h2 data-t="practicalTitle">Logistics and crowd control</h2></div></div><div class="notegrid" id="logisticsGrid"></div></section>
 <section class="section wrap" id="sources"><div class="section-header"><div><p class="kicker" data-t="sourcesKicker">RESEARCH NOTES</p><h2 data-t="sourcesTitle">Source links and verification</h2><p class="section-sub" data-t="sourcesIntro">Historical public sources; the revised schedule follows sanitized issue #11. Current availability has not been verified.</p></div></div><ol class="sources" id="sourceList"></ol></section>
@@ -53,6 +77,8 @@ const S={
     "navCompare": "Trip plan",
     "navMap": "Map",
     "navExplore": "Experiences",
+    "navChecklist": "Checklists",
+    "checklistKicker": "BEFORE DEPARTURE",
     "navBudget": "Budget",
     "heroEyebrow": "JAPAN · APRIL 2027",
     "heroTitle": "Old-world Kyoto.<br>Mountain-air Hakone.",
@@ -286,6 +312,8 @@ const S={
     "navCompare": "行程计划",
     "navMap": "地图",
     "navExplore": "体验项目",
+    "navChecklist": "准备清单",
+    "checklistKicker": "出发前",
     "navBudget": "预算",
     "heroEyebrow": "日本 · 2027年4月",
     "heroTitle": "古都京都。<br>山间箱根。",
@@ -547,6 +575,7 @@ function update(){
  document.getElementById('logisticsGrid').innerHTML=[...t.notes,t.crowdNote].map(note=>`<article class="note"><h3>${esc(note[0])}</h3><p>${esc(note[1])}</p></article>`).join('');
  const crowdLink=document.createElement('a');crowdLink.className='resource';crowdLink.href='https://global.kyoto.travel/en/comfort/';crowdLink.target='_blank';crowdLink.rel='noopener noreferrer';crowdLink.textContent=t.crowdNote[2];document.querySelector('#logisticsGrid .note:last-child p').append(' ',crowdLink);
  document.getElementById('sourceList').innerHTML=t.sourceNames.map((label,i)=>`<li><a href="${esc(sourceURLs[i])}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a></li>`).join('');
+ if(window.renderTripChecklists)window.renderTripChecklists(lang);
  const stops=lang==='en'?[['Kyoto','Apr 19–25 · 6 provisional nights'],['Hakone · Gōra Kadan','Apr 25–27 · 2 nights']]:[['京都','4月19—25日 · 暂定6晚'],['箱根 · 强罗花坛','4月25—27日 · 2晚']];
  document.getElementById('routeStopsList').innerHTML=stops.map((stop,i)=>`<div class="route"><div class="route-n">${i+1}</div><div><h4>${esc(stop[0])}</h4><small>${esc(stop[1])}</small></div></div>`).join('');
  const iframe=document.getElementById('google-embed');const mapLang=lang==='zh'?'zh-CN':'en';
@@ -560,5 +589,5 @@ for(const code of ['USD','JPY','CNY'])document.getElementById('cur-'+code.toLowe
 update();
 
 </script>
-
+<script src="trip-checklists.js" defer></script>
 </body></html>
