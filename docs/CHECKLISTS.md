@@ -1,35 +1,42 @@
-# Apple Notes checklist workflow — Japan Anniversary Trip 2027
+# Numbered public checklist and Apple Notes workflow
 
-Updated December 31, 2026. The public itinerary stays bilingual (English US and Simplified Chinese) and displays three read-only reminders linking visitors to official entry resources. **Checklist progress is maintained in three shared Apple Notes** and never stored by the website.
+Updated December 31, 2026. The public standalone Japan 2027 itinerary displays **38 bilingual checklist items** with stable references and explicit completion status. The public planning status is maintained in version-controlled `trip-status.js` in this repository, not transient browser storage.
 
-## Three Apple Notes
+## Numbering and current progress
 
-1. **Japan 2027 — Bookings & Visas**: Both selected hotels (April 19–25 The Gate Kyoto; April 25–27 Gōra Kadan), flights, sushi and tea classes, Mouriya anniversary dinner, train, transfer and visa requirements.
-2. **Japan 2027 — Pre-trip Tasks**: Passports, entry procedures, insurance, payment, phone data, offline maps, transportation, luggage forwarding, meals and dietary plans, secure backups, weather and alerts.
-3. **Japan 2027 — Packing**: Documents, cards/cash, phone/charging, shoes, clothing layers and rain gear, laundry, dinner outfit, daybag, medicine, toiletries, sun protection, onsen items, shopping bags, space for souvenirs.
+- **B01–B11**: 11 booking, visa and entry tasks. **B03 The Gate Kyoto** and **B04 Gōra Kadan** are marked complete because their reservations were confirmed by the travelers. No other booking status is inferred.
+- **T01–T12**: 12 other pre-trip tasks, initially incomplete.
+- **P01–P15**: 15 packing tasks, initially incomplete.
 
-Ready-to-copy items are supplied directly in ChatGPT as plain lines **without checkbox symbols, list markers or bullet characters**. Paste into Apple Notes, select the task lines, and choose the native Checklist tool. Share the actual notes directly with trusted travelers via Apple's collaboration interface, not via a public website.
+**Never renumber an existing task.** Add new items using previously unused IDs, preserve established codes across name/translation changes, and write tests for each change. A status is not proof of a visa or reservation; it is the traveler's reported planning completion.
 
-## Website scope
+## How updates work
 
-The main page has a concise bilingual **Before we go / 出发前准备** section with three read-only cards. It links to official Japanese visa rules and Visit Japan Web. It has **no checkboxes, progress counters, localStorage, backup JSON, browser import/export, Notes integration or account login**. Apple Notes keeps its own state and collaboration across devices; website edits cannot reset it. The website does not see the notes or confirm task completion.
+1. The user asks ChatGPT to mark a numbered item complete or provides a booking confirmation. ChatGPT reads the actual current repository file, checks the corresponding task and edits only its `done` boolean and, if appropriate, sanitized task wording.
+2. The change is committed in GitHub via the agreed review/approval process and deployed to GitHub Pages, after which **all website visitors and browsers see the same completion status**. The website is public: task completion is publicly visible.
+3. The static website **does not permit direct check/uncheck or upload**. There is no authentication, database, GitHub token in JavaScript, or browser-state synchronization. Unchecking also requires a GitHub update.
+4. Apple Notes can remain convenient for private shared checklists, but **Notes does not synchronize automatically with GitHub**. The traveler or ChatGPT must explicitly reconcile any completion changes.
 
-## Visa/entry evidence
+Example instruction: “Mark **B05** complete; Suiren is booked.” The assistant should use the current repository data and avoid committing names, reservation IDs, receipts, booking documents, passwords, passports or personal travel contacts.
 
-- [Japan Ministry of Foreign Affairs — Visas](https://www.mofa.go.jp/j_info/visit/visa/index.html)
-- [Japan MOFA — Visa Exemption Arrangements](https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html)
-- [Japan Digital Agency — Visit Japan Web](https://services.digital.go.jp/en/visit-japan-web)
+## Visa sources
 
-Requirements depend on passport nationality, travel purpose and status and can change. Do not infer visa exemption from U.S. residence. A checklist entry is not an entry eligibility determination.
+- [Japan MOFA visa requirements](https://www.mofa.go.jp/j_info/visit/visa/index.html)
+- [Japan MOFA visa exemption list](https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html)
+- [Japan Digital Agency Visit Japan Web](https://services.digital.go.jp/en/visit-japan-web)
 
-## Test and privacy acceptance
+Visa entry rules depend on the two travelers' passport nationalities and may change. Never mark the visa application item completed until the traveler confirms it is completed or not applicable.
 
-- [x] Three bilingual informational categories on the main itinerary and responsive mobile layouts.
-- [x] No checklist input fields, client-side persistence, download/upload controls or server access.
-- [x] Official visa and Visit Japan Web reference links.
-- [x] Updated public budget shows actual Kyoto USD payment separately from quoted Hakone JPY and clearly qualified conversion.
-- [x] No personal reservation references, credentials, receipts, payment identifiers or private note-sharing links.
-- [ ] Final browser and privacy CI run on the current branch.
-- [ ] User explicitly approves PR before publication.
+## Testing and acceptance criteria
 
-This approach avoids a separate database, custom synchronization and duplicate checklist states.
+- [x] Three full numbered lists, 38 stable references, English US and Simplified Chinese.
+- [x] Exactly two checked booking references, **B03** and **B04**.
+- [x] Visually accessible read-only checkmarks and per-group / overall progress.
+- [x] No website-local completion storage, no private confirmation data and no public account or admin interface.
+- [x] Budget from the prior PR retains publicly approved actual Kyoto price and labeled Hakone estimate.
+- [ ] Automated browser and privacy tests pass for this PR.
+- [ ] Traveler approves merge/deployment separately.
+
+## Disclosure boundary
+
+Published checklist statuses reveal that two named hotels have been booked. This disclosure is intentional, as requested by the traveler. Price information is also publicly approved. Do not publish guest names, hotel confirmation numbers, personal contact information, booking correspondence, access credentials, credit-card numbers or full invoices.
