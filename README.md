@@ -92,3 +92,7 @@ part of this implementation.
 ## Options navigation and Kyoto lodging research
 
 See [options design, research ledger and acceptance criteria](docs/OPTIONS.md). Each relevant itinerary experience card links directly to its own bilingual research page; the main options index provides an overview. Private confirmations and prices remain outside the repository. Tests for new pages and navigation are in `tests/experiences.cjs`.
+
+## Trip preparation checklist
+
+`index.html` now includes three bilingual, accessible checklists: **Bookings and entry** (including nationality-dependent visa verification), **Other pre-trip tasks**, and **Packing**. `trip-checklists.js` renders 38 generic tasks and saves only checked task IDs in the browser's `localStorage` on that particular device. The site does not collect passport numbers, nationality, flight details, confirmation codes, receipts, or private booking information. No server sync exists. Clearing site data clears the checklist; a reset control removes the saved progress. Completion is user-entered and **not** evidence of a reservation, visa, payment, or arrival eligibility. Read `docs/CHECKLISTS.md` for requirements, sources and acceptance criteria.
