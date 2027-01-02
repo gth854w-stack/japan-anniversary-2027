@@ -5,6 +5,7 @@ on:
       - feat/kyoto-hotel-and-experience-navigation
       - feat/kyoto-gate-selection
       - feat/trip-preparation-checklists
+      - feat/numbered-trip-status-checklists
   workflow_dispatch:
 jobs:
   browser-checks:
