@@ -1,4 +1,4 @@
-# Numbered public checklist and Apple Notes workflow
+# Numbered public checklist and centrally tracked trip status
 
 Updated December 31, 2026. The public standalone Japan 2027 itinerary displays **38 bilingual checklist items** with stable references and explicit completion status. The public planning status is maintained in version-controlled `trip-status.js` in this repository, not transient browser storage.
 
@@ -15,7 +15,7 @@ Updated December 31, 2026. The public standalone Japan 2027 itinerary displays *
 1. The user asks ChatGPT to mark a numbered item complete or provides a booking confirmation. ChatGPT reads the actual current repository file, checks the corresponding task and edits only its `done` boolean and, if appropriate, sanitized task wording.
 2. The change is committed in GitHub via the agreed review/approval process and deployed to GitHub Pages, after which **all website visitors and browsers see the same completion status**. The website is public: task completion is publicly visible.
 3. The static website **does not permit direct check/uncheck or upload**. There is no authentication, database, GitHub token in JavaScript, or browser-state synchronization. Unchecking also requires a GitHub update.
-4. Apple Notes can remain convenient for private shared checklists, but **Notes does not synchronize automatically with GitHub**. The traveler or ChatGPT must explicitly reconcile any completion changes.
+4. The public checklist status is the source of truth for this website. Changes require a repository update and deployment. The website never attempts to synchronize with an external checklist system.
 
 Example instruction: “Mark **B05** complete; Suiren is booked.” The assistant should use the current repository data and avoid committing names, reservation IDs, receipts, booking documents, passwords, passports or personal travel contacts.
 
