@@ -22,7 +22,7 @@ never copy it into source, issues, PR descriptions, logs, screenshots or fixture
 1. Keep private records in an established password-manager/document vault or an
    OS-encrypted local folder **outside the repository and any Pages output**.
    Use the user's existing secure backup method; do not build encryption here.
-2. Use three **private shared Apple Notes checklists** for booking/visa, other pre-trip, and packing progress. Notes stay independent of the public website, with no browser-based task data or public collaboration links. The existing private booking tracker and secure document vault hold confirmation details; never paste them into public issues.
+2. Track non-sensitive trip task completion in the public, numbered GitHub-backed checklist. Keep confidential booking details in the separate private tracker and secure document vault. Only publish sanitized status booleans; never paste confirmation details into public issues.
 3. Reconcile the budget using verified actual charges and separately qualified estimates. The user explicitly permits displaying **prices and monetary totals** publicly. Count included hotel meals, class lunch, commemorative dinner, taxes and transport exactly once; never mislabel a quoted price as a paid charge. The retired model is not a spending cap.
 4. Before sharing a public update, review a separate **sanitized export** containing
    only explicitly approved dates, activities, supplier links, monetary amounts, and planning notes.
