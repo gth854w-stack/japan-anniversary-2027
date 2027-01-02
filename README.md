@@ -22,13 +22,17 @@ Proposed sequence, subject to vendor availability and transport:
 | April 24 | Saturday | Preferred commemorative Mouriya Gion dinner |
 | April 25 | Sunday | Kyoto → Odawara → Gora; selected Hakone base |
 | April 26 | Monday | Low-pressure Hakone, optional walk/lake and onsen time |
-| April 27 | Tuesday | Hakone → HND only if the eventual flight schedule permits |
+| April 27 | Tuesday | Hakone → HND; optional Odakyu Romancecar GSE via Shinjuku if flight departure permits; otherwise use the more direct Shinkansen via Shinagawa |
 
 All three Kyoto experiences remain preferred and unbooked. Suiren's published
 curriculum is accepted. The exact steps performed by guests remain independently
 unverified, without reopening or blocking that selection. No separate matcha
 workshop is planned. The celebration occurs during this proposed trip, not on an
 earlier fixed anniversary date.
+
+## Optional Romancecar rail moment
+
+The Experiences / Moments section includes a separate bilingual **Odakyu Romancecar GSE** option for the Hakone → Tokyo transfer on **April 27, 2027**. The official [Romancecar information and ticket entry](https://odakyu-global.com/passes/romancecar/) explains GSE observation seats (16 front and 16 rear) and ticket requirements. Subject to unchanged booking rules, limited-express seats open at **10:00 JST March 27, 2027** (one month prior). **Do not buy train tickets until the return flight has been confirmed** and airport-transfer margin checked. Romancecar terminates in Shinjuku, requiring onward travel to Haneda; Shinkansen via Odawara/Shinagawa is usually more direct. Nothing is booked.
 
 ## Pages and budget
 
