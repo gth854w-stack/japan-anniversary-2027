@@ -89,10 +89,10 @@ part of this implementation.
 
 See [options design, research ledger and acceptance criteria](docs/OPTIONS.md). Each relevant itinerary experience card links directly to its own bilingual research page; the main options index provides an overview. Private confirmations and prices remain outside the repository. Tests for new pages and navigation are in `tests/experiences.cjs`.
 
-## Public numbered checklists and Apple Notes
+## Public numbered checklists
 
 The bilingual itinerary now contains **three full numbered task lists**: **B01–B11** for booking and visa tasks, **T01–T12** for other pre-trip preparation and **P01–P15** for packing. Completion status is centrally tracked by version control in `trip-status.js` so a confirmed booking can be marked off in a GitHub update and appears on the site for every device. The Gate Kyoto (**B03**) and Gōra Kadan (**B04**) are completed; other tasks remain open. The page shows read-only checkboxes; check marks are not written to localStorage.
 
-Use the stable IDs in ChatGPT (e.g. “mark B05 complete”) to request updates. GitHub changes and Pages deployment follow the project’s approval process. **Apple Notes is independent** and remains useful for shared offline editing, but it cannot sync with the website automatically. Never publish personal confirmation numbers or guest data.
+Use the stable IDs in ChatGPT (e.g. “mark B05 complete”) to request updates. GitHub changes and Pages deployment follow the project’s approval process. Never publish personal confirmation numbers or guest data.
 
 See [checklist specification](docs/CHECKLISTS.md).
